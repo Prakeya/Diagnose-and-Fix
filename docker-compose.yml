@@ -1,0 +1,93 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: diagnose-fix-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-diagnose_fix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-diagnose_fix_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-diagnose_fix}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-diagnose_fix} -d ${POSTGRES_DB:-diagnose_fix}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: diagnose-fix-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://diagnose_fix:diagnose_fix_dev@db:5432/diagnose_fix}
+      ARTIFACTS_DIR: ${ARTIFACTS_DIR:-/app/artifacts}
+      DATA_DIR: ${DATA_DIR:-/app/data}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      PYTHONPATH: /app/src:/app/backend
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./src:/app/src
+      - ./docs:/app/docs:ro
+      - ./scripts:/app/scripts
+      - ./db:/app/db:ro
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: diagnose-fix-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VITE_API_PROXY_TARGET: ${VITE_API_PROXY_TARGET:-http://backend:8000}
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+
+  seed:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: diagnose-fix-seed
+    profiles: ["seed"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://diagnose_fix:diagnose_fix_dev@db:5432/diagnose_fix}
+      ARTIFACTS_DIR: ${ARTIFACTS_DIR:-/app/artifacts}
+      DATA_DIR: ${DATA_DIR:-/app/data}
+      PYTHONPATH: /app/src:/app/backend
+    volumes:
+      - ./scripts:/app/scripts
+      - ./db:/app/db:ro
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts:ro
+      - ./src:/app/src:ro
+    command: ["python", "/app/scripts/seed_db.py"]
+
+volumes:
+  pgdata:
+  frontend_node_modules:
