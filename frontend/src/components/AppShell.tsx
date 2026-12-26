@@ -1,65 +1,26 @@
-import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
-import {
-  Activity,
-  FileText,
-  FlaskConical,
-  Stethoscope,
-  Wrench,
-} from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { SlidersHorizontal } from "lucide-react";
 import { fetchHealth } from "../api/client";
 import type { HealthResponse } from "../api/types";
+import { BrandMark } from "./BrandMark";
+import { RollText } from "./RollText";
+import { SystemDrawer } from "./SystemDrawer";
+import { ThemeToggle } from "./ThemeToggle";
 
-interface NavItem {
-  to: string;
-  step: string;
-  label: string;
-  title: string;
-  subtitle: string;
-  icon: typeof FlaskConical;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  {
-    to: "/test",
-    step: "01",
-    label: "Test",
-    title: "Live & Suite Testing",
-    subtitle: "Run a test suite or ask a single live question (Role 1)",
-    icon: FlaskConical,
-  },
-  {
-    to: "/diagnose",
-    step: "02",
-    label: "Diagnose",
-    title: "Failure & Oracle Diagnosis",
-    subtitle: "Inspect failure types across languages with oracle replay (Role 2)",
-    icon: Stethoscope,
-  },
-  {
-    to: "/fix",
-    step: "03",
-    label: "Fix",
-    title: "Verification & Repair Comparison",
-    subtitle: "Compare frozen experimental arms A through D before and after fixes (Role 4)",
-    icon: Wrench,
-  },
-  {
-    to: "/report",
-    step: "04",
-    label: "Report",
-    title: "Executive Diagnostic Report",
-    subtitle: "Plain-language summary for non-experts with HTML & Print-to-PDF export (Role 4)",
-    icon: FileText,
-  },
+const NAV_LINKS = [
+  { to: "/test", label: "Test" },
+  { to: "/diagnose", label: "Diagnose" },
+  { to: "/fix", label: "Fix" },
+  { to: "/report", label: "Report" },
 ];
 
 export function AppShell() {
-  const location = useLocation();
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthOffline, setHealthOffline] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
-  useEffect(() => {
+  const probeHealth = useCallback(() => {
     const controller = new AbortController();
     fetchHealth(controller.signal)
       .then((res) => {
@@ -75,72 +36,124 @@ export function AppShell() {
     return () => controller.abort();
   }, []);
 
-  const currentNav =
-    NAV_ITEMS.find((item) => location.pathname.startsWith(item.to)) ?? NAV_ITEMS[2];
+  useEffect(() => {
+    return probeHealth();
+  }, [probeHealth]);
+
+  const evalCount = health?.artifacts.evaluation_count ?? 0;
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar no-print" aria-label="Main navigation">
-        <div className="brand">
-          <div className="brand-mark" aria-hidden="true">
-            <Activity size={18} />
-          </div>
-          <div>
-            <div className="brand-title">Diagnose-and-Fix</div>
-            <div className="brand-sub">Multilingual RAG Audit</div>
-          </div>
-        </div>
+    <div className="flex min-h-dvh flex-col bg-canvas text-ink">
+      <a
+        href="#main"
+        className="sr-only-focusable z-[60] rounded-md bg-ink px-4 py-2 text-sm font-medium text-canvas focus:top-3 focus:left-4"
+      >
+        Skip to content
+      </a>
 
-        <nav className="nav-list">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
+      <header
+        className="no-print page-gutter sticky top-0 z-40 border-b border-line backdrop-blur-md"
+        style={{ backgroundColor: "var(--df-header-bg)" }}
+      >
+        <div className="mx-auto flex h-15 max-w-7xl items-center justify-between gap-6">
+          <Link to="/fix" className="shrink-0" aria-label="Diagnose / Fix home">
+            <BrandMark />
+          </Link>
+
+          {/* Clean underline tab navigation */}
+          <nav aria-label="Primary" className="hidden h-full items-stretch gap-7 md:flex">
+            {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+                className={({ isActive }) =>
+                  `inline-flex items-center border-b-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "border-brand font-semibold text-ink"
+                      : "border-transparent text-muted hover:border-line-strong hover:text-ink"
+                  }`
+                }
               >
-                <span className="nav-item-left">
-                  <Icon size={16} />
-                  <span>{item.label}</span>
-                </span>
-                <span className="nav-step">{item.step}</span>
+                <RollText text={item.label} />
               </NavLink>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        <div className="sidebar-footer">
-          <div className="health-pill" title="Backend /api/health status">
-            <span
-              className={`health-dot ${health ? "ok" : healthOffline ? "offline" : ""}`}
-            />
-            <span>
-              {health
-                ? `API Online (${health.artifacts.evaluation_count} eval${
-                    health.artifacts.evaluation_count === 1 ? "" : "s"
-                  })`
-                : healthOffline
-                  ? "API Offline · Sample Mode"
-                  : "Checking API..."}
-            </span>
+          {/* Right utility controls */}
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open system status drawer"
+              className="fx-fill inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-ink"
+            >
+              <SlidersHorizontal size={14} className="text-muted" />
+              <span className="hidden sm:inline">System</span>
+              <span className="border-l border-line pl-2 font-mono text-xs text-muted">
+                {health ? `${evalCount}` : healthOffline ? "off" : "…"}
+              </span>
+            </button>
           </div>
-          <div>GHCI 27 · PS3 · CPU-only RAG</div>
         </div>
-      </aside>
 
-      <div className="main-column">
-        <header className="topbar no-print">
-          <div className="topbar-title-group">
-            <h1 className="topbar-title">{currentNav.title}</h1>
-            <p className="topbar-subtitle">{currentNav.subtitle}</p>
+        {/* Mobile tab strip */}
+        <nav
+          aria-label="Mobile navigation"
+          className="mx-auto flex max-w-7xl items-center gap-5 overflow-x-auto border-t border-line/60 md:hidden"
+        >
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `shrink-0 border-b-2 py-2.5 text-xs font-semibold transition-colors ${
+                  isActive
+                    ? "border-brand text-ink"
+                    : "border-transparent text-muted hover:text-ink"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+      </header>
+
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <Outlet />
+      </main>
+
+      <footer className="no-print page-gutter mt-16 border-t border-line bg-surface">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <BrandMark compact />
+            <p className="text-xs text-muted">
+              GHCI 27 Hackathon · PS3 (Break the Machine) · Multilingual RAG Diagnostic Suite
+            </p>
           </div>
-        </header>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-6 text-sm text-ink-2">
+              {NAV_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="transition-colors hover:text-brand">
+                    <RollText text={item.label} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </footer>
 
-        <main className="page-content">
-          <Outlet />
-        </main>
-      </div>
+      <SystemDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        health={health}
+        offline={healthOffline}
+        onRefreshHealth={probeHealth}
+      />
     </div>
   );
 }
