@@ -1,66 +1,110 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Stethoscope } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SourceBadge } from "../components/SourceBadge";
+import { SectionHeader } from "../components/SectionHeader";
 
-/**
- * Integration slot owned by Role 2 (Diagnose, Compare & Data + Tamil Lead).
- * Kept cleanly separated inside src/pages/DiagnosePage.tsx so Role 2 can build
- * the failure-type x language grid and oracle replay panel without touching AppShell.
- */
+const ROLE2_ENDPOINTS = [
+  {
+    id: "01",
+    method: "GET",
+    path: "/api/compare",
+    detail:
+      'Returns frozen A–D arm summaries and verifier_flag_stats with source: "evaluation_artifact" (automatically powers the Fix workbench).',
+  },
+  {
+    id: "02",
+    method: "GET",
+    path: "/api/fixes",
+    detail:
+      "Returns implemented fix arm metadata (B, C, D), baseline A, verifier actions, and exact Arm D repair reason codes.",
+  },
+  {
+    id: "03",
+    method: "GET",
+    path: "/api/runs/{id}/summary",
+    detail:
+      "Accuracy counts and Wilson confidence intervals across failure types and languages (Tamil & Tanglish spotlight).",
+  },
+  {
+    id: "04",
+    method: "GET",
+    path: "/api/cases/{case_id}/diagnosis",
+    detail:
+      "Original answer vs oracle-replay answer and root-cause explanation (distractor context vs model error).",
+  },
+];
+
 export function DiagnosePage() {
   return (
-    <div className="card">
-      <div className="card-header">
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-            <Stethoscope size={18} color="#0f766e" />
-            <h2 className="card-title">Diagnose Screen — Role 2 Integration Slot</h2>
+    <div className="page-gutter py-8">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <section
+          className="surface-card rounded-xl p-6 sm:p-7"
+          aria-labelledby="diagnose-page-title"
+        >
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                <SourceBadge source="evaluation_artifact" />
+                <span className="border-l border-line pl-4 font-mono text-muted">
+                  Role 2 Integration Slot
+                </span>
+              </div>
+              <div>
+                <h1
+                  id="diagnose-page-title"
+                  className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+                >
+                  Failure Diagnosis &amp; Oracle Replay
+                </h1>
+                <p className="mt-1.5 max-w-2xl text-sm text-ink-2">
+                  Reserved for Role 2&apos;s Diagnose screen: failure-type × language matrix with
+                  Tamil and Tanglish highlighted, plus per-case oracle replay showing whether extra
+                  context confused the model or the model failed on its own.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                to="/fix"
+                className="fx-magnet inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white"
+              >
+                Open Fix Workbench
+                <ArrowRight size={15} />
+              </Link>
+              <Link
+                to="/report"
+                className="fx-fill inline-flex items-center gap-2 rounded-lg border border-line bg-canvas px-4 py-2.5 text-sm font-semibold text-ink"
+              >
+                Doctor&apos;s Report
+              </Link>
+            </div>
           </div>
-          <p className="card-desc">
-            Failure-type × language matrix with Tamil &amp; Tanglish highlighted, plus per-case
-            oracle replay comparing original vs oracle-context answers.
-          </p>
-        </div>
-        <SourceBadge source="evaluation_artifact" />
-      </div>
+        </section>
 
-      <div className="data-table-wrap">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Contract Endpoint</th>
-              <th>Owner</th>
-              <th>Purpose</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="mono">GET /api/runs/&#123;id&#125;/summary?arm=A|B|C|D</td>
-              <td>Role 2</td>
-              <td>Accuracy counts and Wilson confidence intervals by failure type and language.</td>
-            </tr>
-            <tr>
-              <td className="mono">GET /api/cases/&#123;case_id&#125;</td>
-              <td>Role 2</td>
-              <td>Case details across arms A, B, C, and D (raw vs effective answers).</td>
-            </tr>
-            <tr>
-              <td className="mono">GET /api/cases/&#123;case_id&#125;/diagnosis</td>
-              <td>Role 2</td>
-              <td>Original answer, oracle-replay answer, and root-cause explanation.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <section className="surface-card rounded-xl p-6" aria-labelledby="role2-contract-heading">
+          <SectionHeader
+            id="role2-contract-heading"
+            eyebrow="Contract handoff"
+            title="Role 2 backend endpoints"
+            description="Mount routers in backend/app/main.py and replace frontend/src/pages/DiagnosePage.tsx."
+          />
 
-      <div style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <Link to="/fix" className="btn btn-primary">
-          Jump to Fix Comparison (Arm A–D)
-          <ArrowRight size={14} />
-        </Link>
-        <Link to="/report" className="btn">
-          View Executive Report
-        </Link>
+          <div className="mt-5 divide-y divide-line border-t border-line">
+            {ROLE2_ENDPOINTS.map((ep) => (
+              <article
+                key={ep.id}
+                className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 py-3.5 md:grid-cols-[2rem_4.5rem_16rem_minmax(0,1fr)]"
+              >
+                <span className="label-mono text-muted">{ep.id}</span>
+                <span className="label-mono font-semibold text-brand">{ep.method}</span>
+                <span className="font-mono text-sm font-semibold text-ink">{ep.path}</span>
+                <p className="col-start-2 text-sm text-ink-2 md:col-start-auto">{ep.detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );
