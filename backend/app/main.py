@@ -40,17 +40,15 @@ def create_app() -> FastAPI:
     app.include_router(report.router)
 
     # Role 1 & Role 2 mount points:
-    from backend.app.routers import compare, fixes
+    from backend.app.routers import compare, diagnose, fixes
 
     app.include_router(compare.router)
     app.include_router(fixes.router)
+    app.include_router(diagnose.router)
     # Role 1 (uncomment once merged):
     # from backend.app.routers import query, runs
     # app.include_router(query.router)
     # app.include_router(runs.router)
-    # Role 2 Diagnose endpoints (uncomment once added):
-    # from backend.app.routers import diagnose
-    # app.include_router(diagnose.router)
 
     return app
 

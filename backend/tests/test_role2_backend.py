@@ -104,3 +104,72 @@ def test_wilson_interval_bounds() -> None:
 
     with pytest.raises(ValueError):
         wilson_interval(11, 10)
+
+
+def test_suites_endpoint(monkeypatch, tmp_path: Path) -> None:
+    data_dir = tmp_path / "data"
+    part_b = data_dir / "part_b"
+    part_b.mkdir(parents=True)
+    (part_b / "heldout_cases.jsonl").write_text("", encoding="utf-8")
+
+    monkeypatch.setenv("DATA_DIR", str(data_dir))
+    client = TestClient(create_app())
+
+    resp = client.get("/api/suites")
+    assert resp.status_code == 200
+    suites = {s["id"]: s["available"] for s in resp.json()["suites"]}
+    assert suites["adversarial_heldout_90"] is True
+    assert suites["baseline_50"] is False
+
+
+def test_run_summary_with_wilson_and_tamil_highlight(monkeypatch, tmp_path: Path) -> None:
+    artifacts_root = _seed_artifact(tmp_path)
+    monkeypatch.setenv("ARTIFACTS_DIR", str(artifacts_root))
+    client = TestClient(create_app())
+
+    resp = client.get("/api/runs/latest/summary?arm=D")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["source"] == "evaluation_artifact"
+    assert body["arm"] == "D"
+    assert body["total"] == 90
+    assert body["correct"] == 85
+    assert 0.0 <= body["wilson_95"]["low"] < body["accuracy"] < body["wilson_95"]["high"] <= 1.0
+
+    tamil = body["by_language"]["Tamil"]
+    assert tamil["highlighted"] is True
+    assert tamil["wilson_95"] is not None
+    assert body["by_language"]["English"]["highlighted"] is False
+
+    bad_arm = client.get("/api/runs/latest/summary?arm=Z")
+    assert bad_arm.status_code == 422
+
+
+def test_case_diagnosis_endpoint(monkeypatch, tmp_path: Path) -> None:
+    payload = {
+        **SAMPLE_EVALUATION,
+        "records": [
+            {
+                "case_id": "CASE-TA-01",
+                "language_label": "Tamil",
+                "category": "unit_conversion",
+                "base_answer": "12 days",
+                "arms": {"A": {"answer": "12 days", "abstain": False, "correct": False}},
+            }
+        ],
+    }
+    artifacts_root = _seed_artifact(tmp_path, payload=payload)
+    monkeypatch.setenv("ARTIFACTS_DIR", str(artifacts_root))
+    client = TestClient(create_app())
+
+    ok = client.get("/api/cases/CASE-TA-01/diagnosis")
+    assert ok.status_code == 200
+    body = ok.json()
+    assert body["case_id"] == "CASE-TA-01"
+    assert body["original_answer"] == "12 days"
+    assert body["oracle_answer"] is None
+    assert body["diagnosis_label"] == "oracle_not_run"
+
+    missing = client.get("/api/cases/NO-SUCH-CASE/diagnosis")
+    assert missing.status_code == 404
+    assert missing.json()["error"]["code"] == "case_not_found"
