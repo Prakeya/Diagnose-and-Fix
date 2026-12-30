@@ -1,8 +1,0 @@
-{
-  "run_id": "part_b_heldout_A_baseline",
-  "cases": 90,
-  "new_cases_this_invocation": 48,
-  "wall_seconds": 1278.8,
-  "answers_file": "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/part_b/part_b_heldout_A_baseline/answers.jsonl",
-  "finished_at": "2026-12-12T09:11:39.680+00:00"
-}
