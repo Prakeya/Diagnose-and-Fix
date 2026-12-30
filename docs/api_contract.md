@@ -1,3 +1,9 @@
+> **Role 3 upgrade note (`part_b_v3`).** Endpoint shapes, arm A–D semantics, and
+> error dictionaries in this contract are unchanged. Verifier outputs now report
+> `verifier_version="part_b_v3"` and additive claim/diagnostic keys; repair adds
+> multilingual output and the additive reasons listed in `docs/role3_changelog.md`.
+> The v1 examples below remain structurally valid; see section 12 for details.
+
 # API Contract: `/api/query`, `/api/runs`, `/api/compare` and `/api/fixes`
 
 ## 1. Repository inspection and status
@@ -208,9 +214,9 @@ The following response uses actual values from
   "source": "evaluation_artifact",
   "evaluation_id": "eval_heldout_full_90",
   "created_at": "2026-12-12T09:11:57.502+00:00",
-  "cases_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/part_b/heldout_cases.jsonl",
+  "cases_path": "data/part_b/heldout_cases.jsonl",
   "cases_sha256": "97ce4229bb4c576b5f0a68e168563ae9141b8e6ac74062c4598cc5cc5212ff2c",
-  "answers_path": "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/part_b/part_b_heldout_A_baseline/answers.jsonl",
+  "answers_path": "artifacts/part_b/part_b_heldout_A_baseline/answers.jsonl",
   "answers_sha256": "c5a300476f4ff2f5f3543b8a834eeddfdda9cb4ee534854f0d18df690d60f5a4",
   "summaries": {
     "A": {
@@ -387,13 +393,17 @@ Top-level fields (ALL PROPOSED selectors/envelope fields; values grounded in exi
 | `uses_extractive_repair` | boolean | Whether the fix runs `ExtractiveRepair`. |
 | `when_flagged` | string or null | Action taken when verifier reports `flagged == true`: `"replace_with_abstention"` for B/C, `"extractive_repair"` for D, `null` for baseline A. |
 | `abstain_phrase` | string or null | Fixed abstention phrase `"I don't have enough information in the provided documents."` used when the fix abstains (gating in B/C; repair scope guards / missing target or facts in D); `null` for baseline A. |
-| `verifier_actions` | array of strings | Raw verifier `action` values that can lead to a flag for the associated verifier: `["accept", "review", "flag_support"]` for support-only (B); `["accept", "review", "flag_support", "flag_scope"]` for context-aware (C/D). |
+| `verifier_actions` | array of strings | Raw verifier `action` values that can lead to a flag for the associated verifier: `["accept", "review", "flag_support"]` for support-only (B); `["accept", "review", "flag_support", "flag_scope", "flag_language"]` for context-aware (C/D). |
 | `repair_reasons` | array of strings | Actual `ExtractiveRepair.repair()` reasons for D; empty array for B/C and baseline. See below. |
 
 For arm D, `repair_reasons` must list the exact values produced by `src/diagnose_fix/repair.py`:
 
 - `not_flagged`
 - `review_not_repaired`
+- `conflicting_evidence`
+- `ambiguous_question`
+- `malformed_verifier_output`
+- `review_abstained`
 - `scope_guard:wrong_entity`
 - `scope_guard:wrong_category`
 - `scope_guard:wrong_attribute`
@@ -486,7 +496,7 @@ Response:
       "uses_extractive_repair": false,
       "when_flagged": "replace_with_abstention",
       "abstain_phrase": "I don't have enough information in the provided documents.",
-      "verifier_actions": ["accept", "review", "flag_support", "flag_scope"],
+      "verifier_actions": ["accept", "review", "flag_support", "flag_scope", "flag_language"],
       "repair_reasons": []
     },
     {
@@ -500,10 +510,14 @@ Response:
       "uses_extractive_repair": true,
       "when_flagged": "extractive_repair",
       "abstain_phrase": "I don't have enough information in the provided documents.",
-      "verifier_actions": ["accept", "review", "flag_support", "flag_scope"],
+      "verifier_actions": ["accept", "review", "flag_support", "flag_scope", "flag_language"],
       "repair_reasons": [
         "not_flagged",
         "review_not_repaired",
+        "conflicting_evidence",
+        "ambiguous_question",
+        "malformed_verifier_output",
+        "review_abstained",
         "scope_guard:wrong_entity",
         "scope_guard:wrong_category",
         "scope_guard:wrong_attribute",
@@ -554,7 +568,7 @@ Request body (`Content-Type: application/json`):
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `question` | string | yes | — | User question. Must be a non-empty string after whitespace trimming; `LivePipeline.run_pipeline` raises `ValueError("question must be a non-empty string")` otherwise. |
-| `language` | string or null | no | `null` | Free-form language label passed unchanged to `RAGPipeline.answer(question, language_label=language)` and echoed back as response `language`. Existing pipelines use labels such as `"English"`, `"Hindi"`, etc.; it is not a language code and does not select retrieval/verification rules. |
+| `language` | string or null | no | `null` | Optional free-form language hint echoed back unchanged as response `language`. Internally `LivePipeline` resolves it with `detect_language(question, language)` and passes that canonical label to `RAGPipeline.answer(question, language_label=resolved_language)` and `verifier.verify(..., language=resolved_language)`; recognized labels add an answer-language prompt rule and enable context-aware language checks (C/D). It does not select retrieval. |
 | `arm` | string | no | `"A"` | Experimental arm. `LivePipeline.run_pipeline` applies `str(arm).upper()` then requires membership in `{"A", "B", "C", "D"}`. Response `arm` is uppercase. Lowercase input such as `"d"` is accepted and normalized to `"D"`. |
 | `fixes` | array of strings or null | no | `null` | **Not a fix selector.** Current implementation accepts only `null`, `[]`, or Python `()`; any non-empty value raises `NotImplementedError("Custom fixes are not implemented. Use arm A, B, C or D.")`. Use `arm` to select a fix. |
 
@@ -576,20 +590,20 @@ On success, HTTP `200` with the exact dictionary returned by `LivePipeline.run_p
 | `answer` | string | **Raw** pipeline answer (`baseline_record["generation"]["answer"]`) before arm processing. |
 | `repaired_answer` | string | **Effective** answer after arm processing. Arm A: same as `answer`. B/C: `answer` unless flagged, then `ABSTAIN_PHRASE`. D: repair result (may equal `answer`, a repaired fact string, `"Yes."`/`"No."`, or `ABSTAIN_PHRASE`). |
 | `abstained` | boolean | Final arm abstention. A: `generation.abstain OR detect_abstention(answer)`. B/C: `true` if verifier `flagged` else baseline abstention. D: `detect_abstention(repaired_answer)`. |
-| `verifier_action` | string | Live-level status, **not** raw verifier action: `"not_checked"` (arm A), `"pass"` (raw action `"accept"`), `"flag"` (raw action `"review"`, `"flag_support"`, or `"flag_scope"`), `"error"` (error response only). |
-| `verifier_reason` | string | Empty string for arm A. Otherwise formatted as `action=<raw action>; support: <detail>; scope: <detail>` with `; format: True` appended when `format_warning` is truthy; sections without detail are omitted. |
+| `verifier_action` | string | Live-level status, **not** raw verifier action: `"not_checked"` (arm A), `"pass"` (raw action `"accept"`), `"flag"` (raw action `"review"`, `"flag_support"`, `"flag_scope"`, or `"flag_language"`), `"error"` (error response only). |
+| `verifier_reason` | string | Empty string for arm A. Otherwise formatted as `action=<raw action>; support: <detail>; scope: <detail>; language_check: <detail>` with `; format: True` appended when `format_warning` is truthy; sections without detail are omitted. |
 | `retrieved_doc_ids` | array of strings | Unique doc IDs from `retrieval["doc_hits"]` in order; fallback to `[str(x) for x in context_doc_ids]` if empty. |
 | `retrieved_documents` | array of objects | `{"doc_id": string, "text": string}` for each ID in `context_doc_ids` where `rag.parent_text_by_doc` has text (full parent document text). |
 | `citations` | array of strings | `generation["valid_citations"]` (citations filtered to `context_doc_ids`). |
 | `latency_s` | number (float) | Seconds. Uses `baseline_record["timings"]["total_ms"] / 1000.0` when numeric, otherwise wall elapsed seconds. Not milliseconds. |
 | `repair_changed` | boolean | From repair for arm D; `false` for arms A/B/C. |
-| `repair_reason` | string | `"not_applicable"` for arms A/B/C; actual repair reason code for D; `"pipeline_error"` on error. D reasons include `not_flagged`, `review_not_repaired`, the `scope_guard:*` codes, `no_mapped_entity_or_attribute`, `source_fact_unavailable`, `polarity_repair`, `extractive_repair`. |
-| `verifier_details` | object or null | Full raw verifier output (including raw `action`, `flagged`, `intent`, `support`, `scope`); `null` for arm A or if verification did not run. Do not confuse raw `verifier_details.action` with live `verifier_action`. |
+| `repair_reason` | string | `"not_applicable"` for arms A/B/C; actual repair reason code for D; `"pipeline_error"` on error. D reasons include `not_flagged`, `review_not_repaired`, `conflicting_evidence`, `ambiguous_question`, `malformed_verifier_output`, `review_abstained`, the `scope_guard:*` codes, `no_mapped_entity_or_attribute`, `source_fact_unavailable`, `polarity_repair`, `extractive_repair`. |
+| `verifier_details` | object or null | Full raw verifier output (including raw `action`, `flagged`, `intent`, `support`, `scope`, `language`, `language_check`); `null` for arm A or if verification did not run. Do not confuse raw `verifier_details.action` with live `verifier_action`. |
 
 Arm-specific integration guarantees (implemented):
 
 - Arm B uses `SupportOnlyVerifier`; arms C and D use `ContextAwareVerifier`.
-- B and C abstain whenever `verification["flagged"]` is true, which includes raw actions `review`, `flag_support`, and `flag_scope` (not only `accept` vs others at live level).
+- B and C abstain whenever `verification["flagged"]` is true, which includes raw actions `review`, `flag_support`, `flag_scope`, and `flag_language` (not only `accept` vs others at live level).
 - Arm D always delegates to `ExtractiveRepair.repair(...)`; it does **not** automatically abstain for every flagged answer. For example, raw action `review` returns the unchanged answer with `repair_reason: "review_not_repaired"`.
 - `answer` is raw; `repaired_answer` is effective. Consumers must use `repaired_answer` to display the selected arm's final answer and `answer` only as baseline output.
 
@@ -645,7 +659,7 @@ Query results are not persisted by `LivePipeline` or this contract.
 ### 4.7 Request IDs and QIDs
 
 - The HTTP request has no `request_id` or `qid` field.
-- `LivePipeline.run_pipeline` does not accept a `qid`; it calls `self.rag.answer(question, language_label=language)`, so the baseline record's `qid` is `null`, and `verifier_details.qid` is also `null`.
+- `LivePipeline.run_pipeline` does not accept a `qid`; it resolves `resolved_language = detect_language(question, language)`, calls `self.rag.answer(question, language_label=resolved_language)` and `verifier.verify(..., language=resolved_language)`, so the baseline record's `qid` is `null`, and `verifier_details.qid` is also `null`. The response `language` remains the raw request echo, not the resolved label.
 - The response has no top-level `qid` or `request_id`.
 - `qid` is used in **offline** runs (`scripts/part_b/run_cases.py:88-93` passes `qid=case["case_id"]`) and appears as `records[].case_id`/verifier `qid` in evaluation artifacts. Do not treat those as HTTP request IDs. If a backend later adds request tracing headers/fields, they are separate from `qid` and require a contract change.
 
@@ -666,7 +680,7 @@ Accept: application/json
 }
 ```
 
-Response (`200 OK`, actual field values from a live arm D run; `retrieved_documents[].text` is truncated in this example for readability, and `verifier_details` is the exact `part_b_v1` output for the cited inputs):
+Response (`200 OK`, actual field values from a live arm D run; `retrieved_documents[].text` is truncated in this example for readability, and `verifier_details` is the historical `part_b_v1` output for the cited inputs; section 12 lists the additive current `part_b_v3` fields):
 
 ```json
 {
@@ -845,17 +859,17 @@ Response (`200 OK`, actual values from `artifacts/part_b/part_b_heldout_A_baseli
       "run_id": "part_b_heldout_A_baseline",
       "created_at": "2026-12-12T08:50:20.897+00:00",
       "finished_at": "2026-12-12T09:11:39.680+00:00",
-      "cases_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/part_b/heldout_cases.jsonl",
+      "cases_path": "data/part_b/heldout_cases.jsonl",
       "cases_sha256": "97ce4229bb4c576b5f0a68e168563ae9141b8e6ac74062c4598cc5cc5212ff2c",
       "num_cases": 90,
       "new_cases_this_invocation": 48,
       "wall_seconds": 1278.8,
-      "answers_file": "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/part_b/part_b_heldout_A_baseline/answers.jsonl",
+      "answers_file": "artifacts/part_b/part_b_heldout_A_baseline/answers.jsonl",
       "experiment": {
         "experiment_name": "baseline_bge_m3_qwen3_4b",
         "embedding": {
           "model_name": "BAAI/bge-m3",
-          "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+          "model_path": "models/bge-m3",
           "device": "cpu",
           "batch_size": 16,
           "max_seq_length": 512,
@@ -876,7 +890,7 @@ Response (`200 OK`, actual values from `artifacts/part_b/part_b_heldout_A_baseli
         "llm": {
           "model_name": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
           "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
-          "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "model_path": "models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
           "n_ctx": 4096,
           "n_threads": 14,
           "n_batch": 256,
@@ -908,9 +922,34 @@ Response (`200 OK`, actual values from `artifacts/part_b/part_b_heldout_A_baseli
 - **Arm identifiers:** `"A"`, `"B"`, `"C"`, `"D"` are consistent across `/api/query`, `/api/fixes`, `/api/compare`, `evaluate_arms.py`, and `src/live_pipeline.py`. `/api/query` accepts case-insensitive arm strings, normalizes to uppercase, and returns uppercase `arm`.
 - **Fixes is not a selector:** `/api/fixes` Fix `id`/`arm` values map to `arm` on `/api/query` (`POST`), not to the `fixes` request field. Non-empty `fixes` is rejected by `live_pipeline` with `NotImplementedError`; `/api/fixes` mirrors this in `custom_fixes`.
 - **Fix status vs live result:** `/api/fixes` `status: "implemented"` describes code availability, not a live verification result. Per-request results are in `/api/query` fields `verifier_action`, `verifier_reason`, `abstained`, `repair_changed`, `repair_reason`, `verifier_details` (and `repair.reason` inside evaluation artifacts).
-- **Verifier action mapping:** `/api/query` exposes live `verifier_action` (`pass`/`flag`/`not_checked`/`error`); `/api/fixes` lists raw verifier actions (`accept`, `review`, `flag_support`, `flag_scope`); `/api/query` `verifier_details.action` carries the raw value. Mapping is: raw `accept` → live `pass`; raw `review`, `flag_support`, `flag_scope` → live `flag`; arm A → `not_checked`; exception → `error`.
+- **Verifier action mapping:** `/api/query` exposes live `verifier_action` (`pass`/`flag`/`not_checked`/`error`); `/api/fixes` lists raw verifier actions (`accept`, `review`, `flag_support`, `flag_scope`, plus `flag_language` for context-aware C/D); `/api/query` `verifier_details.action` carries the raw value. Mapping is: raw `accept` → live `pass`; raw `review`, `flag_support`, `flag_scope`, `flag_language` → live `flag`; arm A → `not_checked`; exception → `error`.
 - **Raw vs effective answers:** `/api/query` exposes both `answer` (raw) and `repaired_answer` (effective); `/api/compare` summarizes effective arm outcomes and does not expose `base_answer` vs per-arm answers; source evaluation records distinguish `base_answer` and `arms[arm].answer` (see section 2.5).
 - **Latency units:** `/api/query` `latency_s` and `/api/runs` `wall_seconds` are seconds (floats). Neither endpoint returns milliseconds. `/api/compare` does not expose latency.
 - **Request IDs vs QIDs:** No HTTP endpoint defines `request_id` or `qid` request fields. `/api/query` returns `verifier_details.qid: null` because `live_pipeline` does not pass a `qid` to `RAGPipeline.answer`. Offline `/api/compare` and `/api/runs` artifacts use `case_id` / `qid` as described in sections 2.7 and 5.6.
 - **Status/error handling:** `/api/query` preserves the live dictionary's `status: "ok"`/`"error"` values; validation exceptions are mapped to `400`/`501`/`503`, and caught pipeline exceptions (`status: "error"`) to `500` with the exact live error dict. `/api/compare`, `/api/runs`, and `/api/fixes` have only read/static errors (`400`/`404`/`500` as documented).
 - **Database:** No database schema, authentication, CORS, rate limiting, or persistence is implied by any endpoint.
+
+
+---
+
+## 12. Role 3 upgrade notes (`part_b_v3`, language-matched-repair hardening)
+
+- `verifier_details.verifier_version` is now `part_b_v3` for both wired verifiers; `verifier_details` keeps all v1 keys (`qid`, `question`, `answer`, `format_warning`, `intent`, `support`, `scope`, `action`, `flagged`, `used_ground_truth`) and adds `question_id`, `claim_results`, `language`, `language_check`, `answer_available`, `answer_recovered`, and intent fields including `unknown_model_tokens`. `language` is the canonical target language; `language_check` carries `status`/`detail`/`target_language`/`answer_language`.
+- Wired `verifier_type` values remain `"support_only"` and `"context_aware"`; `verifier_v2.py` exposes compatibility aliases to the same v3 context-aware engine (`entity_claim` only when called explicitly).
+- Context-aware verification may emit raw action `flag_language` when an otherwise supported/not-scope-flagged answer does not match the resolved target language. Support-only verification never emits scope or language flags. Action precedence is malformed `review` → abstention handling → scope → support → ambiguity/review → language. Live mapping collapses `flag_language` to `verifier_action: "flag"`; B/C gate it to `ABSTAIN_PHRASE`; D repairs it into the target language with `extractive_repair`/`polarity_repair` or safe-abstains.
+- The request `language` hint is resolved by `LivePipeline` with `detect_language(question, language)`; the resolved canonical label is passed to `RAGPipeline.answer(language_label=...)` and `verifier.verify(language=...)` but is not added as a response field. Response/error `language` remains the raw request echo.
+- Recognized labels (`English`, `Hindi`, `Telugu`, `Kannada`, `Tamil`, `Tanglish`, `Hinglish`) append an answer-language directive in `RAGPipeline` prompt construction; `None`/unknown labels leave the frozen prompt unchanged.
+- Arm D repair reasons additionally include `conflicting_evidence`, `ambiguous_question`, `malformed_verifier_output` and `review_abstained`. Repair is hardened against malformed `verifier_out` containers (safe `ABSTAIN_PHRASE` + `malformed_verifier_output` rather than raising), and a `review` action no longer returns an unsafe non-abstaining answer unchanged: it abstains safely unless the answer already abstains (`review_not_repaired`).
+- Repaired facts and yes/no answers are localized according to the question language (English, Hindi, Telugu, Kannada, Tamil, Tanglish, Hinglish); the canonical `ABSTAIN_PHRASE` remains English.
+- `POST /api/query` validation and error dictionaries are unchanged; malformed generation/retrieval containers are normalized into valid list/string shapes before verification rather than surfacing as pipeline errors where possible.
+- Evaluation artifacts gain additive language/entity-scoped metrics (`entity_scoped_correct`, `correct_with_language`, `language_diagnostics`, context-aware action counts); legacy `correct` and false-flag metrics remain present for compatibility.
+
+---
+
+## 13. Role 3 hybrid semantic upgrade (`part_b_v4_hybrid`)
+
+- Legacy deterministic behavior and the 17-field live response/error contract are unchanged. `verifier_details.verifier_version` remains `part_b_v3` when no semantic engine is supplied (or semantic policy is `off`); hybrid runs report `part_b_v4_hybrid` with `semantic_version: "part_b_v4_hybrid_semantic"`.
+- Additive live/execution fields may include `semantic_mode`, `semantic_policy`, `semantic_version`, `source`, `shared_baseline_s`, `pipeline_elapsed_s`, `repair_details`, `semantic_analysis`, `semantic_effect`, `atomic_claims` and `claim_complexity`; proposed HTTP endpoints must ignore or preserve these additively rather than treating them as required inputs.
+- `verifier_details.semantic_analysis` carries `status`, `verdict`, `usable`, `valid`, `claims`, `rejected_claims`, `raw_response`, `model`, `backend`, `version`, `latency_ms`, `model_latency_ms`, `cache_hit` and `reason`. Semantic evidence is advisory except through the deterministic safety gates; deterministic contradictions/scope/language/malformed-output rules remain authoritative.
+- No new HTTP endpoints are defined. `/api/fixes` remains static code metadata; hybrid availability is opt-in (`semantic_engine` / `semantic_mode`) and does not replace arms A–D or the deterministic `ExtractiveRepair` fallback. Additive repair reason values include `semantic_evidence_repair` (accepted evidence-constrained proposal) and explicit semantic rejection reasons (e.g. `repair_numeric_unit_unresolved`, `repair_not_supported:*`, `repair_language_mismatch:*`), all falling back to deterministic repair/abstention.
+- Benchmark artifacts are file-backed: `artifacts/part_b_live/` holds live runs (currently a resumable incomplete snapshot: 213/480 records, 54 cases), and `artifacts/part_b_live_replay/` holds explicitly labeled frozen-answer replays. Replay manifests set `replay_only: true` and `generation_mode: "replay_frozen_live_answers"`; consumers must not present replay artifacts as new live generation results.

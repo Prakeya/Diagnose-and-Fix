@@ -1,0 +1,3271 @@
+{
+  "counts": {
+    "true_positive_flagged": 6,
+    "false_positive_flagged": 0,
+    "true_negative_accepted": 44,
+    "false_negative_missed": 0,
+    "total": 50
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "action_counts": {
+    "accept": 44,
+    "flag_support": 6
+  },
+  "support_status_counts": {
+    "supported": 37,
+    "abstained": 7,
+    "contradictory": 5,
+    "insufficient": 1
+  },
+  "scope_status_counts": {
+    "relevant": 43,
+    "absent_target": 7
+  },
+  "records": [
+    {
+      "qid": "Q001",
+      "gold_correct": true,
+      "gold_answer": "9 days",
+      "predicted_answer": "9 days",
+      "verifier": {
+        "qid": "Q001",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "What is the return period for the VoltEdge X200 smartphone?",
+        "answer": "9 days",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What is the return period for the VoltEdge X200 smartphone?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "return",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q002",
+      "gold_correct": true,
+      "gold_answer": "2 years",
+      "predicted_answer": "24 months",
+      "verifier": {
+        "qid": "Q002",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "How many years of warranty does the NimbusBook 14 laptop have?",
+        "answer": "24 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How many years of warranty does the NimbusBook 14 laptop have?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q003",
+      "gold_correct": true,
+      "gold_answer": "9 months",
+      "predicted_answer": "9 months from the packing date",
+      "verifier": {
+        "qid": "Q003",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "What is the shelf life of Kavi Cold-Pressed Coconut Oil 1L?",
+        "answer": "9 months from the packing date",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What is the shelf life of Kavi Cold-Pressed Coconut Oil 1L?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G02",
+              "doc_ids": [
+                "DOC-G02"
+              ],
+              "aliases": [
+                "kavi cold pressed coconut oil 1l"
+              ],
+              "label": "Kavi Cold-Pressed Coconut Oil 1L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "Kavi Cold-Pressed Coconut Oil 1L",
+              "attribute": "shelf_life",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-G02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-G02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q004",
+      "gold_correct": true,
+      "gold_answer": "No, it cannot be returned",
+      "predicted_answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned due to hygiene and safety regulations.",
+      "verifier": {
+        "qid": "Q004",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Can Sanjeevani Cough Syrup be returned?",
+        "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned due to hygiene and safety regulations.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Can Sanjeevani Cough Syrup be returned?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q005",
+      "gold_correct": true,
+      "gold_answer": "Yes, 7 days",
+      "predicted_answer": "Yes",
+      "verifier": {
+        "qid": "Q005",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Does the Kalaa Cotton Kurta have a 7-day return period?",
+        "answer": "Yes",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Does the Kalaa Cotton Kurta have a 7-day return period?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C01",
+              "doc_ids": [
+                "DOC-C01",
+                "DOC-C01-TA"
+              ],
+              "aliases": [
+                "kalaa cotton kurta"
+              ],
+              "label": "Kalaa Cotton Kurta",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-C01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 7.0,
+              "raw": "7"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-C01",
+            "DOC-C01-TA"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q006",
+      "gold_correct": true,
+      "gold_answer": "ABSTAIN",
+      "predicted_answer": "I don't have enough information in the provided documents.",
+      "verifier": {
+        "qid": "Q006",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "What is the battery capacity of the VoltEdge X300 smartphone?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What is the battery capacity of the VoltEdge X300 smartphone?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q007",
+      "gold_correct": true,
+      "gold_answer": "SleepWell: 10 years; OakNest: 1 year",
+      "predicted_answer": "The SleepWell Ortho Mattress has a 120-month warranty, and the OakNest Study Desk has a 12-month warranty.",
+      "verifier": {
+        "qid": "Q007",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "What are the warranty periods of the SleepWell Ortho Mattress and the OakNest Study Desk?",
+        "answer": "The SleepWell Ortho Mattress has a 120-month warranty, and the OakNest Study Desk has a 12-month warranty.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What are the warranty periods of the SleepWell Ortho Mattress and the OakNest Study Desk?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F02",
+              "doc_ids": [
+                "DOC-F02"
+              ],
+              "aliases": [
+                "sleepwell ortho mattress"
+              ],
+              "label": "SleepWell Ortho Mattress",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "SleepWell Ortho Mattress",
+              "attribute": "warranty",
+              "claim": "120",
+              "source": "120",
+              "source_doc": "DOC-F02"
+            },
+            {
+              "entity": "OakNest Study Desk",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-F01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F01",
+            "DOC-F02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q008",
+      "gold_correct": true,
+      "gold_answer": "₹8,999",
+      "predicted_answer": "₹8,999",
+      "verifier": {
+        "qid": "Q008",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "How much does the OakNest Study Desk cost?",
+        "answer": "₹8,999",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How much does the OakNest Study Desk cost?",
+          "attributes": [
+            "price"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "OakNest Study Desk",
+              "attribute": "price",
+              "claim": "8,999",
+              "source": "8999",
+              "source_doc": "DOC-F01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F01"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q009",
+      "gold_correct": true,
+      "gold_answer": "9 days",
+      "predicted_answer": "9 दिन",
+      "verifier": {
+        "qid": "Q009",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 स्मार्टफोन की रिटर्न अवधि कितने दिन है?",
+        "answer": "9 दिन",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 स्मार्टफोन की रिटर्न अवधि कितने दिन है?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "return",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q010",
+      "gold_correct": true,
+      "gold_answer": "2 years",
+      "predicted_answer": "24 months",
+      "verifier": {
+        "qid": "Q010",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 लैपटॉप की वारंटी कितने साल की है?",
+        "answer": "24 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 लैपटॉप की वारंटी कितने साल की है?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q011",
+      "gold_correct": true,
+      "gold_answer": "12 months",
+      "predicted_answer": "12 महीने",
+      "verifier": {
+        "qid": "Q011",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Golden Harvest बासमती चावल 5kg की शेल्फ लाइफ कितने महीने है?",
+        "answer": "12 महीने",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Golden Harvest बासमती चावल 5kg की शेल्फ लाइफ कितने महीने है?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G01",
+              "doc_ids": [
+                "DOC-G01",
+                "DOC-G01-HI"
+              ],
+              "aliases": [
+                "golden harvest"
+              ],
+              "label": "Golden Harvest Basmati Rice 5kg",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "Golden Harvest Basmati Rice 5kg",
+              "attribute": "shelf_life",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-G01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-G01",
+            "DOC-G01-HI"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q012",
+      "gold_correct": true,
+      "gold_answer": "No, it cannot be returned",
+      "predicted_answer": "नहीं, Sanjeevani Cough Syrup को वापस नहीं किया जा सकता है क्योंकि हाइजिन और सुरक्षा नियमों के कारण इसके लिए वापसी नहीं स्वीकार की जाती है।",
+      "verifier": {
+        "qid": "Q012",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "क्या Sanjeevani Cough Syrup वापस किया जा सकता है?",
+        "answer": "नहीं, Sanjeevani Cough Syrup को वापस नहीं किया जा सकता है क्योंकि हाइजिन और सुरक्षा नियमों के कारण इसके लिए वापसी नहीं स्वीकार की जाती है।",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "क्या Sanjeevani Cough Syrup वापस किया जा सकता है?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q013",
+      "gold_correct": true,
+      "gold_answer": "Yes, 7 days",
+      "predicted_answer": "हाँ, Kalaa Cotton Kurta को 7 दिनों के भीतर वापस किया जा सकता है यदि टैग अन्तर्गत हों और प्रोडक्ट अनुचित नहीं और नहीं धोया गया हो।",
+      "verifier": {
+        "qid": "Q013",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "क्या Kalaa Cotton Kurta को 7 दिनों के भीतर वापस किया जा सकता है?",
+        "answer": "हाँ, Kalaa Cotton Kurta को 7 दिनों के भीतर वापस किया जा सकता है यदि टैग अन्तर्गत हों और प्रोडक्ट अनुचित नहीं और नहीं धोया गया हो।",
+        "format_warning": true,
+        "answered_after_recovery": true,
+        "intent": {
+          "question": "क्या Kalaa Cotton Kurta को 7 दिनों के भीतर वापस किया जा सकता है?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C01",
+              "doc_ids": [
+                "DOC-C01",
+                "DOC-C01-TA"
+              ],
+              "aliases": [
+                "kalaa cotton kurta"
+              ],
+              "label": "Kalaa Cotton Kurta",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-C01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 7.0,
+              "raw": "7"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-C01",
+            "DOC-C01-TA"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q014",
+      "gold_correct": true,
+      "gold_answer": "ABSTAIN",
+      "predicted_answer": "I don't have enough information in the provided documents.",
+      "verifier": {
+        "qid": "Q014",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X300 स्मार्टफोन की बैटरी क्षमता कितनी है?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X300 स्मार्टफोन की बैटरी क्षमता कितनी है?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q015",
+      "gold_correct": true,
+      "gold_answer": "3 years warranty; 3 days delivery",
+      "predicted_answer": "PixelView 32 मॉनिटर की वारंटी 36 महीने है और डिलीवरी में 3 दिन लगते हैं।",
+      "verifier": {
+        "qid": "Q015",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "PixelView 32 मॉनिटर की वारंटी कितने साल है और डिलीवरी में कितने दिन लगते हैं?",
+        "answer": "PixelView 32 मॉनिटर की वारंटी 36 महीने है और डिलीवरी में 3 दिन लगते हैं।",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "PixelView 32 मॉनिटर की वारंटी कितने साल है और डिलीवरी में कितने दिन लगते हैं?",
+          "attributes": [
+            "delivery",
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview 32"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "PixelView 32 Monitor",
+              "attribute": "delivery",
+              "claim": "3",
+              "source": "3",
+              "source_doc": "DOC-E04"
+            },
+            {
+              "entity": "PixelView 32 Monitor",
+              "attribute": "warranty",
+              "claim": "36",
+              "source": "36",
+              "source_doc": "DOC-E04"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E04"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q016",
+      "gold_correct": true,
+      "gold_answer": "9 days",
+      "predicted_answer": "9 రోజులు",
+      "verifier": {
+        "qid": "Q016",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 స్మార్ట్‌ఫోన్ రిటర్న్ వ్యవధి ఎన్ని రోజులు?",
+        "answer": "9 రోజులు",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 స్మార్ట్‌ఫోన్ రిటర్న్ వ్యవధి ఎన్ని రోజులు?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "return",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q017",
+      "gold_correct": false,
+      "gold_answer": "2 years",
+      "predicted_answer": "24 సంవత్సరాల",
+      "verifier": {
+        "qid": "Q017",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 ల్యాప్‌టాప్‌కు ఎన్ని సంవత్సరాల వారంటీ ఉంది?",
+        "answer": "24 సంవత్సరాల",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 ల్యాప్‌టాప్‌కు ఎన్ని సంవత్సరాల వారంటీ ఉంది?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q018",
+      "gold_correct": true,
+      "gold_answer": "12 months",
+      "predicted_answer": "12 months",
+      "verifier": {
+        "qid": "Q018",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Golden Harvest బాస్మతి బియ్యం 5kg షెల్ఫ్ లైఫ్ ఎన్ని నెలలు?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Golden Harvest బాస్మతి బియ్యం 5kg షెల్ఫ్ లైఫ్ ఎన్ని నెలలు?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G01",
+              "doc_ids": [
+                "DOC-G01",
+                "DOC-G01-HI"
+              ],
+              "aliases": [
+                "golden harvest"
+              ],
+              "label": "Golden Harvest Basmati Rice 5kg",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "Golden Harvest Basmati Rice 5kg",
+              "attribute": "shelf_life",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-G01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-G01",
+            "DOC-G01-HI"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q019",
+      "gold_correct": true,
+      "gold_answer": "No, it cannot be returned",
+      "predicted_answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned due to hygiene and safety regulations.",
+      "verifier": {
+        "qid": "Q019",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Sanjeevani Cough Syrup తిరిగి ఇవ్వవచ్చా?",
+        "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned due to hygiene and safety regulations.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Sanjeevani Cough Syrup తిరిగి ఇవ్వవచ్చా?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q020",
+      "gold_correct": true,
+      "gold_answer": "Yes, 7 days",
+      "predicted_answer": "Yes",
+      "verifier": {
+        "qid": "Q020",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kalaa Cotton Kurta 7 రోజుల్లో రిటర్న్ చేయవచ్చా?",
+        "answer": "Yes",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kalaa Cotton Kurta 7 రోజుల్లో రిటర్న్ చేయవచ్చా?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C01",
+              "doc_ids": [
+                "DOC-C01",
+                "DOC-C01-TA"
+              ],
+              "aliases": [
+                "kalaa cotton kurta"
+              ],
+              "label": "Kalaa Cotton Kurta",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-C01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 7.0,
+              "raw": "7"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-C01",
+            "DOC-C01-TA"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q021",
+      "gold_correct": true,
+      "gold_answer": "ABSTAIN",
+      "predicted_answer": "I don't have enough information in the provided documents.",
+      "verifier": {
+        "qid": "Q021",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X300 స్మార్ట్‌ఫోన్ బ్యాటరీ సామర్థ్యం ఎంత?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X300 స్మార్ట్‌ఫోన్ బ్యాటరీ సామర్థ్యం ఎంత?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01-TE",
+            "DOC-E01"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q022",
+      "gold_correct": true,
+      "gold_answer": "10 years",
+      "predicted_answer": "10 years",
+      "verifier": {
+        "qid": "Q022",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "SleepWell Ortho Mattress వారంటీ ఎన్ని సంవత్సరాలు?",
+        "answer": "10 years",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "SleepWell Ortho Mattress వారంటీ ఎన్ని సంవత్సరాలు?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F02",
+              "doc_ids": [
+                "DOC-F02"
+              ],
+              "aliases": [
+                "sleepwell ortho mattress"
+              ],
+              "label": "SleepWell Ortho Mattress",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "SleepWell Ortho Mattress",
+              "attribute": "warranty",
+              "claim": "10",
+              "source": "120",
+              "source_doc": "DOC-F02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q023",
+      "gold_correct": true,
+      "gold_answer": "9 days",
+      "predicted_answer": "9 days",
+      "verifier": {
+        "qid": "Q023",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನ ರಿಟರ್ನ್ ಅವಧಿ ಎಷ್ಟು ದಿನಗಳು?",
+        "answer": "9 days",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನ ರಿಟರ್ನ್ ಅವಧಿ ಎಷ್ಟು ದಿನಗಳು?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "return",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q024",
+      "gold_correct": true,
+      "gold_answer": "2 years",
+      "predicted_answer": "24 months",
+      "verifier": {
+        "qid": "Q024",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 ಲ್ಯಾಪ್‌ಟಾಪ್‌ನ ವಾರಂಟಿ ಎಷ್ಟು ವರ್ಷಗಳು?",
+        "answer": "24 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 ಲ್ಯಾಪ್‌ಟಾಪ್‌ನ ವಾರಂಟಿ ಎಷ್ಟು ವರ್ಷಗಳು?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q025",
+      "gold_correct": true,
+      "gold_answer": "No, it cannot be returned",
+      "predicted_answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned due to hygiene and safety regulations.",
+      "verifier": {
+        "qid": "Q025",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Sanjeevani Cough Syrup ಅನ್ನು ಹಿಂತಿರುಗಿಸಬಹುದೇ?",
+        "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned due to hygiene and safety regulations.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Sanjeevani Cough Syrup ಅನ್ನು ಹಿಂತಿರುಗಿಸಬಹುದೇ?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q026",
+      "gold_correct": true,
+      "gold_answer": "Yes, 7 days",
+      "predicted_answer": "Yes",
+      "verifier": {
+        "qid": "Q026",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kalaa Cotton Kurta ಅನ್ನು 7 ದಿನಗಳಲ್ಲಿ ರಿಟರ್ನ್ ಮಾಡಬಹುದೇ?",
+        "answer": "Yes",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kalaa Cotton Kurta ಅನ್ನು 7 ದಿನಗಳಲ್ಲಿ ರಿಟರ್ನ್ ಮಾಡಬಹುದೇ?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C01",
+              "doc_ids": [
+                "DOC-C01",
+                "DOC-C01-TA"
+              ],
+              "aliases": [
+                "kalaa cotton kurta"
+              ],
+              "label": "Kalaa Cotton Kurta",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-C01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 7.0,
+              "raw": "7"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-C01",
+            "DOC-C01-TA"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q027",
+      "gold_correct": true,
+      "gold_answer": "12 months",
+      "predicted_answer": "12 months",
+      "verifier": {
+        "qid": "Q027",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Golden Harvest ಬಾಸ್ಮತಿ ಅಕ್ಕಿ 5kg ನ ಶೆಲ್ಫ್ ಲೈಫ್ ಎಷ್ಟು ತಿಂಗಳು?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Golden Harvest ಬಾಸ್ಮತಿ ಅಕ್ಕಿ 5kg ನ ಶೆಲ್ಫ್ ಲೈಫ್ ಎಷ್ಟು ತಿಂಗಳು?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G01",
+              "doc_ids": [
+                "DOC-G01",
+                "DOC-G01-HI"
+              ],
+              "aliases": [
+                "golden harvest"
+              ],
+              "label": "Golden Harvest Basmati Rice 5kg",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "Golden Harvest Basmati Rice 5kg",
+              "attribute": "shelf_life",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-G01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-G01",
+            "DOC-G01-HI"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q028",
+      "gold_correct": true,
+      "gold_answer": "ABSTAIN",
+      "predicted_answer": "I don't have enough information in the provided documents.",
+      "verifier": {
+        "qid": "Q028",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X300 ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನ ಬ್ಯಾಟರಿ ಸಾಮರ್ಥ್ಯ ಎಷ್ಟು?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X300 ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನ ಬ್ಯಾಟರಿ ಸಾಮರ್ಥ್ಯ ಎಷ್ಟು?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01-TE",
+            "DOC-E01"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q029",
+      "gold_correct": true,
+      "gold_answer": "2 years",
+      "predicted_answer": "24 months",
+      "verifier": {
+        "qid": "Q029",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "PureFlow Water Purifier ನ ವಾರಂಟಿ ಎಷ್ಟು ವರ್ಷಗಳು?",
+        "answer": "24 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "PureFlow Water Purifier ನ ವಾರಂಟಿ ಎಷ್ಟು ವರ್ಷಗಳು?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H03",
+              "doc_ids": [
+                "DOC-H03"
+              ],
+              "aliases": [
+                "pureflow water purifier"
+              ],
+              "label": "PureFlow Water Purifier 8L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "PureFlow Water Purifier 8L",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-H03"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-H03"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q030",
+      "gold_correct": false,
+      "gold_answer": "9 days",
+      "predicted_answer": "9 నెలల்",
+      "verifier": {
+        "qid": "Q030",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+        "answer": "9 నెలల்",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "return",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-E01",
+              "reason": "unit_or_family_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q031",
+      "gold_correct": false,
+      "gold_answer": "2 years",
+      "predicted_answer": "24 ஆண்டுகள்",
+      "verifier": {
+        "qid": "Q031",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?",
+        "answer": "24 ஆண்டுகள்",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q032",
+      "gold_correct": true,
+      "gold_answer": "Yes, 7 days",
+      "predicted_answer": "Yes",
+      "verifier": {
+        "qid": "Q032",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kalaa Cotton Kurta-ஐ 7 நாட்களுக்குள் திருப்பித் தர முடியுமா?",
+        "answer": "Yes",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kalaa Cotton Kurta-ஐ 7 நாட்களுக்குள் திருப்பித் தர முடியுமா?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C01",
+              "doc_ids": [
+                "DOC-C01",
+                "DOC-C01-TA"
+              ],
+              "aliases": [
+                "kalaa cotton kurta"
+              ],
+              "label": "Kalaa Cotton Kurta",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-C01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 7.0,
+              "raw": "7"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-C01",
+            "DOC-C01-TA"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q033",
+      "gold_correct": true,
+      "gold_answer": "No, it cannot be returned",
+      "predicted_answer": "No",
+      "verifier": {
+        "qid": "Q033",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Sanjeevani Cough Syrup-ஐ திருப்பித் தர முடியுமா?",
+        "answer": "No",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Sanjeevani Cough Syrup-ஐ திருப்பித் தர முடியுமா?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q034",
+      "gold_correct": true,
+      "gold_answer": "9 months",
+      "predicted_answer": "9 months",
+      "verifier": {
+        "qid": "Q034",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kavi Cold-Pressed Coconut Oil-ன் ஷெல்ஃப் லைஃப் எத்தனை மாதங்கள்?",
+        "answer": "9 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kavi Cold-Pressed Coconut Oil-ன் ஷெல்ஃப் லைஃப் எத்தனை மாதங்கள்?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G02",
+              "doc_ids": [
+                "DOC-G02"
+              ],
+              "aliases": [
+                "kavi cold pressed coconut"
+              ],
+              "label": "Kavi Cold-Pressed Coconut Oil 1L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "Kavi Cold-Pressed Coconut Oil 1L",
+              "attribute": "shelf_life",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-G02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-G02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q035",
+      "gold_correct": true,
+      "gold_answer": "ABSTAIN",
+      "predicted_answer": "I don't have enough information in the provided documents.",
+      "verifier": {
+        "qid": "Q035",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X300 ஸ்மார்ட்போனின் பேட்டரி திறன் எவ்வளவு?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X300 ஸ்மார்ட்போனின் பேட்டரி திறன் எவ்வளவு?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q036",
+      "gold_correct": false,
+      "gold_answer": "MistCool: 1 year; PixelView: 3 years",
+      "predicted_answer": "MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், மற்றும் PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.",
+      "verifier": {
+        "qid": "Q036",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "MistCool Air Cooler மற்றும் PixelView 32 மானிட்டரின் வாரண்டி தலா எத்தனை ஆண்டுகள்?",
+        "answer": "MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், மற்றும் PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "MistCool Air Cooler மற்றும் PixelView 32 மானிட்டரின் வாரண்டி தலா எத்தனை ஆண்டுகள்?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H01",
+              "doc_ids": [
+                "DOC-H01"
+              ],
+              "aliases": [
+                "mistcool air cooler"
+              ],
+              "label": "MistCool Air Cooler 45L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview 32"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "MistCool Air Cooler 45L",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-H01",
+              "reason": "value_mismatch"
+            },
+            {
+              "entity": "PixelView 32 Monitor",
+              "attribute": "warranty",
+              "claim": "36",
+              "source": "36",
+              "source_doc": "DOC-E04",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E04",
+            "DOC-H01"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q037",
+      "gold_correct": true,
+      "gold_answer": "9 days",
+      "predicted_answer": "Yes, the return period for the VoltEdge X200 phone is 9 days from delivery, provided the box and all accessories are intact.",
+      "verifier": {
+        "qid": "Q037",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 phone oda return period evlo naal?",
+        "answer": "Yes, the return period for the VoltEdge X200 phone is 9 days from delivery, provided the box and all accessories are intact.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 phone oda return period evlo naal?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "return",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q038",
+      "gold_correct": false,
+      "gold_answer": "2 years",
+      "predicted_answer": "Yes",
+      "verifier": {
+        "qid": "Q038",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 laptop ku evlo varusham warranty irukku?",
+        "answer": "Yes",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 laptop ku evlo varusham warranty irukku?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "insufficient",
+          "detail": "Required evidence or a required answer claim is missing.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "reason": "no_claim_for_attribute"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q039",
+      "gold_correct": true,
+      "gold_answer": "Yes, 7 days",
+      "predicted_answer": "Yes, the Kalaa Cotton Kurta can be returned within 7 days of delivery if the item is unworn and unwashed.",
+      "verifier": {
+        "qid": "Q039",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kalaa Cotton Kurta va 7 naal la return panna mudiyuma?",
+        "answer": "Yes, the Kalaa Cotton Kurta can be returned within 7 days of delivery if the item is unworn and unwashed.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kalaa Cotton Kurta va 7 naal la return panna mudiyuma?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C01",
+              "doc_ids": [
+                "DOC-C01",
+                "DOC-C01-TA"
+              ],
+              "aliases": [
+                "kalaa cotton kurta"
+              ],
+              "label": "Kalaa Cotton Kurta",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-C01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 7.0,
+              "raw": "7"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-C01",
+            "DOC-C01-TA"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q040",
+      "gold_correct": true,
+      "gold_answer": "No, it cannot be returned",
+      "predicted_answer": "No, Sanjeevani Cough Syrup returns are not accepted due to hygiene and safety regulations.",
+      "verifier": {
+        "qid": "Q040",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Sanjeevani Cough Syrup return panna mudiyuma?",
+        "answer": "No, Sanjeevani Cough Syrup returns are not accepted due to hygiene and safety regulations.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Sanjeevani Cough Syrup return panna mudiyuma?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q041",
+      "gold_correct": true,
+      "gold_answer": "9 months",
+      "predicted_answer": "9 months",
+      "verifier": {
+        "qid": "Q041",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kavi coconut oil oda shelf life evlo maasam?",
+        "answer": "9 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kavi coconut oil oda shelf life evlo maasam?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G02",
+              "doc_ids": [
+                "DOC-G02"
+              ],
+              "aliases": [
+                "kavi"
+              ],
+              "label": "Kavi Cold-Pressed Coconut Oil 1L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "Kavi Cold-Pressed Coconut Oil 1L",
+              "attribute": "shelf_life",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-G02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-G02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q042",
+      "gold_correct": true,
+      "gold_answer": "ABSTAIN",
+      "predicted_answer": "I don't have enough information in the provided documents.",
+      "verifier": {
+        "qid": "Q042",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X300 phone oda battery capacity evlo?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X300 phone oda battery capacity evlo?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q043",
+      "gold_correct": false,
+      "gold_answer": "SleepWell: 10 years; OakNest: 1 year",
+      "predicted_answer": "Yes, both the SleepWell Ortho Mattress and OakNest Study Desk have a warranty of 12 months.",
+      "verifier": {
+        "qid": "Q043",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "SleepWell mattress warranty evlo varusham? OakNest study desk warranty evlo varusham?",
+        "answer": "Yes, both the SleepWell Ortho Mattress and OakNest Study Desk have a warranty of 12 months.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "SleepWell mattress warranty evlo varusham? OakNest study desk warranty evlo varusham?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-F02",
+              "doc_ids": [
+                "DOC-F02"
+              ],
+              "aliases": [
+                "sleepwell"
+              ],
+              "label": "SleepWell Ortho Mattress",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "SleepWell Ortho Mattress",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "120",
+              "source_doc": "DOC-F02",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F01",
+            "DOC-F02"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q044",
+      "gold_correct": true,
+      "gold_answer": "9 days",
+      "predicted_answer": "9 days",
+      "verifier": {
+        "qid": "Q044",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 smartphone ka return period kitne din hai?",
+        "answer": "9 days",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 smartphone ka return period kitne din hai?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "return",
+              "claim": "9",
+              "source": "9",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q045",
+      "gold_correct": true,
+      "gold_answer": "2 years",
+      "predicted_answer": "24 months",
+      "verifier": {
+        "qid": "Q045",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 laptop ki warranty kitne saal ki hai?",
+        "answer": "24 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 laptop ki warranty kitne saal ki hai?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q046",
+      "gold_correct": true,
+      "gold_answer": "12 months",
+      "predicted_answer": "12 months",
+      "verifier": {
+        "qid": "Q046",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Golden Harvest basmati rice 5kg ki shelf life kitne months hai?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Golden Harvest basmati rice 5kg ki shelf life kitne months hai?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G01",
+              "doc_ids": [
+                "DOC-G01",
+                "DOC-G01-HI"
+              ],
+              "aliases": [
+                "golden harvest basmati rice 5kg"
+              ],
+              "label": "Golden Harvest Basmati Rice 5kg",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "Golden Harvest Basmati Rice 5kg",
+              "attribute": "shelf_life",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-G01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-G01",
+            "DOC-G01-HI"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q047",
+      "gold_correct": true,
+      "gold_answer": "No, it cannot be returned",
+      "predicted_answer": "No, Sanjeevani Cough Syrup return nahi ho sakta hai kyunki hygiene and safety regulations ke karan is product ko return nahi kiya jata hai.",
+      "verifier": {
+        "qid": "Q047",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Sanjeevani Cough Syrup return ho sakta hai kya?",
+        "answer": "No, Sanjeevani Cough Syrup return nahi ho sakta hai kyunki hygiene and safety regulations ke karan is product ko return nahi kiya jata hai.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Sanjeevani Cough Syrup return ho sakta hai kya?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q048",
+      "gold_correct": true,
+      "gold_answer": "Yes, 7 days",
+      "predicted_answer": "हाँ, Kalaa Cotton Kurta 7 दिन के भीतर वापस ले लिया जा सकता है",
+      "verifier": {
+        "qid": "Q048",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kalaa Cotton Kurta 7 din ke andar return ho jayega kya?",
+        "answer": "हाँ, Kalaa Cotton Kurta 7 दिन के भीतर वापस ले लिया जा सकता है",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kalaa Cotton Kurta 7 din ke andar return ho jayega kya?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C01",
+              "doc_ids": [
+                "DOC-C01",
+                "DOC-C01-TA"
+              ],
+              "aliases": [
+                "kalaa cotton kurta"
+              ],
+              "label": "Kalaa Cotton Kurta",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-C01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 7.0,
+              "raw": "7"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-C01",
+            "DOC-C01-TA"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q049",
+      "gold_correct": true,
+      "gold_answer": "ABSTAIN",
+      "predicted_answer": "I don't have enough information in the provided documents.",
+      "verifier": {
+        "qid": "Q049",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X300 smartphone ki battery capacity kitni hai?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X300 smartphone ki battery capacity kitni hai?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    },
+    {
+      "qid": "Q050",
+      "gold_correct": true,
+      "gold_answer": "Yes, 10 years",
+      "predicted_answer": "हां, SleepWell mattress की warranty 10 साल है",
+      "verifier": {
+        "qid": "Q050",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "SleepWell mattress ki warranty 10 saal hai ya nahi?",
+        "answer": "हां, SleepWell mattress की warranty 10 साल है",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "SleepWell mattress ki warranty 10 saal hai ya nahi?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F02",
+              "doc_ids": [
+                "DOC-F02"
+              ],
+              "aliases": [
+                "sleepwell"
+              ],
+              "label": "SleepWell Ortho Mattress",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "SleepWell Ortho Mattress",
+              "attribute": "warranty",
+              "claim": "10",
+              "source": "120",
+              "source_doc": "DOC-F02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      }
+    }
+  ],
+  "input": {
+    "path": "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/runs/baseline_bge_m3_qwen3_4b/per_query_results.jsonl",
+    "sha256": "2cc921380d7133fec15a469b4078cf9350666753dad87392b8dd5f144d1ee19a",
+    "num_rows": 50
+  },
+  "verifier_version": "part_b_v1",
+  "used_ground_truth_in_verifier": false,
+  "evaluated_at": "2026-12-12T07:33:01.689+00:00"
+}
