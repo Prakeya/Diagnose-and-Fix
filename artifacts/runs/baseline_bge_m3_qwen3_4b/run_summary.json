@@ -1,0 +1,8 @@
+{
+  "run_id": "baseline_bge_m3_qwen3_4b",
+  "completed_queries": 50,
+  "new_queries_this_invocation": 50,
+  "wall_seconds": 1405.9,
+  "answers_file": "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/runs/baseline_bge_m3_qwen3_4b/answers.jsonl",
+  "finished_at": "2026-12-12T06:57:14.223+00:00"
+}

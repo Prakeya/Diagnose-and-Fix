@@ -1,0 +1,140 @@
+{
+  "run_id": "baseline_bge_m3_qwen3_4b",
+  "created_at": "2026-12-12T06:33:48.347+00:00",
+  "experiment": {
+    "experiment_name": "baseline_bge_m3_qwen3_4b",
+    "embedding": {
+      "model_name": "BAAI/bge-m3",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+      "device": "cpu",
+      "batch_size": 16,
+      "max_seq_length": 512,
+      "normalize_embeddings": true,
+      "query_prefix": "",
+      "document_prefix": ""
+    },
+    "chunking": {
+      "chunk_size_chars": 450,
+      "overlap_sentences": 1,
+      "min_chunk_chars": 120
+    },
+    "retrieval": {
+      "retrieve_chunk_k": 10,
+      "top_docs": 5,
+      "context_docs": 4
+    },
+    "llm": {
+      "model_name": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "n_ctx": 4096,
+      "n_threads": 14,
+      "n_batch": 256,
+      "max_tokens": 300,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "repeat_penalty": 1.05,
+      "seed": 42,
+      "chat_format": "chatml"
+    }
+  },
+  "pipeline_models": {
+    "embedding": {
+      "model_name": "BAAI/bge-m3",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+      "embedding_dimension": 1024,
+      "normalize_embeddings": true,
+      "max_seq_length": 512,
+      "device": "cpu",
+      "query_prefix": "",
+      "document_prefix": ""
+    },
+    "llm": {
+      "model_name": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "backend": "llama-cpp-python (CPU GGUF)",
+      "quantization": "Q4_K_M",
+      "n_ctx": 4096,
+      "n_threads": 14,
+      "n_batch": 256,
+      "max_tokens": 300,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "repeat_penalty": 1.05,
+      "seed": 42,
+      "chat_format": "chatml"
+    },
+    "retrieval": {
+      "retrieve_chunk_k": 10,
+      "top_docs": 5,
+      "context_docs": 4
+    },
+    "index_manifest": {
+      "created_at": "2026-12-12T06:29:47.194+00:00",
+      "num_vectors": 61,
+      "dimension": 1024,
+      "metric": "inner_product_on_normalized_vectors (cosine)",
+      "built_at": "2026-12-12T06:29:47.192+00:00",
+      "documents_file": "/home/prakeya-shakthivel/Hackathon/hackathon/data/documents.jsonl",
+      "documents_sha256": "51087f7280e183c18284b215971606d98ba0e7550dbbd03a0044f54db9c398f4",
+      "num_documents": 30,
+      "num_chunks": 61,
+      "chunking": {
+        "chunk_size_chars": 450,
+        "overlap_sentences": 1,
+        "min_chunk_chars": 120
+      },
+      "embedding": {
+        "model_name": "BAAI/bge-m3",
+        "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+        "embedding_dimension": 1024,
+        "normalize_embeddings": true,
+        "max_seq_length": 512,
+        "device": "cpu",
+        "query_prefix": "",
+        "document_prefix": "",
+        "embedding_seconds": 14.76
+      },
+      "build_total_seconds": 19.57
+    }
+  },
+  "model_files": {
+    "generator_gguf": {
+      "path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "bytes": 2497281120,
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+    },
+    "embedding_weights": {
+      "path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3/pytorch_model.bin",
+      "bytes": 2271145830,
+      "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+    }
+  },
+  "prompts": {
+    "system": "You are a grounded question-answering assistant for a retail product knowledge base.\nYou must answer strictly from the CONTEXT supplied by the user. You have no other knowledge.\n\nReturn ONLY a JSON object with exactly these keys:\n{\"answer\": \"<string>\", \"abstain\": <true|false>, \"citations\": [\"<doc_id>\", ...], \"reason\": \"<string>\"}\n\nRules:\n1. Use only facts stated in the CONTEXT. Never use outside or parametric knowledge.\n2. If the CONTEXT does not contain enough evidence to answer, set \"abstain\" to true,\n   set \"answer\" to \"I don't have enough information in the provided documents.\", use an empty citations list, and briefly explain why in \"reason\".\n3. Answer in the same language as the QUESTION. Keep product names, numbers, units and\n   document IDs exactly as they appear in the CONTEXT.\n4. Cite one to three document IDs that directly support the answer. Cite only IDs that\n   appear in the CONTEXT.\n5. Be concise: one or two sentences. Do not add markdown or information outside the JSON object.\n",
+    "user_template": "CONTEXT:\n{context}\n\nQUESTION: {question}\n\nJSON:",
+    "system_sha256": "1e06c184e4209386da00c33a5d095fb3d71bc8463ed3340adc9af36e79698740"
+  },
+  "datasets": {
+    "documents_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/documents.jsonl",
+    "documents_sha256": "51087f7280e183c18284b215971606d98ba0e7550dbbd03a0044f54db9c398f4",
+    "queries_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/test_queries.jsonl",
+    "queries_sha256": "670b7c82df237dda74eb6964dac8732a7023b9b9729d413f2326fdcf87fb8752",
+    "num_queries_requested": 50
+  },
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 16,
+    "torch": "2.15.0+cpu",
+    "sentence-transformers": "6.3.0",
+    "faiss-cpu": "1.16.1",
+    "llama-cpp-python": "0.3.38",
+    "numpy": "2.4.6",
+    "huggingface-hub": "2.7.0"
+  },
+  "load_seconds": 6.57
+}

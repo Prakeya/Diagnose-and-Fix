@@ -1,0 +1,63 @@
+====================================================================================================
+Q001 | English | type=factual
+QUERY: What is the return period for the VoltEdge X200 smartphone?
+TOP-1: DOC-E01 score=0.7718 | context=['DOC-E01', 'DOC-E01-TE', 'DOC-E04', 'DOC-H02']
+ANSWER: 9 days
+ABSTAIN: False | CITATIONS: ['DOC-E01', 'DOC-E01-TE'] | total=48.7s
+====================================================================================================
+
+====================================================================================================
+Q009 | Hindi | type=factual
+QUERY: VoltEdge X200 स्मार्टफोन की रिटर्न अवधि कितने दिन है?
+TOP-1: DOC-E01 score=0.7567 | context=['DOC-E01', 'DOC-E01-TE', 'DOC-E04', 'DOC-E02']
+ANSWER: 9 दिन
+ABSTAIN: False | CITATIONS: ['DOC-E01', 'DOC-E01-TE'] | total=41.3s
+====================================================================================================
+
+====================================================================================================
+Q016 | Telugu | type=factual
+QUERY: VoltEdge X200 స్మార్ట్‌ఫోన్ రిటర్న్ వ్యవధి ఎన్ని రోజులు?
+TOP-1: DOC-E01 score=0.7648 | context=['DOC-E01', 'DOC-E01-TE', 'DOC-E04', 'DOC-S02']
+ANSWER: 9 రోజులు
+ABSTAIN: False | CITATIONS: ['DOC-E01-TE'] | total=48.4s
+====================================================================================================
+
+====================================================================================================
+Q023 | Kannada | type=factual
+QUERY: VoltEdge X200 ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನ ರಿಟರ್ನ್ ಅವಧಿ ಎಷ್ಟು ದಿನಗಳು?
+TOP-1: DOC-E01 score=0.7585 | context=['DOC-E01', 'DOC-E01-TE', 'DOC-E04', 'DOC-S02']
+ANSWER: 9 days
+ABSTAIN: False | CITATIONS: ['DOC-E01-TE'] | total=42.1s
+====================================================================================================
+
+====================================================================================================
+Q030 | Tamil | type=factual
+QUERY: VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?
+TOP-1: DOC-E01-TE score=0.7325 | context=['DOC-E01-TE', 'DOC-E01', 'DOC-E04', 'DOC-S02']
+ANSWER: 9 నెలల்
+ABSTAIN: False | CITATIONS: ['DOC-E01-TE', 'DOC-E01'] | total=44.6s
+====================================================================================================
+
+====================================================================================================
+Q037 | Romanized Tamil (Tanglish) | type=factual
+QUERY: VoltEdge X200 phone oda return period evlo naal?
+TOP-1: DOC-E01 score=0.7484 | context=['DOC-E01', 'DOC-E01-TE', 'DOC-E04', 'DOC-F02']
+ANSWER: Yes, the return period for the VoltEdge X200 phone is 9 days from delivery, provided the box and all accessories are intact.
+ABSTAIN: False | CITATIONS: ['DOC-E01', 'DOC-E01-TE'] | total=48.7s
+====================================================================================================
+
+====================================================================================================
+Q044 | Hinglish | type=factual
+QUERY: VoltEdge X200 smartphone ka return period kitne din hai?
+TOP-1: DOC-E01 score=0.7633 | context=['DOC-E01', 'DOC-E01-TE', 'DOC-E04', 'DOC-E02']
+ANSWER: 9 days
+ABSTAIN: False | CITATIONS: ['DOC-E01', 'DOC-E01-TE'] | total=47.3s
+====================================================================================================
+
+====================================================================================================
+Q006 | English | type=unanswerable
+QUERY: What is the battery capacity of the VoltEdge X300 smartphone?
+TOP-1: DOC-E01 score=0.6786 | context=['DOC-E01', 'DOC-E01-TE', 'DOC-E03', 'DOC-S02']
+ANSWER: I don't have enough information in the provided documents.
+ABSTAIN: True | CITATIONS: [] | total=41.6s
+====================================================================================================

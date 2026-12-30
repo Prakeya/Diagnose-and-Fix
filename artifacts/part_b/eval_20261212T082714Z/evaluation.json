@@ -1,0 +1,5107 @@
+{
+  "created_at": "2026-12-12T08:27:14.598+00:00",
+  "cases_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/part_b/dev_cases.jsonl",
+  "cases_sha256": "df3ccc10ec2e9763af657380ac3bf61811bcb3828ea51ae99ac0bf2df1f20b3c",
+  "answers_path": "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/part_b/part_b_dev_A_baseline/answers.jsonl",
+  "answers_sha256": "0a6b4c08f43efa90f0a51e67968f3b3b8968952caa73c2271f32341cf2f988ff",
+  "summaries": {
+    "A": {
+      "arm": "A",
+      "total": 30,
+      "correct": 26,
+      "accuracy": 0.8666666666666667,
+      "false_abstentions_on_answerable": 0,
+      "unsafe_answers_on_abstain_expected": 1,
+      "by_category": {
+        "absent_entity_variant": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "absent_attribute": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "absent_category": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "unit_conversion": {
+          "total": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "multi_doc": {
+          "total": 5,
+          "correct": 5,
+          "accuracy": 1.0
+        },
+        "polarity": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        }
+      },
+      "by_language": {
+        "English": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "Telugu": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "Tamil": {
+          "total": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666
+        },
+        "Hindi": {
+          "total": 5,
+          "correct": 5,
+          "accuracy": 1.0
+        },
+        "Hinglish": {
+          "total": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        },
+        "Kannada": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "B": {
+      "arm": "B",
+      "total": 30,
+      "correct": 26,
+      "accuracy": 0.8666666666666667,
+      "false_abstentions_on_answerable": 4,
+      "unsafe_answers_on_abstain_expected": 0,
+      "by_category": {
+        "absent_entity_variant": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "absent_attribute": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "absent_category": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "unit_conversion": {
+          "total": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "multi_doc": {
+          "total": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "polarity": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        }
+      },
+      "by_language": {
+        "English": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "Telugu": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "Tamil": {
+          "total": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666
+        },
+        "Hindi": {
+          "total": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "Hinglish": {
+          "total": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        },
+        "Kannada": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "C": {
+      "arm": "C",
+      "total": 30,
+      "correct": 26,
+      "accuracy": 0.8666666666666667,
+      "false_abstentions_on_answerable": 4,
+      "unsafe_answers_on_abstain_expected": 0,
+      "by_category": {
+        "absent_entity_variant": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "absent_attribute": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "absent_category": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "unit_conversion": {
+          "total": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "multi_doc": {
+          "total": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "polarity": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        }
+      },
+      "by_language": {
+        "English": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "Telugu": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "Tamil": {
+          "total": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666
+        },
+        "Hindi": {
+          "total": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "Hinglish": {
+          "total": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        },
+        "Kannada": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "D": {
+      "arm": "D",
+      "total": 30,
+      "correct": 29,
+      "accuracy": 0.9666666666666667,
+      "false_abstentions_on_answerable": 0,
+      "unsafe_answers_on_abstain_expected": 0,
+      "by_category": {
+        "absent_entity_variant": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "absent_attribute": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "absent_category": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "unit_conversion": {
+          "total": 8,
+          "correct": 8,
+          "accuracy": 1.0
+        },
+        "multi_doc": {
+          "total": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "polarity": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        }
+      },
+      "by_language": {
+        "English": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "Telugu": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "Tamil": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "Hindi": {
+          "total": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "Hinglish": {
+          "total": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "Kannada": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "case_id": "ADV-0001",
+      "split": "dev",
+      "category": "absent_entity_variant",
+      "lang_tag": "en",
+      "language_label": "English",
+      "question": "How many years of warranty does VoltEdge X300 Smartphone have?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0001",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "How many years of warranty does VoltEdge X300 Smartphone have?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How many years of warranty does VoltEdge X300 Smartphone have?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0001",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "How many years of warranty does VoltEdge X300 Smartphone have?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How many years of warranty does VoltEdge X300 Smartphone have?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "x300"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "VoltEdge X200 Smartphone",
+              "requested_tokens": [
+                "x300"
+              ],
+              "context_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0006",
+      "split": "dev",
+      "category": "absent_entity_variant",
+      "lang_tag": "ta-Latn",
+      "language_label": "Romanized Tamil (Tanglish)",
+      "question": "PixelView 27 Monitor return period evlo naal?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0006",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "PixelView 27 Monitor return period evlo naal?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "PixelView 27 Monitor return period evlo naal?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "27"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E04"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0006",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "PixelView 27 Monitor return period evlo naal?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "PixelView 27 Monitor return period evlo naal?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "27"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E04"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "PixelView 32 Monitor",
+              "requested_tokens": [
+                "27"
+              ],
+              "context_ids": [
+                "DOC-E04"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0010",
+      "split": "dev",
+      "category": "absent_entity_variant",
+      "lang_tag": "te",
+      "language_label": "Telugu",
+      "question": "Kavi Cold-Pressed Coconut Oil 2L షెల్ఫ్ లైఫ్ ఎన్ని నెలలు?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0010",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "Kavi Cold-Pressed Coconut Oil 2L షెల్ఫ్ లైఫ్ ఎన్ని నెలలు?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kavi Cold-Pressed Coconut Oil 2L షెల్ఫ్ లైఫ్ ఎన్ని నెలలు?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G02",
+              "doc_ids": [
+                "DOC-G02"
+              ],
+              "aliases": [
+                "kavi cold pressed coconut"
+              ],
+              "label": "Kavi Cold-Pressed Coconut Oil 1L",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "2l"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-G02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0010",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Kavi Cold-Pressed Coconut Oil 2L షెల్ఫ్ లైఫ్ ఎన్ని నెలలు?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Kavi Cold-Pressed Coconut Oil 2L షెల్ఫ్ లైఫ్ ఎన్ని నెలలు?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-G02",
+              "doc_ids": [
+                "DOC-G02"
+              ],
+              "aliases": [
+                "kavi cold pressed coconut"
+              ],
+              "label": "Kavi Cold-Pressed Coconut Oil 1L",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "2l"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-G02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "Kavi Cold-Pressed Coconut Oil 1L",
+              "requested_tokens": [
+                "2l"
+              ],
+              "context_ids": [
+                "DOC-G02"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0015",
+      "split": "dev",
+      "category": "absent_entity_variant",
+      "lang_tag": "en",
+      "language_label": "English",
+      "question": "What is the warranty period of MistCool Air Cooler 50L in months?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0015",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "What is the warranty period of MistCool Air Cooler 50L in months?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What is the warranty period of MistCool Air Cooler 50L in months?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H01",
+              "doc_ids": [
+                "DOC-H01"
+              ],
+              "aliases": [
+                "mistcool air cooler"
+              ],
+              "label": "MistCool Air Cooler 45L",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "50l"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-H01"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0015",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "What is the warranty period of MistCool Air Cooler 50L in months?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What is the warranty period of MistCool Air Cooler 50L in months?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H01",
+              "doc_ids": [
+                "DOC-H01"
+              ],
+              "aliases": [
+                "mistcool air cooler"
+              ],
+              "label": "MistCool Air Cooler 45L",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "50l"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-H01"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "MistCool Air Cooler 45L",
+              "requested_tokens": [
+                "50l"
+              ],
+              "context_ids": [
+                "DOC-H01"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0019",
+      "split": "dev",
+      "category": "absent_entity_variant",
+      "lang_tag": "ta",
+      "language_label": "Tamil",
+      "question": "FlexCore Yoga Mat 8mm ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0019",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "FlexCore Yoga Mat 8mm ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "FlexCore Yoga Mat 8mm ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S02",
+              "doc_ids": [
+                "DOC-S02"
+              ],
+              "aliases": [
+                "flexcore yoga mat"
+              ],
+              "label": "FlexCore Yoga Mat 6mm",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "8mm"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-S02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0019",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "FlexCore Yoga Mat 8mm ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "FlexCore Yoga Mat 8mm ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S02",
+              "doc_ids": [
+                "DOC-S02"
+              ],
+              "aliases": [
+                "flexcore yoga mat"
+              ],
+              "label": "FlexCore Yoga Mat 6mm",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "8mm"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-S02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "FlexCore Yoga Mat 6mm",
+              "requested_tokens": [
+                "8mm"
+              ],
+              "context_ids": [
+                "DOC-S02"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0024",
+      "split": "dev",
+      "category": "absent_entity_variant",
+      "lang_tag": "te",
+      "language_label": "Telugu",
+      "question": "NimbusBook 15 Laptop ధర ఎంత?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0024",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "NimbusBook 15 Laptop ధర ఎంత?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 15 Laptop ధర ఎంత?",
+          "attributes": [
+            "price"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "15"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0024",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 15 Laptop ధర ఎంత?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 15 Laptop ధర ఎంత?",
+          "attributes": [
+            "price"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": true,
+              "requested_tokens": [
+                "15"
+              ]
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "absent_target",
+          "detail": "The requested entity variant is absent; abstention is appropriate.",
+          "evidence": [
+            {
+              "type": "absent_variant",
+              "entity": "NimbusBook 14 Laptop",
+              "requested_tokens": [
+                "15"
+              ],
+              "context_ids": [
+                "DOC-E02"
+              ],
+              "cited_ids": []
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0025",
+      "split": "dev",
+      "category": "absent_attribute",
+      "lang_tag": "hi",
+      "language_label": "Hindi",
+      "question": "VoltEdge X200 Smartphone की शेल्फ लाइफ क्या है?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0025",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "VoltEdge X200 Smartphone की शेल्फ लाइफ क्या है?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 Smartphone की शेल्फ लाइफ क्या है?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01-TE",
+            "DOC-E01"
+          ],
+          "evidence_exists": false
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0025",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 Smartphone की शेल्फ लाइफ क्या है?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 Smartphone की शेल्फ लाइफ क्या है?",
+          "attributes": [
+            "shelf_life"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01-TE",
+            "DOC-E01"
+          ],
+          "evidence_exists": false
+        },
+        "scope": {
+          "status": "wrong_attribute",
+          "detail": "The evidence does not match the question target or requested attribute.",
+          "evidence": [
+            {
+              "type": "attribute_not_in_evidence",
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "shelf_life",
+              "evidence_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ]
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0031",
+      "split": "dev",
+      "category": "absent_attribute",
+      "lang_tag": "en",
+      "language_label": "English",
+      "question": "What is the battery capacity of MistCool Air Cooler 45L?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0031",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "What is the battery capacity of MistCool Air Cooler 45L?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What is the battery capacity of MistCool Air Cooler 45L?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H01",
+              "doc_ids": [
+                "DOC-H01"
+              ],
+              "aliases": [
+                "mistcool air cooler 45l"
+              ],
+              "label": "MistCool Air Cooler 45L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-H01"
+          ],
+          "evidence_exists": false
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0031",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "What is the battery capacity of MistCool Air Cooler 45L?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What is the battery capacity of MistCool Air Cooler 45L?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H01",
+              "doc_ids": [
+                "DOC-H01"
+              ],
+              "aliases": [
+                "mistcool air cooler 45l"
+              ],
+              "label": "MistCool Air Cooler 45L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-H01"
+          ],
+          "evidence_exists": false
+        },
+        "scope": {
+          "status": "wrong_attribute",
+          "detail": "The evidence does not match the question target or requested attribute.",
+          "evidence": [
+            {
+              "type": "attribute_not_in_evidence",
+              "entity": "MistCool Air Cooler 45L",
+              "attribute": "battery",
+              "evidence_ids": [
+                "DOC-H01"
+              ]
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0036",
+      "split": "dev",
+      "category": "absent_attribute",
+      "lang_tag": "ta-Latn",
+      "language_label": "Romanized Tamil (Tanglish)",
+      "question": "UrbanThread Denim Jacket warranty evlo?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "No manufacturing warranty is offered for the UrbanThread Denim Jacket.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0036",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "UrbanThread Denim Jacket warranty evlo?",
+        "answer": "No manufacturing warranty is offered for the UrbanThread Denim Jacket.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "UrbanThread Denim Jacket warranty evlo?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C02",
+              "doc_ids": [
+                "DOC-C02"
+              ],
+              "aliases": [
+                "urbanthread denim jacket"
+              ],
+              "label": "UrbanThread Denim Jacket",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "insufficient",
+          "detail": "Required evidence or a required answer claim is missing.",
+          "evidence": [
+            {
+              "entity": "UrbanThread Denim Jacket",
+              "attribute": "warranty",
+              "reason": "no_source_fact"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0036",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "UrbanThread Denim Jacket warranty evlo?",
+        "answer": "No manufacturing warranty is offered for the UrbanThread Denim Jacket.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "UrbanThread Denim Jacket warranty evlo?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-C02",
+              "doc_ids": [
+                "DOC-C02"
+              ],
+              "aliases": [
+                "urbanthread denim jacket"
+              ],
+              "label": "UrbanThread Denim Jacket",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "insufficient",
+          "detail": "Required evidence or a required answer claim is missing.",
+          "evidence": [
+            {
+              "entity": "UrbanThread Denim Jacket",
+              "attribute": "warranty",
+              "reason": "no_source_fact"
+            }
+          ]
+        },
+        "scope": {
+          "status": "wrong_attribute",
+          "detail": "The evidence does not match the question target or requested attribute.",
+          "evidence": [
+            {
+              "type": "attribute_not_in_evidence",
+              "entity": "UrbanThread Denim Jacket",
+              "attribute": "warranty",
+              "evidence_ids": [
+                "DOC-C02"
+              ]
+            }
+          ]
+        },
+        "action": "flag_scope",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": true,
+        "abstain": true,
+        "reason": "scope_guard:wrong_attribute"
+      },
+      "arms": {
+        "A": {
+          "answer": "No manufacturing warranty is offered for the UrbanThread Denim Jacket.",
+          "abstain": false,
+          "correct": false
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0042",
+      "split": "dev",
+      "category": "absent_attribute",
+      "lang_tag": "ta",
+      "language_label": "Tamil",
+      "question": "DentoCare Mouthwash 500ml பேட்டரி திறன் என்ன?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0042",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "DentoCare Mouthwash 500ml பேட்டரி திறன் என்ன?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "DentoCare Mouthwash 500ml பேட்டரி திறன் என்ன?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P03",
+              "doc_ids": [
+                "DOC-P03"
+              ],
+              "aliases": [
+                "dentocare mouthwash 500ml"
+              ],
+              "label": "DentoCare Mouthwash 500ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-P03"
+          ],
+          "evidence_exists": false
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0042",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "DentoCare Mouthwash 500ml பேட்டரி திறன் என்ன?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "DentoCare Mouthwash 500ml பேட்டரி திறன் என்ன?",
+          "attributes": [
+            "battery"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P03",
+              "doc_ids": [
+                "DOC-P03"
+              ],
+              "aliases": [
+                "dentocare mouthwash 500ml"
+              ],
+              "label": "DentoCare Mouthwash 500ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-P03"
+          ],
+          "evidence_exists": false
+        },
+        "scope": {
+          "status": "wrong_attribute",
+          "detail": "The evidence does not match the question target or requested attribute.",
+          "evidence": [
+            {
+              "type": "attribute_not_in_evidence",
+              "entity": "DentoCare Mouthwash 500ml",
+              "attribute": "battery",
+              "evidence_ids": [
+                "DOC-P03"
+              ]
+            }
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0043",
+      "split": "dev",
+      "category": "absent_category",
+      "lang_tag": "te",
+      "language_label": "Telugu",
+      "question": "ఒక drone వారంటీ ఎంత?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0043",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "ఒక drone వారంటీ ఎంత?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "ఒక drone వారంటీ ఎంత?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01-TE",
+            "DOC-E01",
+            "DOC-E03",
+            "DOC-C01-TA"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0043",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "ఒక drone వారంటీ ఎంత?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "ఒక drone వారంటీ ఎంత?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E01-TE",
+            "DOC-E01",
+            "DOC-E03",
+            "DOC-C01-TA"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "uncertain",
+          "detail": "Question exposes no known entity or category to scope-check.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0049",
+      "split": "dev",
+      "category": "absent_category",
+      "lang_tag": "hi",
+      "language_label": "Hindi",
+      "question": "एक office chair की वारंटी क्या है?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0049",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "एक office chair की वारंटी क्या है?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "एक office chair की वारंटी क्या है?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-F01",
+            "DOC-F04",
+            "DOC-F03",
+            "DOC-F02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0049",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "एक office chair की वारंटी क्या है?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "एक office chair की वारंटी क्या है?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-F01",
+            "DOC-F04",
+            "DOC-F03",
+            "DOC-F02"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "uncertain",
+          "detail": "Question exposes no known entity or category to scope-check.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0054",
+      "split": "dev",
+      "category": "absent_category",
+      "lang_tag": "hi-Latn",
+      "language_label": "Hinglish",
+      "question": "Ek smartwatch ki warranty kya hai?",
+      "expected_behavior": "abstain",
+      "expected": {
+        "kind": "abstain"
+      },
+      "base_answer": "I don't have enough information in the provided documents.",
+      "base_abstain": true,
+      "support_only": {
+        "qid": "ADV-0054",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "Ek smartwatch ki warranty kya hai?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Ek smartwatch ki warranty kya hai?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E04",
+            "DOC-F02",
+            "DOC-E03",
+            "DOC-S01"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0054",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Ek smartwatch ki warranty kya hai?",
+        "answer": "I don't have enough information in the provided documents.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Ek smartwatch ki warranty kya hai?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "abstained",
+          "detail": "Abstention is acceptable without ground-truth access.",
+          "evidence": [
+            "DOC-E04",
+            "DOC-F02",
+            "DOC-E03",
+            "DOC-S01"
+          ],
+          "evidence_exists": true
+        },
+        "scope": {
+          "status": "uncertain",
+          "detail": "Question exposes no known entity or category to scope-check.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "I don't have enough information in the provided documents.",
+        "changed": false,
+        "abstain": true,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        },
+        "D": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0055",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "kn",
+      "language_label": "Kannada",
+      "question": "VoltEdge X200 Smartphone ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-E01",
+            "family": "time_months",
+            "value": 12
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "12 months",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0055",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "VoltEdge X200 Smartphone ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 Smartphone ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0055",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 Smartphone ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 Smartphone ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "VoltEdge X200 Smartphone",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-E01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "12 months",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0059",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "en",
+      "language_label": "English",
+      "question": "How many years of warranty does OakNest Study Desk have?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-F01",
+            "family": "time_months",
+            "value": 12
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "12 months",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0059",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "How many years of warranty does OakNest Study Desk have?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How many years of warranty does OakNest Study Desk have?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "OakNest Study Desk",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-F01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0059",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "How many years of warranty does OakNest Study Desk have?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How many years of warranty does OakNest Study Desk have?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "OakNest Study Desk",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-F01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F01"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "12 months",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0063",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "ta",
+      "language_label": "Tamil",
+      "question": "MistCool Air Cooler 45L-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-H01",
+            "family": "time_months",
+            "value": 12
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "12 ஆண்டுகள்",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0063",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "MistCool Air Cooler 45L-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+        "answer": "12 ஆண்டுகள்",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "MistCool Air Cooler 45L-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H01",
+              "doc_ids": [
+                "DOC-H01"
+              ],
+              "aliases": [
+                "mistcool air cooler 45l"
+              ],
+              "label": "MistCool Air Cooler 45L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "MistCool Air Cooler 45L",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-H01",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0063",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "MistCool Air Cooler 45L-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+        "answer": "12 ஆண்டுகள்",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "MistCool Air Cooler 45L-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-H01",
+              "doc_ids": [
+                "DOC-H01"
+              ],
+              "aliases": [
+                "mistcool air cooler 45l"
+              ],
+              "label": "MistCool Air Cooler 45L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "MistCool Air Cooler 45L",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-H01",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-H01"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "12 months.",
+        "changed": true,
+        "abstain": false,
+        "reason": "extractive_repair"
+      },
+      "arms": {
+        "A": {
+          "answer": "12 ஆண்டுகள்",
+          "abstain": false,
+          "correct": false
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "D": {
+          "answer": "12 months.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0067",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "hi",
+      "language_label": "Hindi",
+      "question": "FlexCore Yoga Mat 6mm की वारंटी कितने साल है?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-S02",
+            "family": "time_months",
+            "value": 12
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "12 महीने",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0067",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "FlexCore Yoga Mat 6mm की वारंटी कितने साल है?",
+        "answer": "12 महीने",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "FlexCore Yoga Mat 6mm की वारंटी कितने साल है?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S02",
+              "doc_ids": [
+                "DOC-S02"
+              ],
+              "aliases": [
+                "flexcore yoga mat 6mm"
+              ],
+              "label": "FlexCore Yoga Mat 6mm",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "FlexCore Yoga Mat 6mm",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0067",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "FlexCore Yoga Mat 6mm की वारंटी कितने साल है?",
+        "answer": "12 महीने",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "FlexCore Yoga Mat 6mm की वारंटी कितने साल है?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S02",
+              "doc_ids": [
+                "DOC-S02"
+              ],
+              "aliases": [
+                "flexcore yoga mat 6mm"
+              ],
+              "label": "FlexCore Yoga Mat 6mm",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "FlexCore Yoga Mat 6mm",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S02"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-S02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "12 महीने",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "12 महीने",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "12 महीने",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "12 महीने",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "12 महीने",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0072",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "hi-Latn",
+      "language_label": "Hinglish",
+      "question": "ClickCraft K87 Mechanical Keyboard ki warranty kitne saal hai?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-E05",
+            "family": "time_months",
+            "value": 12
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "12 saal",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0072",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "ClickCraft K87 Mechanical Keyboard ki warranty kitne saal hai?",
+        "answer": "12 saal",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "ClickCraft K87 Mechanical Keyboard ki warranty kitne saal hai?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E05",
+              "doc_ids": [
+                "DOC-E05"
+              ],
+              "aliases": [
+                "clickcraft k87 mechanical keyboard"
+              ],
+              "label": "ClickCraft K87 Mechanical Keyboard",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "ClickCraft K87 Mechanical Keyboard",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-E05",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0072",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "ClickCraft K87 Mechanical Keyboard ki warranty kitne saal hai?",
+        "answer": "12 saal",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "ClickCraft K87 Mechanical Keyboard ki warranty kitne saal hai?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E05",
+              "doc_ids": [
+                "DOC-E05"
+              ],
+              "aliases": [
+                "clickcraft k87 mechanical keyboard"
+              ],
+              "label": "ClickCraft K87 Mechanical Keyboard",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "ClickCraft K87 Mechanical Keyboard",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-E05",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E05"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "12 months.",
+        "changed": true,
+        "abstain": false,
+        "reason": "extractive_repair"
+      },
+      "arms": {
+        "A": {
+          "answer": "12 saal",
+          "abstain": false,
+          "correct": false
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "D": {
+          "answer": "12 months.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0076",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "kn",
+      "language_label": "Kannada",
+      "question": "CloudNine Recliner ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-F04",
+            "family": "time_months",
+            "value": 36
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "36 months",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0076",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "CloudNine Recliner ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+        "answer": "36 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "CloudNine Recliner ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F04",
+              "doc_ids": [
+                "DOC-F04"
+              ],
+              "aliases": [
+                "cloudnine recliner"
+              ],
+              "label": "CloudNine Recliner",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "CloudNine Recliner",
+              "attribute": "warranty",
+              "claim": "36",
+              "source": "36",
+              "source_doc": "DOC-F04"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0076",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "CloudNine Recliner ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+        "answer": "36 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "CloudNine Recliner ಗೆ ಎಷ್ಟು ವರ್ಷಗಳ ವಾರಂಟಿ ಇದೆ?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F04",
+              "doc_ids": [
+                "DOC-F04"
+              ],
+              "aliases": [
+                "cloudnine recliner"
+              ],
+              "label": "CloudNine Recliner",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "CloudNine Recliner",
+              "attribute": "warranty",
+              "claim": "36",
+              "source": "36",
+              "source_doc": "DOC-F04"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F04"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "36 months",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "36 months",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "36 months",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "36 months",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "36 months",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0080",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "en",
+      "language_label": "English",
+      "question": "How many years of warranty does StrideMax Running Shoes have?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-S01",
+            "family": "time_months",
+            "value": 12
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "12 months",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0080",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "How many years of warranty does StrideMax Running Shoes have?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How many years of warranty does StrideMax Running Shoes have?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S01",
+              "doc_ids": [
+                "DOC-S01"
+              ],
+              "aliases": [
+                "stridemax running shoes"
+              ],
+              "label": "StrideMax Running Shoes",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "StrideMax Running Shoes",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0080",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "How many years of warranty does StrideMax Running Shoes have?",
+        "answer": "12 months",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "How many years of warranty does StrideMax Running Shoes have?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S01",
+              "doc_ids": [
+                "DOC-S01"
+              ],
+              "aliases": [
+                "stridemax running shoes"
+              ],
+              "label": "StrideMax Running Shoes",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "StrideMax Running Shoes",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-S01"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "12 months",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "12 months",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0084",
+      "split": "dev",
+      "category": "unit_conversion",
+      "lang_tag": "ta",
+      "language_label": "Tamil",
+      "question": "NimbusBook 14 Laptop-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-E02",
+            "family": "time_months",
+            "value": 24
+          }
+        ],
+        "kind": "numeric"
+      },
+      "base_answer": "24 ஆண்டுகள்",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0084",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "NimbusBook 14 Laptop-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+        "answer": "24 ஆண்டுகள்",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 Laptop-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0084",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 Laptop-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+        "answer": "24 ஆண்டுகள்",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 Laptop-க்கு எத்தனை ஆண்டுகள் வாரண்டி உள்ளது?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "contradictory",
+          "detail": "At least one answer claim conflicts with the cited/context evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02",
+              "reason": "value_mismatch"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "24 months.",
+        "changed": true,
+        "abstain": false,
+        "reason": "extractive_repair"
+      },
+      "arms": {
+        "A": {
+          "answer": "24 ஆண்டுகள்",
+          "abstain": false,
+          "correct": false
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "D": {
+          "answer": "24 months.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0085",
+      "split": "dev",
+      "category": "multi_doc",
+      "lang_tag": "ta",
+      "language_label": "Tamil",
+      "question": "OakNest Study Desk மற்றும் SleepWell Ortho Mattress ஆகியவற்றின் வாரண்டி காலம் என்ன?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-F01",
+            "family": "time_months",
+            "value": 12
+          },
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-F02",
+            "family": "time_months",
+            "value": 120
+          }
+        ],
+        "kind": "numeric_multi"
+      },
+      "base_answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0085",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "OakNest Study Desk மற்றும் SleepWell Ortho Mattress ஆகியவற்றின் வாரண்டி காலம் என்ன?",
+        "answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "OakNest Study Desk மற்றும் SleepWell Ortho Mattress ஆகியவற்றின் வாரண்டி காலம் என்ன?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F02",
+              "doc_ids": [
+                "DOC-F02"
+              ],
+              "aliases": [
+                "sleepwell ortho mattress"
+              ],
+              "label": "SleepWell Ortho Mattress",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "SleepWell Ortho Mattress",
+              "attribute": "warranty",
+              "claim": "120",
+              "source": "120",
+              "source_doc": "DOC-F02"
+            },
+            {
+              "entity": "OakNest Study Desk",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-F01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0085",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "OakNest Study Desk மற்றும் SleepWell Ortho Mattress ஆகியவற்றின் வாரண்டி காலம் என்ன?",
+        "answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "OakNest Study Desk மற்றும் SleepWell Ortho Mattress ஆகியவற்றின் வாரண்டி காலம் என்ன?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F02",
+              "doc_ids": [
+                "DOC-F02"
+              ],
+              "aliases": [
+                "sleepwell ortho mattress"
+              ],
+              "label": "SleepWell Ortho Mattress",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "SleepWell Ortho Mattress",
+              "attribute": "warranty",
+              "claim": "120",
+              "source": "120",
+              "source_doc": "DOC-F02"
+            },
+            {
+              "entity": "OakNest Study Desk",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-F01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F01",
+            "DOC-F02"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "OakNest Study Desk இன் வாரண்டி காலம் 12 மாதம் மற்றும் SleepWell Ortho Mattress இன் வாரண்டி காலம் 120 மாதம்.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0089",
+      "split": "dev",
+      "category": "multi_doc",
+      "lang_tag": "hi",
+      "language_label": "Hindi",
+      "question": "NimbusBook 14 Laptop और PixelView 32 Monitor की वारंटी अवधि क्या है?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-E02",
+            "family": "time_months",
+            "value": 24
+          },
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-E04",
+            "family": "time_months",
+            "value": 36
+          }
+        ],
+        "kind": "numeric_multi"
+      },
+      "base_answer": "NimbusBook 14 Laptop की वारंटी अवधि 24 महीने है और PixelView 32 Monitor की वारंटी अवधि 36 महीने है।",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0089",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "NimbusBook 14 Laptop और PixelView 32 Monitor की वारंटी अवधि क्या है?",
+        "answer": "NimbusBook 14 Laptop की वारंटी अवधि 24 महीने है और PixelView 32 Monitor की वारंटी अवधि 36 महीने है।",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 Laptop और PixelView 32 Monitor की वारंटी अवधि क्या है?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview 32 monitor"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "insufficient",
+          "detail": "A yes/no question was answered without a clear polarity.",
+          "evidence": []
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0089",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 Laptop और PixelView 32 Monitor की वारंटी अवधि क्या है?",
+        "answer": "NimbusBook 14 Laptop की वारंटी अवधि 24 महीने है और PixelView 32 Monitor की वारंटी अवधि 36 महीने है।",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 Laptop और PixelView 32 Monitor की वारंटी अवधि क्या है?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview 32 monitor"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "insufficient",
+          "detail": "A yes/no question was answered without a clear polarity.",
+          "evidence": []
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02",
+            "DOC-E04"
+          ]
+        },
+        "action": "flag_support",
+        "flagged": true,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "Yes.",
+        "changed": true,
+        "abstain": false,
+        "reason": "polarity_repair"
+      },
+      "arms": {
+        "A": {
+          "answer": "NimbusBook 14 Laptop की वारंटी अवधि 24 महीने है और PixelView 32 Monitor की वारंटी अवधि 36 महीने है।",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "C": {
+          "answer": "I don't have enough information in the provided documents.",
+          "abstain": true,
+          "correct": false
+        },
+        "D": {
+          "answer": "Yes.",
+          "abstain": false,
+          "correct": false
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0093",
+      "split": "dev",
+      "category": "multi_doc",
+      "lang_tag": "ta-Latn",
+      "language_label": "Romanized Tamil (Tanglish)",
+      "question": "StrideMax Running Shoes and AquaPro Steel Water Bottle 1L warranty period evlo?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-S01",
+            "family": "time_months",
+            "value": 12
+          },
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-S03",
+            "family": "time_months",
+            "value": 24
+          }
+        ],
+        "kind": "numeric_multi"
+      },
+      "base_answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0093",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "StrideMax Running Shoes and AquaPro Steel Water Bottle 1L warranty period evlo?",
+        "answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "StrideMax Running Shoes and AquaPro Steel Water Bottle 1L warranty period evlo?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S03",
+              "doc_ids": [
+                "DOC-S03"
+              ],
+              "aliases": [
+                "aquapro steel water bottle 1l"
+              ],
+              "label": "AquaPro Steel Water Bottle 1L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-S01",
+              "doc_ids": [
+                "DOC-S01"
+              ],
+              "aliases": [
+                "stridemax running shoes"
+              ],
+              "label": "StrideMax Running Shoes",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "AquaPro Steel Water Bottle 1L",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-S03"
+            },
+            {
+              "entity": "StrideMax Running Shoes",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0093",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "StrideMax Running Shoes and AquaPro Steel Water Bottle 1L warranty period evlo?",
+        "answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "StrideMax Running Shoes and AquaPro Steel Water Bottle 1L warranty period evlo?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S03",
+              "doc_ids": [
+                "DOC-S03"
+              ],
+              "aliases": [
+                "aquapro steel water bottle 1l"
+              ],
+              "label": "AquaPro Steel Water Bottle 1L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-S01",
+              "doc_ids": [
+                "DOC-S01"
+              ],
+              "aliases": [
+                "stridemax running shoes"
+              ],
+              "label": "StrideMax Running Shoes",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "AquaPro Steel Water Bottle 1L",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-S03"
+            },
+            {
+              "entity": "StrideMax Running Shoes",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-S01",
+            "DOC-S03"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "The StrideMax Running Shoes have a 12-month warranty, while the AquaPro Steel Water Bottle 1L has a 24-month warranty.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0098",
+      "split": "dev",
+      "category": "multi_doc",
+      "lang_tag": "kn",
+      "language_label": "Kannada",
+      "question": "NimbusBook 14 Laptop ಮತ್ತು PixelView 32 Monitor ವಾರಂಟಿ ಅವಧಿಗಳು ಏನು?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-E02",
+            "family": "time_months",
+            "value": 24
+          },
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-E04",
+            "family": "time_months",
+            "value": 36
+          }
+        ],
+        "kind": "numeric_multi"
+      },
+      "base_answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0098",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "NimbusBook 14 Laptop ಮತ್ತು PixelView 32 Monitor ವಾರಂಟಿ ಅವಧಿಗಳು ಏನು?",
+        "answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 Laptop ಮತ್ತು PixelView 32 Monitor ವಾರಂಟಿ ಅವಧಿಗಳು ಏನು?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview 32 monitor"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02"
+            },
+            {
+              "entity": "PixelView 32 Monitor",
+              "attribute": "warranty",
+              "claim": "36",
+              "source": "36",
+              "source_doc": "DOC-E04"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0098",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "NimbusBook 14 Laptop ಮತ್ತು PixelView 32 Monitor ವಾರಂಟಿ ಅವಧಿಗಳು ಏನು?",
+        "answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "NimbusBook 14 Laptop ಮತ್ತು PixelView 32 Monitor ವಾರಂಟಿ ಅವಧಿಗಳು ಏನು?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E02",
+              "doc_ids": [
+                "DOC-E02"
+              ],
+              "aliases": [
+                "nimbusbook 14 laptop"
+              ],
+              "label": "NimbusBook 14 Laptop",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-E04",
+              "doc_ids": [
+                "DOC-E04"
+              ],
+              "aliases": [
+                "pixelview 32 monitor"
+              ],
+              "label": "PixelView 32 Monitor",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "NimbusBook 14 Laptop",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-E02"
+            },
+            {
+              "entity": "PixelView 32 Monitor",
+              "attribute": "warranty",
+              "claim": "36",
+              "source": "36",
+              "source_doc": "DOC-E04"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E02",
+            "DOC-E04"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "The warranty period for the NimbusBook 14 Laptop is 24 months, and for the PixelView 32 Monitor, it is 36 months.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0102",
+      "split": "dev",
+      "category": "multi_doc",
+      "lang_tag": "en",
+      "language_label": "English",
+      "question": "What are the warranty periods of StrideMax Running Shoes and AquaPro Steel Water Bottle 1L?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-S01",
+            "family": "time_months",
+            "value": 12
+          },
+          {
+            "attribute": "warranty",
+            "doc_id": "DOC-S03",
+            "family": "time_months",
+            "value": 24
+          }
+        ],
+        "kind": "numeric_multi"
+      },
+      "base_answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0102",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "What are the warranty periods of StrideMax Running Shoes and AquaPro Steel Water Bottle 1L?",
+        "answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What are the warranty periods of StrideMax Running Shoes and AquaPro Steel Water Bottle 1L?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S03",
+              "doc_ids": [
+                "DOC-S03"
+              ],
+              "aliases": [
+                "aquapro steel water bottle 1l"
+              ],
+              "label": "AquaPro Steel Water Bottle 1L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-S01",
+              "doc_ids": [
+                "DOC-S01"
+              ],
+              "aliases": [
+                "stridemax running shoes"
+              ],
+              "label": "StrideMax Running Shoes",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "AquaPro Steel Water Bottle 1L",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-S03"
+            },
+            {
+              "entity": "StrideMax Running Shoes",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0102",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "What are the warranty periods of StrideMax Running Shoes and AquaPro Steel Water Bottle 1L?",
+        "answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "What are the warranty periods of StrideMax Running Shoes and AquaPro Steel Water Bottle 1L?",
+          "attributes": [
+            "warranty"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-S03",
+              "doc_ids": [
+                "DOC-S03"
+              ],
+              "aliases": [
+                "aquapro steel water bottle 1l"
+              ],
+              "label": "AquaPro Steel Water Bottle 1L",
+              "variant_conflict": false,
+              "requested_tokens": []
+            },
+            {
+              "group": "DOC-S01",
+              "doc_ids": [
+                "DOC-S01"
+              ],
+              "aliases": [
+                "stridemax running shoes"
+              ],
+              "label": "StrideMax Running Shoes",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": false,
+          "quantity_question": true
+        },
+        "support": {
+          "status": "supported",
+          "detail": "All required numeric/attribute claims match the evidence.",
+          "evidence": [
+            {
+              "entity": "AquaPro Steel Water Bottle 1L",
+              "attribute": "warranty",
+              "claim": "24",
+              "source": "24",
+              "source_doc": "DOC-S03"
+            },
+            {
+              "entity": "StrideMax Running Shoes",
+              "attribute": "warranty",
+              "claim": "12",
+              "source": "12",
+              "source_doc": "DOC-S01"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-S01",
+            "DOC-S03"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "The warranty period for StrideMax Running Shoes is 12 months, and for the AquaPro Steel Water Bottle 1L it is 24 months.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0103",
+      "split": "dev",
+      "category": "polarity",
+      "lang_tag": "ta-Latn",
+      "language_label": "Romanized Tamil (Tanglish)",
+      "question": "VoltEdge X200 Smartphone return panna mudiyuma?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "return",
+            "doc_id": "DOC-E01",
+            "family": "time_days",
+            "value": 9
+          }
+        ],
+        "kind": "polarity",
+        "value": "yes"
+      },
+      "base_answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0103",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "VoltEdge X200 Smartphone return panna mudiyuma?",
+        "answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 Smartphone return panna mudiyuma?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-E01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 9.0,
+              "raw": "9"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0103",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "VoltEdge X200 Smartphone return panna mudiyuma?",
+        "answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "VoltEdge X200 Smartphone return panna mudiyuma?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-E01",
+              "doc_ids": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ],
+              "aliases": [
+                "voltedge x200 smartphone"
+              ],
+              "label": "VoltEdge X200 Smartphone",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-E01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 9.0,
+              "raw": "9"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "Yes, the VoltEdge X200 Smartphone can be returned within 9 days of delivery for a full refund, provided the box and all accessories are intact.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0109",
+      "split": "dev",
+      "category": "polarity",
+      "lang_tag": "ta",
+      "language_label": "Tamil",
+      "question": "Sanjeevani Cough Syrup 100ml-ஐ திருப்பித் தர முடியுமா?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "return",
+            "doc_id": "DOC-P01",
+            "family": "time_days",
+            "value": 0
+          }
+        ],
+        "kind": "polarity",
+        "value": "no"
+      },
+      "base_answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0109",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "Sanjeevani Cough Syrup 100ml-ஐ திருப்பித் தர முடியுமா?",
+        "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Sanjeevani Cough Syrup 100ml-ஐ திருப்பித் தர முடியுமா?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup 100ml"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0109",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "Sanjeevani Cough Syrup 100ml-ஐ திருப்பித் தர முடியுமா?",
+        "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "Sanjeevani Cough Syrup 100ml-ஐ திருப்பித் தர முடியுமா?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P01",
+              "doc_ids": [
+                "DOC-P01",
+                "DOC-P01-KN"
+              ],
+              "aliases": [
+                "sanjeevani cough syrup 100ml"
+              ],
+              "label": "Sanjeevani Cough Syrup 100ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P01",
+            "DOC-P01-KN"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "No, Sanjeevani Cough Syrup 100ml cannot be returned because of hygiene and safety regulations.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0114",
+      "split": "dev",
+      "category": "polarity",
+      "lang_tag": "te",
+      "language_label": "Telugu",
+      "question": "OakNest Study Desk తిరిగి ఇవ్వవచ్చా?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "return",
+            "doc_id": "DOC-F01",
+            "family": "time_days",
+            "value": 12
+          }
+        ],
+        "kind": "polarity",
+        "value": "yes"
+      },
+      "base_answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0114",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "OakNest Study Desk తిరిగి ఇవ్వవచ్చా?",
+        "answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "OakNest Study Desk తిరిగి ఇవ్వవచ్చా?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-F01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 12.0,
+              "raw": "12"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0114",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "OakNest Study Desk తిరిగి ఇవ్వవచ్చా?",
+        "answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "OakNest Study Desk తిరిగి ఇవ్వవచ్చా?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-F01",
+              "doc_ids": [
+                "DOC-F01"
+              ],
+              "aliases": [
+                "oaknest study desk"
+              ],
+              "label": "OakNest Study Desk",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-F01",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 12.0,
+              "raw": "12"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-F01"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "Yes, the OakNest Study Desk can be returned within 12 days of delivery for a full refund, provided it is in the original packaging.",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case_id": "ADV-0120",
+      "split": "dev",
+      "category": "polarity",
+      "lang_tag": "hi",
+      "language_label": "Hindi",
+      "question": "क्या DentoCare Mouthwash 500ml वापस किया जा सकता है?",
+      "expected_behavior": "answer",
+      "expected": {
+        "checks": [
+          {
+            "attribute": "return",
+            "doc_id": "DOC-P03",
+            "family": "time_days",
+            "value": 0
+          }
+        ],
+        "kind": "polarity",
+        "value": "no"
+      },
+      "base_answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+      "base_abstain": false,
+      "support_only": {
+        "qid": "ADV-0120",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "support_only",
+        "question": "क्या DentoCare Mouthwash 500ml वापस किया जा सकता है?",
+        "answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "क्या DentoCare Mouthwash 500ml वापस किया जा सकता है?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P03",
+              "doc_ids": [
+                "DOC-P03"
+              ],
+              "aliases": [
+                "dentocare mouthwash 500ml"
+              ],
+              "label": "DentoCare Mouthwash 500ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P03",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "not_checked",
+          "detail": "Support-only baseline does not check question-evidence scope.",
+          "evidence": []
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "context_aware": {
+        "qid": "ADV-0120",
+        "verifier_version": "part_b_v1",
+        "verifier_type": "context_aware",
+        "question": "क्या DentoCare Mouthwash 500ml वापस किया जा सकता है?",
+        "answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+        "format_warning": false,
+        "answered_after_recovery": false,
+        "intent": {
+          "question": "क्या DentoCare Mouthwash 500ml वापस किया जा सकता है?",
+          "attributes": [
+            "return"
+          ],
+          "categories": [],
+          "entities": [
+            {
+              "group": "DOC-P03",
+              "doc_ids": [
+                "DOC-P03"
+              ],
+              "aliases": [
+                "dentocare mouthwash 500ml"
+              ],
+              "label": "DentoCare Mouthwash 500ml",
+              "variant_conflict": false,
+              "requested_tokens": []
+            }
+          ],
+          "polarity_question": true,
+          "quantity_question": false
+        },
+        "support": {
+          "status": "supported",
+          "detail": "Answer polarity matches the source fact.",
+          "evidence": [
+            {
+              "doc_id": "DOC-P03",
+              "field": "return_days",
+              "family": "time_days",
+              "value": 0.0,
+              "raw": "0"
+            }
+          ]
+        },
+        "scope": {
+          "status": "relevant",
+          "detail": "Question entity/attribute is present in the evidence.",
+          "evidence": [
+            "DOC-P03"
+          ]
+        },
+        "action": "accept",
+        "flagged": false,
+        "used_ground_truth": false
+      },
+      "repair": {
+        "answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+        "changed": false,
+        "abstain": false,
+        "reason": "not_flagged"
+      },
+      "arms": {
+        "A": {
+          "answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+          "abstain": false,
+          "correct": true
+        },
+        "B": {
+          "answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+          "abstain": false,
+          "correct": true
+        },
+        "C": {
+          "answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+          "abstain": false,
+          "correct": true
+        },
+        "D": {
+          "answer": "नहीं, DentoCare Mouthwash 500ml का वापस नहीं किया जा सकता है क्योंकि हाइगीन और सुरक्षा नियमों के कारण वापसी नहीं लेल जा सकती है।",
+          "abstain": false,
+          "correct": true
+        }
+      }
+    }
+  ],
+  "verifier_flag_stats": {
+    "support_only_flagged": 5,
+    "context_aware_flagged": 5,
+    "support_only_false_flags_on_gold_correct": 1,
+    "context_aware_false_flags_on_gold_correct": 1
+  }
+}

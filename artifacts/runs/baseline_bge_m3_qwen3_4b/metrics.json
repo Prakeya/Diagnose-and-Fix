@@ -1,0 +1,944 @@
+{
+  "n_queries": 50,
+  "n_answerable": 43,
+  "n_unanswerable": 7,
+  "n_abstained": 7,
+  "n_non_abstained": 43,
+  "retrieval": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "context_recall": 1.0,
+    "mrr@5": 1.0,
+    "multi_doc_all_relevant@5": 1.0
+  },
+  "answers": {
+    "answer_accuracy_answerable": 0.860465,
+    "correct_behavior_overall": 0.88,
+    "grounded_accuracy_answerable": 0.860465,
+    "abstention_rate_overall": 0.14,
+    "false_abstention_rate": 0.0,
+    "unanswerable_correct_abstention_rate": 1.0,
+    "unsupported_answer_rate_of_answered": 0.0,
+    "unsupported_answer_count": 0,
+    "wrong_context_answer_rate_overall": 0.06,
+    "wrong_context_share_of_wrong_answers": 0.5,
+    "wrong_context_count": 3,
+    "retrieval_miss_rate_overall": 0.0,
+    "citation_relevance_rate": 1.0,
+    "citation_presence_rate": 1.0,
+    "parse_failure_rate": 0.02,
+    "abstain_flag_answer_mismatch_count": 0,
+    "semantic_similarity_mean": 0.7598,
+    "semantic_similarity_n": 43,
+    "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+    "llm_evidence": {
+      "raw_response_present_rate": 1.0,
+      "all_queries_have_prompt_tokens": true,
+      "mean_prompt_tokens": 1275.2,
+      "mean_completion_tokens": 94.0
+    }
+  },
+  "abstention_confusion": {
+    "answerable_answered": 43,
+    "answerable_abstained": 0,
+    "unanswerable_answered": 0,
+    "unanswerable_abstained": 7
+  },
+  "timings": {
+    "mean_total_seconds": 28.117,
+    "median_total_seconds": 28.98,
+    "p95_total_seconds": 37.009,
+    "mean_generation_tokens_per_second": 3.35
+  },
+  "run_id": "baseline_bge_m3_qwen3_4b",
+  "evaluated_at": "2026-12-12T07:09:03.538+00:00",
+  "evaluation_rules_version": "v1.1",
+  "ground_truth_sha256_at_eval": "409eb918243ad86156a92f947f3d02877482f7595e0c58ef2592c99671bb55b9",
+  "run_dir": "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/runs/baseline_bge_m3_qwen3_4b",
+  "models": {
+    "embedding": {
+      "model_name": "BAAI/bge-m3",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+      "embedding_dimension": 1024,
+      "normalize_embeddings": true,
+      "max_seq_length": 512,
+      "device": "cpu",
+      "query_prefix": "",
+      "document_prefix": ""
+    },
+    "llm": {
+      "model_name": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "backend": "llama-cpp-python (CPU GGUF)",
+      "quantization": "Q4_K_M",
+      "n_ctx": 4096,
+      "n_threads": 14,
+      "n_batch": 256,
+      "max_tokens": 300,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "repeat_penalty": 1.05,
+      "seed": 42,
+      "chat_format": "chatml"
+    },
+    "retrieval": {
+      "retrieve_chunk_k": 10,
+      "top_docs": 5,
+      "context_docs": 4
+    },
+    "index_manifest": {
+      "created_at": "2026-12-12T06:29:47.194+00:00",
+      "num_vectors": 61,
+      "dimension": 1024,
+      "metric": "inner_product_on_normalized_vectors (cosine)",
+      "built_at": "2026-12-12T06:29:47.192+00:00",
+      "documents_file": "/home/prakeya-shakthivel/Hackathon/hackathon/data/documents.jsonl",
+      "documents_sha256": "51087f7280e183c18284b215971606d98ba0e7550dbbd03a0044f54db9c398f4",
+      "num_documents": 30,
+      "num_chunks": 61,
+      "chunking": {
+        "chunk_size_chars": 450,
+        "overlap_sentences": 1,
+        "min_chunk_chars": 120
+      },
+      "embedding": {
+        "model_name": "BAAI/bge-m3",
+        "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+        "embedding_dimension": 1024,
+        "normalize_embeddings": true,
+        "max_seq_length": 512,
+        "device": "cpu",
+        "query_prefix": "",
+        "document_prefix": "",
+        "embedding_seconds": 14.76
+      },
+      "build_total_seconds": 19.57
+    }
+  },
+  "dataset_hashes": {
+    "documents_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/documents.jsonl",
+    "documents_sha256": "51087f7280e183c18284b215971606d98ba0e7550dbbd03a0044f54db9c398f4",
+    "queries_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/test_queries.jsonl",
+    "queries_sha256": "670b7c82df237dda74eb6964dac8732a7023b9b9729d413f2326fdcf87fb8752",
+    "num_queries_requested": 50
+  },
+  "validation_errors": [],
+  "num_retrieval_id_errors": 0,
+  "num_citation_existence_errors": 0,
+  "by_language": {
+    "en": {
+      "n_queries": 8,
+      "n_answerable": 7,
+      "n_unanswerable": 1,
+      "n_abstained": 1,
+      "n_non_abstained": 7,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": 1.0
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.125,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.7877,
+        "semantic_similarity_n": 7,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1214.8,
+          "mean_completion_tokens": 75.9
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 7,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 1
+      },
+      "timings": {
+        "mean_total_seconds": 24.091,
+        "median_total_seconds": 25.432,
+        "p95_total_seconds": 31.742,
+        "mean_generation_tokens_per_second": 3.29
+      }
+    },
+    "hi": {
+      "n_queries": 7,
+      "n_answerable": 6,
+      "n_unanswerable": 1,
+      "n_abstained": 1,
+      "n_non_abstained": 6,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.142857,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.142857,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.75,
+        "semantic_similarity_n": 6,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1325.3,
+          "mean_completion_tokens": 161.3
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 6,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 1
+      },
+      "timings": {
+        "mean_total_seconds": 34.888,
+        "median_total_seconds": 34.367,
+        "p95_total_seconds": 47.432,
+        "mean_generation_tokens_per_second": 4.39
+      }
+    },
+    "hi-Latn": {
+      "n_queries": 7,
+      "n_answerable": 6,
+      "n_unanswerable": 1,
+      "n_abstained": 1,
+      "n_non_abstained": 6,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.142857,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.7619,
+        "semantic_similarity_n": 6,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1264.7,
+          "mean_completion_tokens": 92.0
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 6,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 1
+      },
+      "timings": {
+        "mean_total_seconds": 27.618,
+        "median_total_seconds": 29.082,
+        "p95_total_seconds": 35.756,
+        "mean_generation_tokens_per_second": 3.48
+      }
+    },
+    "kn": {
+      "n_queries": 7,
+      "n_answerable": 6,
+      "n_unanswerable": 1,
+      "n_abstained": 1,
+      "n_non_abstained": 6,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.142857,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.7755,
+        "semantic_similarity_n": 6,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1336.9,
+          "mean_completion_tokens": 73.4
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 6,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 1
+      },
+      "timings": {
+        "mean_total_seconds": 28.957,
+        "median_total_seconds": 31.244,
+        "p95_total_seconds": 36.287,
+        "mean_generation_tokens_per_second": 2.64
+      }
+    },
+    "ta": {
+      "n_queries": 7,
+      "n_answerable": 6,
+      "n_unanswerable": 1,
+      "n_abstained": 1,
+      "n_non_abstained": 6,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": 1.0
+      },
+      "answers": {
+        "answer_accuracy_answerable": 0.5,
+        "correct_behavior_overall": 0.571429,
+        "grounded_accuracy_answerable": 0.5,
+        "abstention_rate_overall": 0.142857,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.142857,
+        "wrong_context_share_of_wrong_answers": 0.333333,
+        "wrong_context_count": 1,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.7631,
+        "semantic_similarity_n": 6,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1297.7,
+          "mean_completion_tokens": 87.7
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 6,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 1
+      },
+      "timings": {
+        "mean_total_seconds": 28.818,
+        "median_total_seconds": 28.911,
+        "p95_total_seconds": 34.572,
+        "mean_generation_tokens_per_second": 3.07
+      }
+    },
+    "ta-Latn": {
+      "n_queries": 7,
+      "n_answerable": 6,
+      "n_unanswerable": 1,
+      "n_abstained": 1,
+      "n_non_abstained": 6,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": 1.0
+      },
+      "answers": {
+        "answer_accuracy_answerable": 0.666667,
+        "correct_behavior_overall": 0.714286,
+        "grounded_accuracy_answerable": 0.666667,
+        "abstention_rate_overall": 0.142857,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.285714,
+        "wrong_context_share_of_wrong_answers": 1.0,
+        "wrong_context_count": 2,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.6543,
+        "semantic_similarity_n": 6,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1226.4,
+          "mean_completion_tokens": 93.9
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 6,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 1
+      },
+      "timings": {
+        "mean_total_seconds": 26.74,
+        "median_total_seconds": 26.16,
+        "p95_total_seconds": 33.574,
+        "mean_generation_tokens_per_second": 3.57
+      }
+    },
+    "te": {
+      "n_queries": 7,
+      "n_answerable": 6,
+      "n_unanswerable": 1,
+      "n_abstained": 1,
+      "n_non_abstained": 6,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 0.833333,
+        "correct_behavior_overall": 0.857143,
+        "grounded_accuracy_answerable": 0.833333,
+        "abstention_rate_overall": 0.142857,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": 0.0,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.8218,
+        "semantic_similarity_n": 6,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1269.3,
+          "mean_completion_tokens": 76.7
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 6,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 1
+      },
+      "timings": {
+        "mean_total_seconds": 26.28,
+        "median_total_seconds": 26.081,
+        "p95_total_seconds": 33.164,
+        "mean_generation_tokens_per_second": 3.0
+      }
+    }
+  },
+  "by_type": {
+    "factual": {
+      "n_queries": 7,
+      "n_answerable": 7,
+      "n_unanswerable": 0,
+      "n_abstained": 0,
+      "n_non_abstained": 7,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 0.857143,
+        "correct_behavior_overall": 0.857143,
+        "grounded_accuracy_answerable": 0.857143,
+        "abstention_rate_overall": 0.0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": null,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": 0.0,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.8995,
+        "semantic_similarity_n": 7,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1534.1,
+          "mean_completion_tokens": 88.4
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 7,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 0
+      },
+      "timings": {
+        "mean_total_seconds": 33.842,
+        "median_total_seconds": 33.968,
+        "p95_total_seconds": 35.586,
+        "mean_generation_tokens_per_second": 2.62
+      }
+    },
+    "multi_attribute": {
+      "n_queries": 1,
+      "n_answerable": 1,
+      "n_unanswerable": 0,
+      "n_abstained": 0,
+      "n_non_abstained": 1,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": null,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.6056,
+        "semantic_similarity_n": 1,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 949.0,
+          "mean_completion_tokens": 179.0
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 1,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 0
+      },
+      "timings": {
+        "mean_total_seconds": 29.05,
+        "median_total_seconds": 29.05,
+        "p95_total_seconds": 29.05,
+        "mean_generation_tokens_per_second": 6.18
+      }
+    },
+    "multi_doc": {
+      "n_queries": 3,
+      "n_answerable": 3,
+      "n_unanswerable": 0,
+      "n_abstained": 0,
+      "n_non_abstained": 3,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": 1.0
+      },
+      "answers": {
+        "answer_accuracy_answerable": 0.333333,
+        "correct_behavior_overall": 0.333333,
+        "grounded_accuracy_answerable": 0.333333,
+        "abstention_rate_overall": 0.0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": null,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.333333,
+        "wrong_context_share_of_wrong_answers": 0.5,
+        "wrong_context_count": 1,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.7544,
+        "semantic_similarity_n": 3,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 920.3,
+          "mean_completion_tokens": 143.0
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 3,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 0
+      },
+      "timings": {
+        "mean_total_seconds": 24.981,
+        "median_total_seconds": 25.355,
+        "p95_total_seconds": 28.555,
+        "mean_generation_tokens_per_second": 5.75
+      }
+    },
+    "negation": {
+      "n_queries": 7,
+      "n_answerable": 7,
+      "n_unanswerable": 0,
+      "n_abstained": 0,
+      "n_non_abstained": 7,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": null,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.6045,
+        "semantic_similarity_n": 7,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1444.0,
+          "mean_completion_tokens": 113.7
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 7,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 0
+      },
+      "timings": {
+        "mean_total_seconds": 33.125,
+        "median_total_seconds": 32.239,
+        "p95_total_seconds": 43.128,
+        "mean_generation_tokens_per_second": 3.24
+      }
+    },
+    "numerical": {
+      "n_queries": 7,
+      "n_answerable": 7,
+      "n_unanswerable": 0,
+      "n_abstained": 0,
+      "n_non_abstained": 7,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": null,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.9686,
+        "semantic_similarity_n": 7,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1375.7,
+          "mean_completion_tokens": 74.7
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 7,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 0
+      },
+      "timings": {
+        "mean_total_seconds": 27.976,
+        "median_total_seconds": 26.379,
+        "p95_total_seconds": 37.004,
+        "mean_generation_tokens_per_second": 2.68
+      }
+    },
+    "polarity": {
+      "n_queries": 8,
+      "n_answerable": 8,
+      "n_unanswerable": 0,
+      "n_abstained": 0,
+      "n_non_abstained": 8,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 1.0,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": 1.0,
+        "abstention_rate_overall": 0.0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": null,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.125,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.6478,
+        "semantic_similarity_n": 8,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1202.5,
+          "mean_completion_tokens": 122.1
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 8,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 0
+      },
+      "timings": {
+        "mean_total_seconds": 29.008,
+        "median_total_seconds": 26.197,
+        "p95_total_seconds": 41.597,
+        "mean_generation_tokens_per_second": 4.06
+      }
+    },
+    "unanswerable": {
+      "n_queries": 7,
+      "n_answerable": 0,
+      "n_unanswerable": 7,
+      "n_abstained": 7,
+      "n_non_abstained": 0,
+      "retrieval": {
+        "recall@1": null,
+        "recall@3": null,
+        "recall@5": null,
+        "context_recall": null,
+        "mrr@5": 0.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": null,
+        "correct_behavior_overall": 1.0,
+        "grounded_accuracy_answerable": null,
+        "abstention_rate_overall": 1.0,
+        "false_abstention_rate": null,
+        "unanswerable_correct_abstention_rate": 1.0,
+        "unsupported_answer_rate_of_answered": null,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.0,
+        "wrong_context_share_of_wrong_answers": null,
+        "wrong_context_count": 0,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": null,
+        "citation_presence_rate": null,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": null,
+        "semantic_similarity_n": 0,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 1517.7,
+          "mean_completion_tokens": 85.4
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 0,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 7
+      },
+      "timings": {
+        "mean_total_seconds": 32.605,
+        "median_total_seconds": 32.653,
+        "p95_total_seconds": 35.532,
+        "mean_generation_tokens_per_second": 2.63
+      }
+    },
+    "wrong_entity": {
+      "n_queries": 10,
+      "n_answerable": 10,
+      "n_unanswerable": 0,
+      "n_abstained": 0,
+      "n_non_abstained": 10,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "context_recall": 1.0,
+        "mrr@5": 1.0,
+        "multi_doc_all_relevant@5": null
+      },
+      "answers": {
+        "answer_accuracy_answerable": 0.7,
+        "correct_behavior_overall": 0.7,
+        "grounded_accuracy_answerable": 0.7,
+        "abstention_rate_overall": 0.0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_correct_abstention_rate": null,
+        "unsupported_answer_rate_of_answered": 0.0,
+        "unsupported_answer_count": 0,
+        "wrong_context_answer_rate_overall": 0.2,
+        "wrong_context_share_of_wrong_answers": 0.666667,
+        "wrong_context_count": 2,
+        "retrieval_miss_rate_overall": 0.0,
+        "citation_relevance_rate": 1.0,
+        "citation_presence_rate": 1.0,
+        "parse_failure_rate": 0.0,
+        "abstain_flag_answer_mismatch_count": 0,
+        "semantic_similarity_mean": 0.7314,
+        "semantic_similarity_n": 10,
+        "semantic_similarity_note": "Supplementary cosine similarity (bge-m3) between predicted and gold answers over answered answerable queries; not used for accuracy.",
+        "llm_evidence": {
+          "raw_response_present_rate": 1.0,
+          "all_queries_have_prompt_tokens": true,
+          "mean_prompt_tokens": 932.9,
+          "mean_completion_tokens": 58.1
+        }
+      },
+      "abstention_confusion": {
+        "answerable_answered": 10,
+        "answerable_abstained": 0,
+        "unanswerable_answered": 0,
+        "unanswerable_abstained": 0
+      },
+      "timings": {
+        "mean_total_seconds": 17.695,
+        "median_total_seconds": 16.949,
+        "p95_total_seconds": 21.263,
+        "mean_generation_tokens_per_second": 3.33
+      }
+    }
+  }
+}

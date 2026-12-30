@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-12-12T06:29:47.194+00:00",
+  "num_vectors": 61,
+  "dimension": 1024,
+  "metric": "inner_product_on_normalized_vectors (cosine)",
+  "built_at": "2026-12-12T06:29:47.192+00:00",
+  "documents_file": "/home/prakeya-shakthivel/Hackathon/hackathon/data/documents.jsonl",
+  "documents_sha256": "51087f7280e183c18284b215971606d98ba0e7550dbbd03a0044f54db9c398f4",
+  "num_documents": 30,
+  "num_chunks": 61,
+  "chunking": {
+    "chunk_size_chars": 450,
+    "overlap_sentences": 1,
+    "min_chunk_chars": 120
+  },
+  "embedding": {
+    "model_name": "BAAI/bge-m3",
+    "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+    "embedding_dimension": 1024,
+    "normalize_embeddings": true,
+    "max_seq_length": 512,
+    "device": "cpu",
+    "query_prefix": "",
+    "document_prefix": "",
+    "embedding_seconds": 14.76
+  },
+  "build_total_seconds": 19.57
+}

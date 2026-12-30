@@ -1,0 +1,1324 @@
+{
+  "created_at": "2026-12-12T07:44:40.004+00:00",
+  "verifier_version": "part_b_v1",
+  "model": {
+    "model_name": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "backend": "llama-cpp-python (CPU GGUF)",
+    "quantization": "Q4_K_M",
+    "n_ctx": 4096,
+    "n_threads": 14,
+    "n_batch": 256,
+    "max_tokens": 300,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "repeat_penalty": 1.05,
+    "seed": 42,
+    "chat_format": "chatml"
+  },
+  "config": {
+    "experiment_name": "baseline_bge_m3_qwen3_4b",
+    "embedding": {
+      "model_name": "BAAI/bge-m3",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+      "device": "cpu",
+      "batch_size": 16,
+      "max_seq_length": 512,
+      "normalize_embeddings": true,
+      "query_prefix": "",
+      "document_prefix": ""
+    },
+    "chunking": {
+      "chunk_size_chars": 450,
+      "overlap_sentences": 1,
+      "min_chunk_chars": 120
+    },
+    "retrieval": {
+      "retrieve_chunk_k": 10,
+      "top_docs": 5,
+      "context_docs": 4
+    },
+    "llm": {
+      "model_name": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "n_ctx": 4096,
+      "n_threads": 14,
+      "n_batch": 256,
+      "max_tokens": 300,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "repeat_penalty": 1.05,
+      "seed": 42,
+      "chat_format": "chatml"
+    }
+  },
+  "input_hashes": {
+    "baseline_per_query_sha256": "2cc921380d7133fec15a469b4078cf9350666753dad87392b8dd5f144d1ee19a",
+    "baseline_answers_sha256": "2c8bf7d4ebd51cae09a108a858481af92d2e0da1f694ab49279b770ccb1008b8",
+    "documents_sha256": "51087f7280e183c18284b215971606d98ba0e7550dbbd03a0044f54db9c398f4"
+  },
+  "failure_qids": [
+    "Q017",
+    "Q030",
+    "Q031",
+    "Q036",
+    "Q038",
+    "Q043"
+  ],
+  "records": [
+    {
+      "qid": "Q017",
+      "query": "NimbusBook 14 ల్యాప్‌టాప్‌కు ఎన్ని సంవత్సరాల వారంటీ ఉంది?",
+      "gold_answer": "2 years",
+      "baseline_answer": "24 సంవత్సరాల",
+      "baseline_correct": false,
+      "relevant_doc_ids": [
+        "DOC-E02"
+      ],
+      "original_context_doc_ids": [
+        "DOC-E02",
+        "DOC-F04",
+        "DOC-F03",
+        "DOC-H01"
+      ],
+      "runs": {
+        "baseline_replay": {
+          "context_doc_ids": [
+            "DOC-E02",
+            "DOC-F04",
+            "DOC-F03",
+            "DOC-H01"
+          ],
+          "prompt_sha256": "1661a913d6aa5c9c6dbf99a2020f8671e859db05259ec1e82d05dd154e714b51",
+          "raw_response": "{\"answer\": \"24 సంవత్సరాల\", \"abstain\": false, \"citations\": [\"DOC-E02\"], \"reason\": \"The NimbusBook 14 Laptop has a manufacturer warranty of 24 months as stated in DOC-E02.\"}",
+          "parse_ok": true,
+          "answer": "24 సంవత్సరాల",
+          "citations": [
+            "DOC-E02"
+          ],
+          "valid_citations": [
+            "DOC-E02"
+          ],
+          "generation": {
+            "generation_ms": 61290.5,
+            "prompt_tokens": 904,
+            "completion_tokens": 67,
+            "generation_tokens_per_second": 1.09,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q017",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "NimbusBook 14 ల్యాప్‌టాప్‌కు ఎన్ని సంవత్సరాల వారంటీ ఉంది?",
+            "answer": "24 సంవత్సరాల",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "NimbusBook 14 ల్యాప్‌టాప్‌కు ఎన్ని సంవత్సరాల వారంటీ ఉంది?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E02",
+                  "doc_ids": [
+                    "DOC-E02"
+                  ],
+                  "aliases": [
+                    "nimbusbook 14"
+                  ],
+                  "label": "NimbusBook 14 Laptop",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "contradictory",
+              "detail": "At least one answer claim conflicts with the cited/context evidence.",
+              "evidence": [
+                {
+                  "entity": "NimbusBook 14 Laptop",
+                  "attribute": "warranty",
+                  "claim": "24",
+                  "source": "24",
+                  "source_doc": "DOC-E02",
+                  "reason": "value_mismatch"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E02"
+              ]
+            },
+            "action": "flag_support",
+            "flagged": true,
+            "used_ground_truth": false
+          }
+        },
+        "oracle_gold_only": {
+          "context_doc_ids": [
+            "DOC-E02"
+          ],
+          "prompt_sha256": "20a6b954d2b5bd369873826ba74331b7291c9dbb2b7af401ec605429ec975306",
+          "raw_response": "{\"answer\": \"24 సంవత్సరాల\", \"abstain\": false, \"citations\": [\"DOC-E02\"], \"reason\": \"The document states that the manufacturer warranty is 24 months, which is equivalent to 2 years.\"}",
+          "parse_ok": true,
+          "answer": "24 సంవత్సరాల",
+          "citations": [
+            "DOC-E02"
+          ],
+          "valid_citations": [
+            "DOC-E02"
+          ],
+          "generation": {
+            "generation_ms": 25268.9,
+            "prompt_tokens": 488,
+            "completion_tokens": 64,
+            "generation_tokens_per_second": 2.53,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q017",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "NimbusBook 14 ల్యాప్‌టాప్‌కు ఎన్ని సంవత్సరాల వారంటీ ఉంది?",
+            "answer": "24 సంవత్సరాల",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "NimbusBook 14 ల్యాప్‌టాప్‌కు ఎన్ని సంవత్సరాల వారంటీ ఉంది?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E02",
+                  "doc_ids": [
+                    "DOC-E02"
+                  ],
+                  "aliases": [
+                    "nimbusbook 14"
+                  ],
+                  "label": "NimbusBook 14 Laptop",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "contradictory",
+              "detail": "At least one answer claim conflicts with the cited/context evidence.",
+              "evidence": [
+                {
+                  "entity": "NimbusBook 14 Laptop",
+                  "attribute": "warranty",
+                  "claim": "24",
+                  "source": "24",
+                  "source_doc": "DOC-E02",
+                  "reason": "value_mismatch"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E02"
+              ]
+            },
+            "action": "flag_support",
+            "flagged": true,
+            "used_ground_truth": false
+          }
+        }
+      },
+      "diagnosis": {
+        "stage": "answer_support",
+        "explanation": "Even with gold-only context the answer was not supported (support=contradictory); this is consistent with an answer/unit/content error rather than retrieval.",
+        "original_support": "contradictory",
+        "oracle_support": "contradictory",
+        "original_scope": "relevant",
+        "oracle_scope": "relevant",
+        "oracle_action": "flag_support",
+        "gold_in_original_context": true,
+        "oracle_corrected": false
+      }
+    },
+    {
+      "qid": "Q030",
+      "query": "VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+      "gold_answer": "9 days",
+      "baseline_answer": "9 నెలల்",
+      "baseline_correct": false,
+      "relevant_doc_ids": [
+        "DOC-E01",
+        "DOC-E01-TE"
+      ],
+      "original_context_doc_ids": [
+        "DOC-E01-TE",
+        "DOC-E01",
+        "DOC-E04",
+        "DOC-S02"
+      ],
+      "runs": {
+        "baseline_replay": {
+          "context_doc_ids": [
+            "DOC-E01-TE",
+            "DOC-E01",
+            "DOC-E04",
+            "DOC-S02"
+          ],
+          "prompt_sha256": "d571ef2b837c9460773a5116c2f6053b037d98cb56414951fba3fff1018394a0",
+          "raw_response": "{\"answer\": \"9 నెలల்\", \"abstain\": false, \"citations\": [\"DOC-E01-TE\", \"DOC-E01\"], \"reason\": \"The return period for the VoltEdge X200 smartphone is mentioned as 9 days after delivery in both DOC-E01-TE and DOC-E01, which states that a full refund can be obtained within 9 days if the box and accessories are intact.\"}",
+          "parse_ok": true,
+          "answer": "9 నెలల்",
+          "citations": [
+            "DOC-E01-TE",
+            "DOC-E01"
+          ],
+          "valid_citations": [
+            "DOC-E01-TE",
+            "DOC-E01"
+          ],
+          "generation": {
+            "generation_ms": 89782.2,
+            "prompt_tokens": 1460,
+            "completion_tokens": 98,
+            "generation_tokens_per_second": 1.09,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q030",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+            "answer": "9 నెలల்",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+              "attributes": [
+                "return"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E01",
+                  "doc_ids": [
+                    "DOC-E01",
+                    "DOC-E01-TE"
+                  ],
+                  "aliases": [
+                    "voltedge x200"
+                  ],
+                  "label": "VoltEdge X200 Smartphone",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "contradictory",
+              "detail": "At least one answer claim conflicts with the cited/context evidence.",
+              "evidence": [
+                {
+                  "entity": "VoltEdge X200 Smartphone",
+                  "attribute": "return",
+                  "claim": "9",
+                  "source": "9",
+                  "source_doc": "DOC-E01",
+                  "reason": "unit_or_family_mismatch"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ]
+            },
+            "action": "flag_support",
+            "flagged": true,
+            "used_ground_truth": false
+          }
+        },
+        "oracle_gold_only": {
+          "context_doc_ids": [
+            "DOC-E01",
+            "DOC-E01-TE"
+          ],
+          "prompt_sha256": "9ef563aee81a7a0f454f8d6425e982cb4170f900e6bf1a99c74d2f97d9d08170",
+          "raw_response": "{\"answer\": \"9 நாட்கள்\", \"abstain\": false, \"citations\": [\"DOC-E01\"], \"reason\": \"The return period for the VoltEdge X200 Smartphone is explicitly stated as 9 days in the 'Returns and warranty' section of DOC-E01.\"}",
+          "parse_ok": true,
+          "answer": "9 நாட்கள்",
+          "citations": [
+            "DOC-E01"
+          ],
+          "valid_citations": [
+            "DOC-E01"
+          ],
+          "generation": {
+            "generation_ms": 73248.7,
+            "prompt_tokens": 1163,
+            "completion_tokens": 70,
+            "generation_tokens_per_second": 0.96,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q030",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+            "answer": "9 நாட்கள்",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "VoltEdge X200 ஸ்மார்ட்போனின் ரிட்டர்ன் காலம் எத்தனை நாட்கள்?",
+              "attributes": [
+                "return"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E01",
+                  "doc_ids": [
+                    "DOC-E01",
+                    "DOC-E01-TE"
+                  ],
+                  "aliases": [
+                    "voltedge x200"
+                  ],
+                  "label": "VoltEdge X200 Smartphone",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "supported",
+              "detail": "All required numeric/attribute claims match the evidence.",
+              "evidence": [
+                {
+                  "entity": "VoltEdge X200 Smartphone",
+                  "attribute": "return",
+                  "claim": "9",
+                  "source": "9",
+                  "source_doc": "DOC-E01"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E01",
+                "DOC-E01-TE"
+              ]
+            },
+            "action": "accept",
+            "flagged": false,
+            "used_ground_truth": false
+          }
+        }
+      },
+      "diagnosis": {
+        "stage": "context_use_or_distractor_sensitivity",
+        "explanation": "With only gold documents the answer became verifier-accepted; the original context contained material that changed the answer.",
+        "original_support": "contradictory",
+        "oracle_support": "supported",
+        "original_scope": "relevant",
+        "oracle_scope": "relevant",
+        "oracle_action": "accept",
+        "gold_in_original_context": true,
+        "oracle_corrected": true
+      }
+    },
+    {
+      "qid": "Q031",
+      "query": "NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?",
+      "gold_answer": "2 years",
+      "baseline_answer": "24 ஆண்டுகள்",
+      "baseline_correct": false,
+      "relevant_doc_ids": [
+        "DOC-E02"
+      ],
+      "original_context_doc_ids": [
+        "DOC-E02",
+        "DOC-F03",
+        "DOC-F04",
+        "DOC-F01"
+      ],
+      "runs": {
+        "baseline_replay": {
+          "context_doc_ids": [
+            "DOC-E02",
+            "DOC-F03",
+            "DOC-F04",
+            "DOC-F01"
+          ],
+          "prompt_sha256": "74ae21d82b7272bd05c3b80f7642c03ebe728fd3264ebf8eccc8c1ddb3d289d2",
+          "raw_response": "{\"answer\": \"24 ஆண்டுகள்\", \"abstain\": false, \"citations\": [\"DOC-E02\"], \"reason\": \"The NimbusBook 14 Laptop has a manufacturer warranty of 24 months as stated in DOC-E02.\"}",
+          "parse_ok": true,
+          "answer": "24 ஆண்டுகள்",
+          "citations": [
+            "DOC-E02"
+          ],
+          "valid_citations": [
+            "DOC-E02"
+          ],
+          "generation": {
+            "generation_ms": 47048.1,
+            "prompt_tokens": 888,
+            "completion_tokens": 62,
+            "generation_tokens_per_second": 1.32,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q031",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?",
+            "answer": "24 ஆண்டுகள்",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E02",
+                  "doc_ids": [
+                    "DOC-E02"
+                  ],
+                  "aliases": [
+                    "nimbusbook 14"
+                  ],
+                  "label": "NimbusBook 14 Laptop",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "contradictory",
+              "detail": "At least one answer claim conflicts with the cited/context evidence.",
+              "evidence": [
+                {
+                  "entity": "NimbusBook 14 Laptop",
+                  "attribute": "warranty",
+                  "claim": "24",
+                  "source": "24",
+                  "source_doc": "DOC-E02",
+                  "reason": "value_mismatch"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E02"
+              ]
+            },
+            "action": "flag_support",
+            "flagged": true,
+            "used_ground_truth": false
+          }
+        },
+        "oracle_gold_only": {
+          "context_doc_ids": [
+            "DOC-E02"
+          ],
+          "prompt_sha256": "3f1bd711107145b2fc3f6011fc77fd7d00f38059fec8a3d5a3c927b91fb2cb54",
+          "raw_response": "{\"answer\": \"24 மாதம்\", \"abstain\": false, \"citations\": [\"DOC-E02\"], \"reason\": \"The document states that the manufacturer warranty for the NimbusBook 14 Laptop is 24 months.\"}",
+          "parse_ok": true,
+          "answer": "24 மாதம்",
+          "citations": [
+            "DOC-E02"
+          ],
+          "valid_citations": [
+            "DOC-E02"
+          ],
+          "generation": {
+            "generation_ms": 23609.4,
+            "prompt_tokens": 470,
+            "completion_tokens": 57,
+            "generation_tokens_per_second": 2.41,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q031",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?",
+            "answer": "24 மாதம்",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E02",
+                  "doc_ids": [
+                    "DOC-E02"
+                  ],
+                  "aliases": [
+                    "nimbusbook 14"
+                  ],
+                  "label": "NimbusBook 14 Laptop",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "supported",
+              "detail": "All required numeric/attribute claims match the evidence.",
+              "evidence": [
+                {
+                  "entity": "NimbusBook 14 Laptop",
+                  "attribute": "warranty",
+                  "claim": "24",
+                  "source": "24",
+                  "source_doc": "DOC-E02"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E02"
+              ]
+            },
+            "action": "accept",
+            "flagged": false,
+            "used_ground_truth": false
+          }
+        }
+      },
+      "diagnosis": {
+        "stage": "context_use_or_distractor_sensitivity",
+        "explanation": "With only gold documents the answer became verifier-accepted; the original context contained material that changed the answer.",
+        "original_support": "contradictory",
+        "oracle_support": "supported",
+        "original_scope": "relevant",
+        "oracle_scope": "relevant",
+        "oracle_action": "accept",
+        "gold_in_original_context": true,
+        "oracle_corrected": true
+      }
+    },
+    {
+      "qid": "Q036",
+      "query": "MistCool Air Cooler மற்றும் PixelView 32 மானிட்டரின் வாரண்டி தலா எத்தனை ஆண்டுகள்?",
+      "gold_answer": "MistCool: 1 year; PixelView: 3 years",
+      "baseline_answer": "MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், மற்றும் PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.",
+      "baseline_correct": false,
+      "relevant_doc_ids": [
+        "DOC-H01",
+        "DOC-E04"
+      ],
+      "original_context_doc_ids": [
+        "DOC-H01",
+        "DOC-E04",
+        "DOC-S02",
+        "DOC-F03"
+      ],
+      "runs": {
+        "baseline_replay": {
+          "context_doc_ids": [
+            "DOC-H01",
+            "DOC-E04",
+            "DOC-S02",
+            "DOC-F03"
+          ],
+          "prompt_sha256": "cf344f23a5ee135eb9f724dabb860b2a90dba3627093051aa71e3c50b00a2375",
+          "raw_response": "{\"answer\": \"MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், மற்றும் PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.\", \"abstain\": false, \"citations\": [\"DOC-H01\", \"DOC-E04\"], \"reason\": \"DOC-H01 states the MistCool Air Cooler has a 12-month manufacturer warranty, and DOC-E04 states the PixelView 32 Monitor has a 36-month manufacturer warranty.\"}",
+          "parse_ok": true,
+          "answer": "MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், மற்றும் PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.",
+          "citations": [
+            "DOC-H01",
+            "DOC-E04"
+          ],
+          "valid_citations": [
+            "DOC-H01",
+            "DOC-E04"
+          ],
+          "generation": {
+            "generation_ms": 64729.5,
+            "prompt_tokens": 884,
+            "completion_tokens": 152,
+            "generation_tokens_per_second": 2.35,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q036",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "MistCool Air Cooler மற்றும் PixelView 32 மானிட்டரின் வாரண்டி தலா எத்தனை ஆண்டுகள்?",
+            "answer": "MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், மற்றும் PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "MistCool Air Cooler மற்றும் PixelView 32 மானிட்டரின் வாரண்டி தலா எத்தனை ஆண்டுகள்?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-H01",
+                  "doc_ids": [
+                    "DOC-H01"
+                  ],
+                  "aliases": [
+                    "mistcool air cooler"
+                  ],
+                  "label": "MistCool Air Cooler 45L",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                },
+                {
+                  "group": "DOC-E04",
+                  "doc_ids": [
+                    "DOC-E04"
+                  ],
+                  "aliases": [
+                    "pixelview 32"
+                  ],
+                  "label": "PixelView 32 Monitor",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "contradictory",
+              "detail": "At least one answer claim conflicts with the cited/context evidence.",
+              "evidence": [
+                {
+                  "entity": "MistCool Air Cooler 45L",
+                  "attribute": "warranty",
+                  "claim": "12",
+                  "source": "12",
+                  "source_doc": "DOC-H01",
+                  "reason": "value_mismatch"
+                },
+                {
+                  "entity": "PixelView 32 Monitor",
+                  "attribute": "warranty",
+                  "claim": "36",
+                  "source": "36",
+                  "source_doc": "DOC-E04",
+                  "reason": "value_mismatch"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E04",
+                "DOC-H01"
+              ]
+            },
+            "action": "flag_support",
+            "flagged": true,
+            "used_ground_truth": false
+          }
+        },
+        "oracle_gold_only": {
+          "context_doc_ids": [
+            "DOC-H01",
+            "DOC-E04"
+          ],
+          "prompt_sha256": "fadb2510fddcb552baf3f308cf5a14005c3b6fc1fb1a510f141ed554436a330d",
+          "raw_response": "{\"answer\": \"MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.\", \"abstain\": false, \"citations\": [\"DOC-H01\", \"DOC-E04\"], \"reason\": \"DOC-H01 states the MistCool Air Cooler has a 12-month manufacturer warranty, and DOC-E04 states the PixelView 32 Monitor has a 36-month manufacturer warranty.\"}",
+          "parse_ok": true,
+          "answer": "MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.",
+          "citations": [
+            "DOC-H01",
+            "DOC-E04"
+          ],
+          "valid_citations": [
+            "DOC-H01",
+            "DOC-E04"
+          ],
+          "generation": {
+            "generation_ms": 49843.1,
+            "prompt_tokens": 613,
+            "completion_tokens": 144,
+            "generation_tokens_per_second": 2.89,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q036",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "MistCool Air Cooler மற்றும் PixelView 32 மானிட்டரின் வாரண்டி தலா எத்தனை ஆண்டுகள்?",
+            "answer": "MistCool Air Cooler இன் வாரண்டி 12 ஆண்டுகள், PixelView 32 மானிட்டரின் வாரண்டி 36 ஆண்டுகள்.",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "MistCool Air Cooler மற்றும் PixelView 32 மானிட்டரின் வாரண்டி தலா எத்தனை ஆண்டுகள்?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-H01",
+                  "doc_ids": [
+                    "DOC-H01"
+                  ],
+                  "aliases": [
+                    "mistcool air cooler"
+                  ],
+                  "label": "MistCool Air Cooler 45L",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                },
+                {
+                  "group": "DOC-E04",
+                  "doc_ids": [
+                    "DOC-E04"
+                  ],
+                  "aliases": [
+                    "pixelview 32"
+                  ],
+                  "label": "PixelView 32 Monitor",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "contradictory",
+              "detail": "At least one answer claim conflicts with the cited/context evidence.",
+              "evidence": [
+                {
+                  "entity": "MistCool Air Cooler 45L",
+                  "attribute": "warranty",
+                  "claim": "12",
+                  "source": "12",
+                  "source_doc": "DOC-H01",
+                  "reason": "value_mismatch"
+                },
+                {
+                  "entity": "PixelView 32 Monitor",
+                  "attribute": "warranty",
+                  "claim": "36",
+                  "source": "36",
+                  "source_doc": "DOC-E04",
+                  "reason": "value_mismatch"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E04",
+                "DOC-H01"
+              ]
+            },
+            "action": "flag_support",
+            "flagged": true,
+            "used_ground_truth": false
+          }
+        }
+      },
+      "diagnosis": {
+        "stage": "answer_support",
+        "explanation": "Even with gold-only context the answer was not supported (support=contradictory); this is consistent with an answer/unit/content error rather than retrieval.",
+        "original_support": "contradictory",
+        "oracle_support": "contradictory",
+        "original_scope": "relevant",
+        "oracle_scope": "relevant",
+        "oracle_action": "flag_support",
+        "gold_in_original_context": true,
+        "oracle_corrected": false
+      }
+    },
+    {
+      "qid": "Q038",
+      "query": "NimbusBook 14 laptop ku evlo varusham warranty irukku?",
+      "gold_answer": "2 years",
+      "baseline_answer": "Yes",
+      "baseline_correct": false,
+      "relevant_doc_ids": [
+        "DOC-E02"
+      ],
+      "original_context_doc_ids": [
+        "DOC-E02",
+        "DOC-F03",
+        "DOC-F04",
+        "DOC-C02"
+      ],
+      "runs": {
+        "baseline_replay": {
+          "context_doc_ids": [
+            "DOC-E02",
+            "DOC-F03",
+            "DOC-F04",
+            "DOC-C02"
+          ],
+          "prompt_sha256": "4762a05d78c3addbc2b907149762c509cda6b96a8d2428f1f9cbbf939e4a7c9d",
+          "raw_response": "{\"answer\": \"Yes\", \"abstain\": false, \"citations\": [\"DOC-E02\"], \"reason\": \"The NimbusBook 14 Laptop has a manufacturer warranty of 24 months, which covers manufacturing defects, as stated in DOC-E02.\"}",
+          "parse_ok": true,
+          "answer": "Yes",
+          "citations": [
+            "DOC-E02"
+          ],
+          "valid_citations": [
+            "DOC-E02"
+          ],
+          "generation": {
+            "generation_ms": 45896.1,
+            "prompt_tokens": 840,
+            "completion_tokens": 58,
+            "generation_tokens_per_second": 1.26,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q038",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "NimbusBook 14 laptop ku evlo varusham warranty irukku?",
+            "answer": "Yes",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "NimbusBook 14 laptop ku evlo varusham warranty irukku?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E02",
+                  "doc_ids": [
+                    "DOC-E02"
+                  ],
+                  "aliases": [
+                    "nimbusbook 14 laptop"
+                  ],
+                  "label": "NimbusBook 14 Laptop",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "insufficient",
+              "detail": "Required evidence or a required answer claim is missing.",
+              "evidence": [
+                {
+                  "entity": "NimbusBook 14 Laptop",
+                  "attribute": "warranty",
+                  "reason": "no_claim_for_attribute"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E02"
+              ]
+            },
+            "action": "flag_support",
+            "flagged": true,
+            "used_ground_truth": false
+          }
+        },
+        "oracle_gold_only": {
+          "context_doc_ids": [
+            "DOC-E02"
+          ],
+          "prompt_sha256": "256af5a8444a3e9f7fa2831b7b1c5b6e16142cf54087b97df0a929a50c8153c6",
+          "raw_response": "{\"answer\": \"NimbusBook 14 laptop kudum varusham warranty irukku. The manufacturer warranty is 24 months and covers manufacturing defects.\", \"abstain\": false, \"citations\": [\"DOC-E02\"], \"reason\": \"The document explicitly states that the manufacturer warranty is 24 months, which answers the question about the warranty duration in years.\"}",
+          "parse_ok": true,
+          "answer": "NimbusBook 14 laptop kudum varusham warranty irukku. The manufacturer warranty is 24 months and covers manufacturing defects.",
+          "citations": [
+            "DOC-E02"
+          ],
+          "valid_citations": [
+            "DOC-E02"
+          ],
+          "generation": {
+            "generation_ms": 27365.5,
+            "prompt_tokens": 434,
+            "completion_tokens": 82,
+            "generation_tokens_per_second": 3.0,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q038",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "NimbusBook 14 laptop ku evlo varusham warranty irukku?",
+            "answer": "NimbusBook 14 laptop kudum varusham warranty irukku. The manufacturer warranty is 24 months and covers manufacturing defects.",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "NimbusBook 14 laptop ku evlo varusham warranty irukku?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-E02",
+                  "doc_ids": [
+                    "DOC-E02"
+                  ],
+                  "aliases": [
+                    "nimbusbook 14 laptop"
+                  ],
+                  "label": "NimbusBook 14 Laptop",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "supported",
+              "detail": "All required numeric/attribute claims match the evidence.",
+              "evidence": [
+                {
+                  "entity": "NimbusBook 14 Laptop",
+                  "attribute": "warranty",
+                  "claim": "24",
+                  "source": "24",
+                  "source_doc": "DOC-E02"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-E02"
+              ]
+            },
+            "action": "accept",
+            "flagged": false,
+            "used_ground_truth": false
+          }
+        }
+      },
+      "diagnosis": {
+        "stage": "context_use_or_distractor_sensitivity",
+        "explanation": "With only gold documents the answer became verifier-accepted; the original context contained material that changed the answer.",
+        "original_support": "insufficient",
+        "oracle_support": "supported",
+        "original_scope": "relevant",
+        "oracle_scope": "relevant",
+        "oracle_action": "accept",
+        "gold_in_original_context": true,
+        "oracle_corrected": true
+      }
+    },
+    {
+      "qid": "Q043",
+      "query": "SleepWell mattress warranty evlo varusham? OakNest study desk warranty evlo varusham?",
+      "gold_answer": "SleepWell: 10 years; OakNest: 1 year",
+      "baseline_answer": "Yes, both the SleepWell Ortho Mattress and OakNest Study Desk have a warranty of 12 months.",
+      "baseline_correct": false,
+      "relevant_doc_ids": [
+        "DOC-F02",
+        "DOC-F01"
+      ],
+      "original_context_doc_ids": [
+        "DOC-F01",
+        "DOC-F02",
+        "DOC-F03",
+        "DOC-F04"
+      ],
+      "runs": {
+        "baseline_replay": {
+          "context_doc_ids": [
+            "DOC-F01",
+            "DOC-F02",
+            "DOC-F03",
+            "DOC-F04"
+          ],
+          "prompt_sha256": "4ec8d8bf6ae42b5405d67ddb2658183626c3372e3257148d902f3c914ade3aea",
+          "raw_response": "{\"answer\": \"Yes, the SleepWell Ortho Mattress warranty is 120 months, which is equivalent to 10 years. The OakNest Study Desk warranty is 12 months, which is equivalent to 1 year.\", \"abstain\": false, \"citations\": [\"DOC-F02\", \"DOC-F01\"], \"reason\": \"The SleepWell Ortho Mattress has a manufacturer warranty of 120 months (10 years) as stated in DOC-F02. The OakNest Study Desk has a manufacturer warranty of 12 months (1 year) as stated in DOC-F01.\"}",
+          "parse_ok": true,
+          "answer": "Yes, the SleepWell Ortho Mattress warranty is 120 months, which is equivalent to 10 years. The OakNest Study Desk warranty is 12 months, which is equivalent to 1 year.",
+          "citations": [
+            "DOC-F02",
+            "DOC-F01"
+          ],
+          "valid_citations": [
+            "DOC-F02",
+            "DOC-F01"
+          ],
+          "generation": {
+            "generation_ms": 63832.7,
+            "prompt_tokens": 833,
+            "completion_tokens": 136,
+            "generation_tokens_per_second": 2.13,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q043",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "SleepWell mattress warranty evlo varusham? OakNest study desk warranty evlo varusham?",
+            "answer": "Yes, the SleepWell Ortho Mattress warranty is 120 months, which is equivalent to 10 years. The OakNest Study Desk warranty is 12 months, which is equivalent to 1 year.",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "SleepWell mattress warranty evlo varusham? OakNest study desk warranty evlo varusham?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-F01",
+                  "doc_ids": [
+                    "DOC-F01"
+                  ],
+                  "aliases": [
+                    "oaknest study desk"
+                  ],
+                  "label": "OakNest Study Desk",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                },
+                {
+                  "group": "DOC-F02",
+                  "doc_ids": [
+                    "DOC-F02"
+                  ],
+                  "aliases": [
+                    "sleepwell"
+                  ],
+                  "label": "SleepWell Ortho Mattress",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "supported",
+              "detail": "All required numeric/attribute claims match the evidence.",
+              "evidence": [
+                {
+                  "entity": "OakNest Study Desk",
+                  "attribute": "warranty",
+                  "claim": "12",
+                  "source": "12",
+                  "source_doc": "DOC-F01"
+                },
+                {
+                  "entity": "OakNest Study Desk",
+                  "attribute": "warranty",
+                  "claim": "1",
+                  "source": "12",
+                  "source_doc": "DOC-F01"
+                },
+                {
+                  "entity": "SleepWell Ortho Mattress",
+                  "attribute": "warranty",
+                  "claim": "120",
+                  "source": "120",
+                  "source_doc": "DOC-F02"
+                },
+                {
+                  "entity": "SleepWell Ortho Mattress",
+                  "attribute": "warranty",
+                  "claim": "10",
+                  "source": "120",
+                  "source_doc": "DOC-F02"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-F01",
+                "DOC-F02"
+              ]
+            },
+            "action": "accept",
+            "flagged": false,
+            "used_ground_truth": false
+          }
+        },
+        "oracle_gold_only": {
+          "context_doc_ids": [
+            "DOC-F02",
+            "DOC-F01"
+          ],
+          "prompt_sha256": "b7da52298c54c366538ea0169993af82325017f0aec440542cd585d0b35c80fd",
+          "raw_response": "{\"answer\": \"SleepWell mattress warranty is 120 months, which is 10 years. OakNest study desk warranty is 12 months, which is 1 year.\", \"abstain\": false, \"citations\": [\"DOC-F02\", \"DOC-F01\"], \"reason\": \"The warranty duration for the SleepWell Ortho Mattress is explicitly stated as 120 months in DOC-F02, and for the OakNest Study Desk as 12 months in DOC-F01. These durations are converted into years as requested.\"}",
+          "parse_ok": true,
+          "answer": "SleepWell mattress warranty is 120 months, which is 10 years. OakNest study desk warranty is 12 months, which is 1 year.",
+          "citations": [
+            "DOC-F02",
+            "DOC-F01"
+          ],
+          "valid_citations": [
+            "DOC-F02",
+            "DOC-F01"
+          ],
+          "generation": {
+            "generation_ms": 38554.7,
+            "prompt_tokens": 559,
+            "completion_tokens": 122,
+            "generation_tokens_per_second": 3.16,
+            "finish_reason": "stop"
+          },
+          "verifier": {
+            "qid": "Q043",
+            "verifier_version": "part_b_v1",
+            "verifier_type": "context_aware",
+            "question": "SleepWell mattress warranty evlo varusham? OakNest study desk warranty evlo varusham?",
+            "answer": "SleepWell mattress warranty is 120 months, which is 10 years. OakNest study desk warranty is 12 months, which is 1 year.",
+            "format_warning": false,
+            "answered_after_recovery": false,
+            "intent": {
+              "question": "SleepWell mattress warranty evlo varusham? OakNest study desk warranty evlo varusham?",
+              "attributes": [
+                "warranty"
+              ],
+              "categories": [],
+              "entities": [
+                {
+                  "group": "DOC-F01",
+                  "doc_ids": [
+                    "DOC-F01"
+                  ],
+                  "aliases": [
+                    "oaknest study desk"
+                  ],
+                  "label": "OakNest Study Desk",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                },
+                {
+                  "group": "DOC-F02",
+                  "doc_ids": [
+                    "DOC-F02"
+                  ],
+                  "aliases": [
+                    "sleepwell"
+                  ],
+                  "label": "SleepWell Ortho Mattress",
+                  "variant_conflict": false,
+                  "requested_tokens": []
+                }
+              ],
+              "polarity_question": false,
+              "quantity_question": true
+            },
+            "support": {
+              "status": "supported",
+              "detail": "All required numeric/attribute claims match the evidence.",
+              "evidence": [
+                {
+                  "entity": "OakNest Study Desk",
+                  "attribute": "warranty",
+                  "claim": "12",
+                  "source": "12",
+                  "source_doc": "DOC-F01"
+                },
+                {
+                  "entity": "OakNest Study Desk",
+                  "attribute": "warranty",
+                  "claim": "1",
+                  "source": "12",
+                  "source_doc": "DOC-F01"
+                },
+                {
+                  "entity": "SleepWell Ortho Mattress",
+                  "attribute": "warranty",
+                  "claim": "120",
+                  "source": "120",
+                  "source_doc": "DOC-F02"
+                },
+                {
+                  "entity": "SleepWell Ortho Mattress",
+                  "attribute": "warranty",
+                  "claim": "10",
+                  "source": "120",
+                  "source_doc": "DOC-F02"
+                }
+              ]
+            },
+            "scope": {
+              "status": "relevant",
+              "detail": "Question entity/attribute is present in the evidence.",
+              "evidence": [
+                "DOC-F01",
+                "DOC-F02"
+              ]
+            },
+            "action": "accept",
+            "flagged": false,
+            "used_ground_truth": false
+          }
+        }
+      },
+      "diagnosis": {
+        "stage": "context_use_or_distractor_sensitivity",
+        "explanation": "With only gold documents the answer became verifier-accepted; the original context contained material that changed the answer.",
+        "original_support": "supported",
+        "oracle_support": "supported",
+        "original_scope": "relevant",
+        "oracle_scope": "relevant",
+        "oracle_action": "accept",
+        "gold_in_original_context": true,
+        "oracle_corrected": true
+      }
+    }
+  ],
+  "used_ground_truth_in_model_or_verifier": false,
+  "ground_truth_used_for": "oracle document selection and evaluation only"
+}

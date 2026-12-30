@@ -1,0 +1,125 @@
+{
+  "verified_at": "2026-12-12T07:07:48.486+00:00",
+  "run_id": "baseline_bge_m3_qwen3_4b",
+  "checks": [
+    {
+      "check": "all_50_benchmark_queries_have_answers",
+      "passed": true,
+      "evidence": {
+        "answers": 50,
+        "benchmark_queries": 50
+      }
+    },
+    {
+      "check": "no_missing_qids",
+      "passed": true,
+      "evidence": {
+        "missing": []
+      }
+    },
+    {
+      "check": "retrieved_ids_exist_in_collection",
+      "passed": true,
+      "evidence": {
+        "errors": [],
+        "retrieved_id_error_count": 0
+      }
+    },
+    {
+      "check": "index_integrity",
+      "passed": true,
+      "evidence": {
+        "num_vectors": 61,
+        "chunk_records": 61,
+        "embedding_model": "BAAI/bge-m3"
+      }
+    },
+    {
+      "check": "real_llm_raw_output_logged",
+      "passed": true,
+      "evidence": {
+        "queries_with_raw_output": 50
+      }
+    },
+    {
+      "check": "real_llm_token_usage_logged",
+      "passed": true,
+      "evidence": {
+        "mean_prompt_tokens": 1275.2
+      }
+    },
+    {
+      "check": "full_prompts_logged",
+      "passed": true,
+      "evidence": {
+        "queries_with_prompt_sha": 50
+      }
+    },
+    {
+      "check": "required_log_fields_present",
+      "passed": true,
+      "evidence": {
+        "required": [
+          "generation",
+          "language_label",
+          "models",
+          "prompt",
+          "qid",
+          "query",
+          "retrieval",
+          "script",
+          "timestamp_utc",
+          "timings"
+        ]
+      }
+    },
+    {
+      "check": "abstention_observed_on_unanswerable",
+      "passed": true,
+      "evidence": {
+        "abstained": 7,
+        "unanswerable": 7,
+        "rate": 1.0
+      }
+    },
+    {
+      "check": "all_7_language_varieties_ran",
+      "passed": true,
+      "evidence": {
+        "observed": [
+          "en",
+          "hi",
+          "hi-Latn",
+          "kn",
+          "ta",
+          "ta-Latn",
+          "te"
+        ]
+      }
+    },
+    {
+      "check": "demo_has_one_query_per_language",
+      "passed": true,
+      "evidence": {
+        "demo_queries": 8,
+        "languages": [
+          "en",
+          "hi",
+          "hi-Latn",
+          "kn",
+          "ta",
+          "ta-Latn",
+          "te"
+        ]
+      }
+    }
+  ],
+  "all_passed": true,
+  "not_tested_capabilities": [
+    "Open-domain or long-document RAG",
+    "Dialect/transliteration variants outside the 50-query benchmark",
+    "OCR noise and adversarial prompt injection",
+    "Frontier/API generator comparison",
+    "Diagnosis, verification and repair modules (out of scope for this stage)"
+  ]
+}
