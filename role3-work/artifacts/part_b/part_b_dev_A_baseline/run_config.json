@@ -1,0 +1,51 @@
+{
+  "run_id": "part_b_dev_A_baseline",
+  "created_at": "2026-12-12T08:15:55.808+00:00",
+  "cases_path": "/home/prakeya-shakthivel/Hackathon/hackathon/data/part_b/dev_cases.jsonl",
+  "cases_sha256": "df3ccc10ec2e9763af657380ac3bf61811bcb3828ea51ae99ac0bf2df1f20b3c",
+  "num_cases": 30,
+  "experiment": {
+    "experiment_name": "baseline_bge_m3_qwen3_4b",
+    "embedding": {
+      "model_name": "BAAI/bge-m3",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/bge-m3",
+      "device": "cpu",
+      "batch_size": 16,
+      "max_seq_length": 512,
+      "normalize_embeddings": true,
+      "query_prefix": "",
+      "document_prefix": ""
+    },
+    "chunking": {
+      "chunk_size_chars": 450,
+      "overlap_sentences": 1,
+      "min_chunk_chars": 120
+    },
+    "retrieval": {
+      "retrieve_chunk_k": 10,
+      "top_docs": 5,
+      "context_docs": 4
+    },
+    "llm": {
+      "model_name": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "model_path": "/home/prakeya-shakthivel/Hackathon/hackathon/models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "n_ctx": 4096,
+      "n_threads": 14,
+      "n_batch": 256,
+      "max_tokens": 300,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "repeat_penalty": 1.05,
+      "seed": 42,
+      "chat_format": "chatml"
+    }
+  },
+  "prompt_sha256": "15a25be22bef2adbf313e5717dae1996cb4d5c5bb3edabb13869cc51f7059134",
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+    "cpu_count": 16
+  },
+  "load_seconds": 15.83
+}

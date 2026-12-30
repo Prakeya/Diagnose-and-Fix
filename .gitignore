@@ -1,0 +1,10 @@
+models/
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.pytest_cache/
+*.log
+*.pid
+*.bak
+role3-work.zip

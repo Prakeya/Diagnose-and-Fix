@@ -1,3 +1,10 @@
+> **Role 3 upgrade note (current: `part_b_v3` + language-matched-repair hardening).**
+> This document preserves the `part_b_v1` interface baseline for traceability;
+> the implementation has since been upgraded without breaking the published
+> call signatures or required keys. Sections 10 and 11 below are authoritative
+> where they differ from the earlier baseline text. See
+> `docs/role3_changelog.md` for the complete change list.
+
 # Verifier and Repair Engine Interface Contract
 
 ## 1. Scope and repository state
@@ -21,7 +28,7 @@ Inspected files:
 Repository state relevant to integration:
 
 - There is no web/API backend, database, frontend, or shared schema file in the repo. This document covers Python interfaces and in-process dictionaries only.
-- The frozen experimental logic lives in `verifier.py` (version `part_b_v1`), `repair.py`, and `scripts/part_b/evaluate_arms.py`. This document does not add or change verifier rules or repair strategies.
+- The current experimental logic lives in `verifier.py` (`VERIFIER_VERSION = "part_b_v3"`, with language-matched-repair hardening), `repair.py`, and `scripts/part_b/evaluate_arms.py`. Earlier `part_b_v1` descriptions below are retained as historical baseline context; sections 10–11 describe current behavior.
 - All Python imports in this document assume `src/` is on `sys.path` (as done by the existing scripts with `sys.path.insert(0, str(ROOT / "src"))`).
 
 Legend:
@@ -43,7 +50,7 @@ RAGPipeline.answer(query, qid=None, **labels)
   |     |-- doc_hits (deduplicated docs, max top_docs)
   |     |-- context_docs = doc_hits[:context_docs], each with full parent text
   |     |-- context_doc_ids = [d["doc_id"] for d in context_docs]
-  |-- build_messages(query, context_docs)
+  |-- build_messages(query, context_docs, language_label=resolved_language)
   |-- LocalLLM.generate(system, user) -> raw_text
   |-- parse_response(raw_text)
   |     |-- answer, abstain, parse_ok, citations, reason
@@ -153,7 +160,7 @@ Initialization behaviour:
 
 `diagnose_fix/__init__.py` exports only `ContextAwareVerifier`, `SupportOnlyVerifier`, `build_verifier`.
 
-**Existing but not wired:** `src/diagnose_fix/verifier_v2.py` defines `EntityClaimVerifier(ContextAwareVerifier)` and `build_verifier_v2(documents=None)`. It is not referenced by `build_verifier`, `live_pipeline.py`, or `evaluate_arms.py`; its output would use `verifier_version = "part_b_v2"` and `verifier_type = "entity_claim"`. Do not assume it is active in the existing pipeline.
+**Compatibility wrapper:** `src/diagnose_fix/verifier_v2.py` defines `EntityClaimVerifier(ContextAwareVerifier)` and `build_verifier_v2(documents=None)`. It is not referenced by `build_verifier`, `live_pipeline.py`, or `evaluate_arms.py`; its output uses `verifier_version = "part_b_v3"` and `verifier_type = "entity_claim"`. It is not active in the default pipeline.
 
 ### 3.3 Actual verifier function signature
 
@@ -226,16 +233,18 @@ Every `verify()` call returns a JSON-serializable dict with these top-level fiel
 | Field | Type | Meaning |
 |---|---|---|
 | `qid` | string or null | Echo of `qid` argument. |
-| `verifier_version` | string | `"part_b_v1"` (`VERIFIER_VERSION`). |
+| `verifier_version` | string | `"part_b_v3"` (`VERIFIER_VERSION`). |
 | `verifier_type` | string | `"context_aware"` or `"support_only"` (`"entity_claim"` only if using unwired v2). |
 | `question` | string | Original question. |
+| `language` | string | Canonical target language resolved from `language` hint/question (additive). |
 | `answer` | string | Answer actually verified; equals recovered answer when parse recovery ran. |
 | `format_warning` | boolean | `True` only when `parse_ok == False` **and** `raw_response is not None`. |
 | `answered_after_recovery` | boolean | `did_recover` returned by `recover_answer`. |
-| `intent` | object | Parsed intent: `question`, `attributes`, `categories`, `entities`, `polarity_question`, `quantity_question`. Entity objects have `group`, `doc_ids`, `aliases`, `label`, `variant_conflict`, `requested_tokens`. |
+| `intent` | object | Parsed intent: `question`, `attributes`, `categories`, `entities`, `unknown_model_tokens`, `polarity_question`, `quantity_question`. Entity objects have `group`, `doc_ids`, `aliases`, `label`, `variant_conflict`, `requested_tokens`. |
 | `support` | object | Support check result: `status`, `detail`, `evidence`; the `abstained` branch also includes `evidence_exists` (boolean). |
 | `scope` | object | Scope check result: `status`, `detail`, `evidence`. For support-only: `{"status": "not_checked", "detail": "...", "evidence": []}`. |
-| `action` | string | One of `accept`, `review`, `flag_support`, `flag_scope` (see above). |
+| `language_check` | object | Language result: `status` (`matched`/`mismatch`/`neutral`/`not_checked`), `detail`, `target_language`, `answer_language` (additive; always `not_checked` for support-only). |
+| `action` | string | One of `accept`, `review`, `flag_support`, `flag_scope`, `flag_language`. |
 | `flagged` | boolean | `action != "accept"`. |
 | `used_ground_truth` | boolean | Always `false`. |
 
@@ -367,8 +376,8 @@ There is no mutation or side effect inside the verifier. Each caller decides:
   - any other internal action → `"flag"`
   - arm A → `"not_checked"`
   - exception → `"error"`
-- `verifier_reason` is built by `_verifier_reason(verification)` (`live_pipeline.py:52-67`):
-  `"action=<raw action>; support: <support detail>; scope: <scope detail>"`, plus `"; format: True"` when `format_warning` is truthy. Sections with no detail are omitted.
+- `verifier_reason` is built by `_verifier_reason(verification)`:
+  `"action=<raw action>; support: <support detail>; scope: <scope detail>; language_check: <detail>"`, plus `"; format: True"` when `format_warning` is truthy. Sections with no detail are omitted.
 
 ---
 
@@ -577,12 +586,12 @@ Module-level `initialize_pipeline` stores the instance in `_live_pipeline`; modu
    - `arm = str(arm).upper()`; must be in `VALID_ARMS = {"A", "B", "C", "D"}`, else `ValueError`.
    - `fixes` must be `None`, `[]`, or `()`; otherwise `NotImplementedError("Custom fixes are not implemented. Use arm A, B, C or D.")`.
 2. Emit stage `"retrieving_generating"`.
-3. Call `self.rag.answer(question, language_label=language)`. Note: `qid` is not passed, so `baseline_record.get("qid")` is `None` when later passed to `verifier.verify(...)`.
+3. Resolve `resolved_language = detect_language(question, language)` and call `self.rag.answer(question, language_label=resolved_language)`. Note: `qid` is not passed, so `baseline_record.get("qid")` is `None` when later passed to `verifier.verify(...)`. Response `language` still echoes the original `language` argument.
 4. Extract raw answer, generation abstain, baseline abstained (`generation.abstain or detect_abstention(raw_answer)`), `valid_citations`, `context_doc_ids`, retrieved IDs/documents.
 5. If `arm in {"B", "C", "D"}`:
    - Emit `"verifying"`.
    - Choose verifier: `support_verifier` for B, `context_verifier` for C/D.
-   - Call `verify(question=question, answer=raw_answer, citations=valid_citations, context_doc_ids=context_doc_ids, parse_ok=bool(generation.get("parse_ok", True)), raw_response=generation.get("raw_response"), qid=baseline_record.get("qid"))`.
+   - Call `verify(question=question, answer=raw_answer, citations=valid_citations, context_doc_ids=context_doc_ids, parse_ok=bool(generation.get("parse_ok", True)), raw_response=generation.get("raw_response"), qid=baseline_record.get("qid"), language=resolved_language)`.
    - Set `verifier_action` to `"pass"` iff raw action == `"accept"`, else `"flag"`; set `verifier_reason = _verifier_reason(verification)`.
 6. If `arm in {"B", "C"}`:
    - If flagged → `effective_answer = ABSTAIN_PHRASE`, `abstained = True`.
@@ -647,7 +656,7 @@ From `src/live_pipeline.py:254-303`:
 | `repair_reason` | `"pipeline_error"` |
 | `verifier_details` | Verification output if verification had completed before the exception, else `null` |
 
-Verifier and repair themselves contain no broad exception wrappers. Verifier initialization can raise if `DOCUMENTS_PATH` is missing/unreadable; `verify()` expects dict documents with required keys (e.g. `doc_id`, `title`, `text`, `category`, `metadata`); malformed values (e.g. non-numeric metadata passed to `float`) are not caught. `repair()` assumes `verifier_out` is a dict containing `flagged`, `action`, `intent`, `scope`; `None` or missing keys raise `TypeError`/`KeyError`, which the live wrapper would catch and surface as `status: "error"`.
+Verifier and repair themselves contain no broad exception wrappers. Verifier initialization can raise if `DOCUMENTS_PATH` is missing/unreadable; `verify()` expects dict documents with required keys (e.g. `doc_id`, `title`, `text`, `category`, `metadata`); malformed values (e.g. non-numeric metadata passed to `float`) are not caught. `repair()` defensively handles a non-dict `verifier_out`, unknown/inconsistent actions, and malformed `intent`/`support`/`scope`/entity containers by returning `ABSTAIN_PHRASE` with reason `malformed_verifier_output` (or another safe abstention reason) rather than raising; unexpectedly malformed internal document data can still raise and be surfaced by the live wrapper as `status: "error"`.
 
 ### 5.5 Live pipeline response example (actual successful arm D run)
 
@@ -717,10 +726,10 @@ Arm D repair example from offline evaluation (wrong baseline answer repaired):
 
 | Concern | Internal implemented value | Proposed API contract value |
 |---|---|---|
-| Verifier action | `action` ∈ `{"accept", "review", "flag_support", "flag_scope"}` | `/api/fixes` lists these raw internal values in `verifier_actions`; `/api/query` returns the raw action inside `verifier_details.action` while exposing collapsed live `verifier_action`; `/api/compare` exposes only aggregate `verifier_flag_stats` and does not return records. |
+| Verifier action | `action` ∈ `{"accept", "review", "flag_support", "flag_scope", "flag_language"}` | `/api/fixes` lists these raw internal values in `verifier_actions`; `/api/query` returns the raw action inside `verifier_details.action` while exposing collapsed live `verifier_action`; `/api/compare` exposes only aggregate `verifier_flag_stats` and does not return records. |
 | Live verifier status | `verifier_action` ∈ `{"pass", "flag", "not_checked", "error"}` (`live_pipeline.py:168-200`, `285`); mapping: `accept` → `pass`; `review`/`flag_support`/`flag_scope` → `flag`; arm A → `not_checked`; error → `error` | Proposed `POST /api/query` returns the live dict unchanged on success; do not confuse live `verifier_action` with raw verifier `action` in `verifier_details`. |
 | Flagged meaning | `flagged = (action != "accept")`; includes `review` | `/api/fixes` status `"implemented"` is code availability, not verification outcome. |
-| Repair result | `repair_reason` internal codes (`not_flagged`, `review_not_repaired`, `scope_guard:*`, `no_mapped_entity_or_attribute`, `source_fact_unavailable`, `polarity_repair`, `extractive_repair`) | Exposed in `/api/fixes` as `repair_reasons`; per-request outcome is returned by `POST /api/query` as `repair_reason` (mirroring live dict). |
+| Repair result | `repair_reason` internal codes (`not_flagged`, `review_not_repaired`, `conflicting_evidence`, `ambiguous_question`, `malformed_verifier_output`, `review_abstained`, `scope_guard:*`, `no_mapped_entity_or_attribute`, `source_fact_unavailable`, `polarity_repair`, `extractive_repair`) | Exposed in `/api/fixes` as `repair_reasons`; per-request outcome is returned by `POST /api/query` as `repair_reason` (mirroring live dict). |
 | Repair effective answer field | Live dict has both `answer` (raw) and `repaired_answer` (effective) | Proposed `POST /api/query` preserves both fields unchanged. Evaluation artifact `records[].arms[arm].answer` is the **effective** arm answer; `records[].base_answer` is raw. `/api/compare` returns arm summaries, not records; `/api/runs` returns run metadata, not per-query answers. |
 | Abstention | Source of truth is `detect_abstention()` from `diagnose_fix.claims` plus `generation.abstain`; arm-specific computation differs (section 5.3). | `POST /api/query` returns live `abstained` unchanged; `/api/compare` reports abstention only indirectly via `false_abstentions_on_answerable` and `unsafe_answers_on_abstain_expected`. |
 | Latency | `RAGPipeline` records `timings.total_ms` (milliseconds); live wrapper exposes `latency_s` seconds using `total_ms / 1000` when available, else wall elapsed | `POST /api/query` returns `latency_s` in seconds unchanged; `/api/runs` exposes `wall_seconds` in seconds; `/api/compare` does not expose latency. |
@@ -732,4 +741,168 @@ Arm D repair example from offline evaluation (wrong baseline answer repaired):
 | D repair on `review` | Leaves answer unchanged (`review_not_repaired`); B/C still abstain because they check `flagged` only | `/api/fixes` descriptions must state this distinction; `POST /api/query` returns `answer`/`repaired_answer` with `repair_reason: "review_not_repaired"` for D on `review`, whereas B/C return `repaired_answer = ABSTAIN_PHRASE`, `abstained = true`. |
 | `qid` in live verify | `live_pipeline.py` calls `rag.answer` without `qid`, then passes `qid=baseline_record.get("qid")` which is `None`; offline `evaluate_arms.py` passes `qid=case_id` | Any future live API must define its own request identifier; current live verifier `verifier_details.qid` is `null`. |
 
-No verifier rules, repair strategies, or functions are added by this document. All described behavior is the frozen `part_b_v1` implementation.
+No verifier rules, repair strategies, or functions are added by this document. The behavior described through section 6 is the historical frozen `part_b_v1` implementation; sections 10–11 describe current behavior.
+
+
+---
+
+## 10. Role 3 upgrade to `part_b_v3`
+
+This section supersedes the `part_b_v1` behavior notes above where they differ.
+
+- `VERIFIER_VERSION` is `part_b_v3`. `build_verifier("support_only"| "context_aware", documents=None)` remains the supported entry point; `EntityClaimVerifier` / `build_verifier_v2` are compatibility aliases (`verifier_type="entity_claim"`, same v3 behavior).
+- Entity-scoped matching is built into `ContextAwareVerifier`: multi-entity questions attribute model/capacity tokens to the owning entity only (e.g. `VoltEdge X300 Smartphone` flags only the VoltEdge group), so valid mixed-variant questions are not falsely blocked. Missing parameter variants on any requested entity make abstention acceptable (`scope.status="absent_target"` for abstaining answers, `wrong_entity` for non-abstaining answers).
+- Support facts are fetched only from `citations ∪ context_doc_ids` (intersected with the matched entity's document group when entities are named), never from the whole corpus. More than one distinct source value for the same entity/attribute yields `support.status="conflicting"`; repair returns `ABSTAIN_PHRASE` with reason `conflicting_evidence`.
+- Additional support statuses/handling: `unnecessary_abstention` when an answer abstains although grounded evidence exists (arms B/C flag it; arm D repairs it), extra numeric claims beyond the requested attribute(s) are verified too, and polarity answers are checked against source facts (with localized yes/no repair).
+- `ExtractiveRepair.repair` detects the question language (or uses an optional language hint passed in `verifier_out`), emits localized units/polarity for English, Hindi, Telugu, Kannada, Tamil, Tanglish and Hinglish, and validates conflicting evidence before building an answer. `action == "review"` never passes an answer through unchanged unless the answer already abstains (`review_not_repaired`); non-abstaining reviewed answers become `ABSTAIN_PHRASE` with `malformed_verifier_output`, `ambiguous_question`, or `review_abstained`.
+- New additive repair reasons: `conflicting_evidence`, `ambiguous_question`, `malformed_verifier_output`, `review_abstained`.
+- Verifier output keeps all existing keys and adds `claim_results`, `qid`, `question`, `flagged`, `used_ground_truth`. `format_warning` is true for parse failures or malformed/non-string candidates.
+- `src/live_pipeline.py` normalizes non-list citation/context/doc-hit values and malformed answers before verification/repair; arms A–D, stage callbacks, and error dictionary semantics are unchanged.
+- Tests: `tests/test_verifier.py` (12 baseline tests) and `tests/test_role3_verification_repair.py` (26 additional Role 3 tests). Offline adversarial evaluation with frozen baseline answers: dev D 30/30; heldout D 90/90 (A 71/90, B/C 74/90).
+
+---
+
+## 11. Language-matched repair hardening (`part_b_v3`, current)
+
+This section supersedes section 10 where it differs. The public version remains
+`part_b_v3`, and the 17-field response contract and arms A–D semantics are
+unchanged.
+
+### 11.1 Verifier identity and scope guards
+
+- `build_verifier("support_only")` still runs `SupportOnlyVerifier`; it checks
+  evidence support only and sets `scope.status="not_checked"` and
+  `language_check.status="not_checked"`.
+- `build_verifier("context_aware")` runs `ContextAwareVerifier` with scope
+  checks, entity-scoped variant ownership and language matching.
+- For multi-entity numeric answers whose claims all follow all entity aliases
+  (for example "... X and Y ... 12 ... and 24 ..."), a single-attribute answer
+  with one claim per entity is associated in entity mention order; explicit
+  entity-adjacent labels and swapped-value detection remain intact.
+- Model/variant token ownership is local: a token belongs to an entity only if
+  it overlaps an alias span or immediately follows a preceding alias. There is
+  no global nearest-alias fallback. Unrecognized model-like tokens are recorded
+  in `intent.unknown_model_tokens`; unknown model tokens in the question or answer
+  and answer-side wrong variants yield `scope.status="wrong_entity"`
+  (`flag_scope`). For an abstaining answer, matching an `absent_target` scope
+  result flags with `flag_scope`; for a non-abstaining answer it yields
+  `scope.status="wrong_entity"`.
+- Scope quantity checks convert through `UNIT_FAMILY` in question context and
+  map attribute field names (`ATTRIBUTE_FIELD`, including `price` →
+  `money_inr`, `delivery` → `time_days`) in stored metadata; directly
+  mentioned parameters keep canonical unit families (e.g. `amperage`,
+  `battery`, `storage`).
+
+### 11.2 Language matching (additive output only)
+
+- `verify(..., language=None)` accepts an optional language hint. The verifier
+  resolves the target with `detect_language(question, language)` and returns
+  additive keys `language` (canonical target label) and `language_check`
+  (`status`, `detail`, `target_language`, `answer_language`).
+- `language_check.status` is one of:
+  - `matched`: answer prose/markers match the target language;
+  - `mismatch`: answer is in another language while a target is determinable;
+  - `neutral`: numeric/unit-only (or otherwise language-neutral) answer and the
+    target is not a named language script conflict;
+  - `not_checked`: support-only profile, abstaining answers, parse failures,
+    unavailable/malformed answers, or questions without at least one
+    checkable attribute/entity target.
+- When support/scope already flagged, those factual flags take precedence.
+  `flag_language` (`flagged=True`, `action="flag_language"`) is emitted only
+  when the answer is otherwise supported/not scope-flagged and
+  `language_check.status == "mismatch"`.
+- Answer language uses script ranges and romanized Tanglish/Hinglish markers
+  (`naal`, `maasam`, `varusham`, `rupaai`, `haan`, `saal`, `mahine`, `din`,
+  `rupaye`, etc.); numeric/unit-only answers are classified neutral.
+
+### 11.3 Repair behavior
+
+- `ExtractiveRepair.repair` remains deterministic and extractive. For
+  `flag_language` it uses the same localized numeric/polarity extraction paths
+  as other flags, so a supported wrong-language answer is repaired into the
+  question language (e.g. Tamil warranty repair emits Tamil months). If the
+  repair path cannot produce a valid localized answer, it safe-abstains.
+- `repair(..., verifier_out)` is hardened for untrusted/malformed output:
+  non-dict `verifier_out`, non-dict `intent`/`support`/`scope`, malformed
+  entity/attribute lists, unknown actions, or inconsistent `flagged`/`action`
+  return `ABSTAIN_PHRASE` with `malformed_verifier_output` instead of raising.
+- Polarity repair uses the shared `question_expected_value` check, so a
+  specific-value question is answered with `No.` when the source fact differs
+  (e.g. 12-day policy for a 15-day return question), not merely generic yes/no
+  polarity.
+- Existing reason codes are preserved; additive codes are
+  `conflicting_evidence`, `ambiguous_question`, `malformed_verifier_output`,
+  `review_abstained`. Language repairs report the existing
+  `extractive_repair` / `polarity_repair` reason.
+
+### 11.4 Prompt and pipeline language propagation
+
+- `build_messages(query, context_docs, language_label=None)` appends a rule to
+  the user prompt only when `language_label` is a recognized English, Hindi,
+  Telugu, Kannada, Tamil, Tanglish or Hinglish label: it asks the model to write
+  `answer` in that language/script/register. With `None` or an unknown label,
+  the returned messages are unchanged from the previous frozen prompt pair
+  (`SYSTEM_PROMPT` itself is untouched).
+- `RAGPipeline.answer(..., language_label=...)` passes the label to
+  `build_messages` and continues to record/echo the label in its baseline
+  record.
+- `LivePipeline.run_pipeline(question, language=None, arm="A", fixes=None,
+  on_stage=None)` resolves `resolved_language = detect_language(question,
+  language)` once, passes it to `RAGPipeline.answer(..., language_label=...)`
+  and `verifier.verify(..., language=resolved_language)`, and still echoes the
+  original request `language` value in response and error dictionaries. It does
+  not add a new response field for the resolved label.
+
+### 11.5 Tests and offline evaluation
+
+- `tests/test_verifier.py` (12 baseline tests) plus
+  `tests/test_role3_verification_repair.py` (44 Role 3 tests) = **56 passed**.
+- Frozen baseline answers were re-evaluated offline into new directories
+  `artifacts/part_b/eval_role3_v4_dev_30` and
+  `eval_role3_v4_heldout_90` (v3 artifacts preserved):
+  - Dev 30: A 26/30, B 27/30, C 20/30, D 30/30 legacy and entity-scoped;
+    correct+language A 19/30, B 20/30, C 20/30, D 30/30.
+  - Heldout 90: A 71/90, B 74/90, C 61/90, D 90/90 legacy and entity-scoped;
+    correct+language A 58/90, B 61/90, C 61/90, D 90/90.
+  - Context-aware heldout actions: 58 `accept`, 19 `flag_support`, 13
+    `flag_language`; all 13 false flags on legacy-gold-correct are language-only
+    (0 non-language false flags). D leaves 0 answerable language mismatches.
+  - Tradeoff: C's legacy accuracy decreases versus v3 because wrong-language
+    answers that have correct values are now flagged and gated to
+    `ABSTAIN_PHRASE` under the context-aware arm contract; D repairs them.
+- No live model/index inference was rerun for this hardening pass; propagation
+  is covered by deterministic tests with fake RAG components and offline
+  evaluation.
+
+---
+
+## 12. Hybrid semantic verification and repair (`part_b_v4_hybrid`)
+
+This section adds an optional hybrid layer while preserving the deterministic `part_b_v3` contract and all existing arms A–D semantics.
+
+### 12.1 Versions and entry points
+
+- `VERIFIER_VERSION` remains `"part_b_v3"` for deterministic verifiers.
+- `HYBRID_VERIFIER_VERSION = "part_b_v4_hybrid"` and `SEMANTIC_VERSION = "part_b_v4_hybrid_semantic"`.
+- `build_verifier(kind, documents=None, semantic_engine=None, semantic_policy="selective")` returns legacy deterministic verifiers when no usable engine is supplied (or `semantic_policy="off"`), and hybrid verifiers (`support_only_v1_hybrid`, `context_aware_hybrid`) when an engine with callable `analyze` is supplied.
+- `QwenSemanticEngine` reuses `rag.llm.LocalLLM.generate`; no additional model or dependency is required. **Selective** policy is the default.
+
+### 12.2 Semantic analysis and safety gates
+
+- Semantic claims require strict JSON, allowed schema values, exact normalized contiguous answer-substring `text` (`claim_text_not_in_answer` otherwise), verbatim allowed evidence quotes (`evidence_quote_not_verbatim`), entity-specific evidence scope, and a deterministic numeric gate against source metadata.
+- Deterministic contradictions, scope violations, language failures, conflicting facts and malformed output remain authoritative; semantic results can rescue uncertain/supported cases but cannot override those failures. Invalid semantic output falls back conservatively.
+- Semantic analysis metadata is exposed additively under `verifier_details.semantic_analysis` and record-level `semantic_analysis`: `status` (`escalated`, `not_escalated`, `error`, `disabled`), `verdict`, `usable`, `valid`, `claims`, `rejected_claims`, `raw_response`, `model`, `backend`, `version`, `latency_ms`, `model_latency_ms`, `cache_hit` and `reason`.
+- `QwenSemanticEngine` caches identical requests in-process. B, C and D share one engine in `LivePipeline`; cache hits retain original `model_latency_ms`, report `cache_hit: true`, and are reported separately from model calls in summary metrics (`semantic_model_calls`, `semantic_cache_hits`, `semantic_model_latency_mean_ms`, `semantic_model_latency_median_ms`).
+
+### 12.3 Semantic repair
+
+- Semantic repair is optional and only validates exact ordered `from`→`to` edits that reconstruct the original answer; free-form rewrites are rejected.
+- Validation also requires verbatim allowed evidence quotes, negation grounding, matching output language, and deterministic support/scope checks on the reconstructed answer.
+- Rejected or unavailable semantic repairs fall back to the existing deterministic `ExtractiveRepair` / safe abstention behavior. Rejection reasons are additive and explicit (`repair_numeric_unit_unresolved`, `repair_not_supported:*`, `repair_language_mismatch:*`, `repair_not_preserving_original`, `repair_evidence_quote_not_verbatim`, `repair_negation_not_grounded`, ...); accepted semantic repairs use `repair_reason = "semantic_evidence_repair"`. `D` remains the only repairing arm; `B` and `C` gate flagged answers to `ABSTAIN_PHRASE`.
+
+### 12.4 Pipeline, benchmark and replay
+
+- `LivePipeline(..., semantic_engine=None, semantic_mode="off", semantic_policy="selective")`; hybrid mode is opt-in. `run_pipeline` accepts the same request fields and preserves the response/error contract; semantic fields are additive.
+- With shared generation mode (`run_live_benchmark.py --generation-mode shared`), one real live baseline generation per case is reused for B–D, with `provided_baseline=True`; `pipeline_elapsed_s` includes `shared_baseline_s`. This is paired live arm execution, not 480 independent generations.
+- `scripts/part_b/evaluate_hybrid_replay.py` explicitly replays frozen live baseline answers through the real hybrid pipeline (including actual Qwen when semantic policy is enabled) without generating new answers. Its output sets `replay_only: true`, `generation_mode: "replay_frozen_live_answers"`, execution `source: "replay_frozen_live_answers"`, and inserts a replay notice in `report.md`. Replay outputs must not be reported as new live benchmark results.
+- Runner manifests include top-level `semantic_version`, `verifier_version` and `hybrid_verifier_version`. Report-only/partial-arm reports iterate only arms present in the saved summary.
