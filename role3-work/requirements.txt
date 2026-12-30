@@ -1,8 +1,0 @@
-# Runtime dependencies for the Role 3 contribution (Python >= 3.10)
-numpy>=1.24
-faiss-cpu>=1.7.4
-sentence-transformers>=2.7.0
-llama-cpp-python>=0.2.90
-
-# Testing dependency
-pytest>=7.4
