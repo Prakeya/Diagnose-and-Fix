@@ -1,9 +1,16 @@
 import type {
+  ArmId,
+  BaselineDiagnosesResponse,
+  CaseDiagnosisResponse,
+  CasesResponse,
   CompareResponse,
   FixesResponse,
   HealthResponse,
+  LiveBenchmarkResponse,
   ReportListResponse,
   ReportResponse,
+  RunSummaryResponse,
+  SuitesResponse,
 } from "./types";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
@@ -72,4 +79,67 @@ export function fetchReport(
 
 export function getReportDownloadUrl(runId: string): string {
   return `${API_BASE}/api/report/${encodeURIComponent(runId)}/download`;
+}
+
+export function fetchSuites(signal?: AbortSignal): Promise<SuitesResponse> {
+  return fetchJson<SuitesResponse>("/api/suites", signal);
+}
+
+export function fetchRunSummary(
+  runId: string = "latest",
+  arm: ArmId = "A",
+  signal?: AbortSignal,
+): Promise<RunSummaryResponse> {
+  return fetchJson<RunSummaryResponse>(
+    `/api/runs/${encodeURIComponent(runId)}/summary?arm=${encodeURIComponent(arm)}`,
+    signal,
+  );
+}
+
+export interface FetchCasesParams {
+  evaluationId?: string;
+  category?: string | null;
+  language?: string | null;
+  arm?: ArmId;
+  onlyFailures?: boolean;
+}
+
+export function fetchCases(
+  params: FetchCasesParams = {},
+  signal?: AbortSignal,
+): Promise<CasesResponse> {
+  const qs = new URLSearchParams();
+  if (params.evaluationId) qs.set("evaluation_id", params.evaluationId);
+  if (params.category) qs.set("category", params.category);
+  if (params.language) qs.set("language", params.language);
+  if (params.arm) qs.set("arm", params.arm);
+  if (params.onlyFailures) qs.set("only_failures", "true");
+  const query = qs.toString() ? `?${qs.toString()}` : "";
+  return fetchJson<CasesResponse>(`/api/cases${query}`, signal);
+}
+
+export function fetchCaseDiagnosis(
+  caseId: string,
+  evaluationId?: string,
+  signal?: AbortSignal,
+): Promise<CaseDiagnosisResponse> {
+  const query = evaluationId
+    ? `?evaluation_id=${encodeURIComponent(evaluationId)}`
+    : "";
+  return fetchJson<CaseDiagnosisResponse>(
+    `/api/cases/${encodeURIComponent(caseId)}/diagnosis${query}`,
+    signal,
+  );
+}
+
+export function fetchBaselineDiagnoses(
+  signal?: AbortSignal,
+): Promise<BaselineDiagnosesResponse> {
+  return fetchJson<BaselineDiagnosesResponse>("/api/diagnoses/baseline", signal);
+}
+
+export function fetchLatestLiveBenchmark(
+  signal?: AbortSignal,
+): Promise<LiveBenchmarkResponse> {
+  return fetchJson<LiveBenchmarkResponse>("/api/live-benchmarks/latest", signal);
 }

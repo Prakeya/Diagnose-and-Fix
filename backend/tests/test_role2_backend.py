@@ -110,6 +110,7 @@ def test_suites_endpoint(monkeypatch, tmp_path: Path) -> None:
     data_dir = tmp_path / "data"
     part_b = data_dir / "part_b"
     part_b.mkdir(parents=True)
+    (data_dir / "test_queries.jsonl").write_text("", encoding="utf-8")
     (part_b / "heldout_cases.jsonl").write_text("", encoding="utf-8")
 
     monkeypatch.setenv("DATA_DIR", str(data_dir))
@@ -119,7 +120,8 @@ def test_suites_endpoint(monkeypatch, tmp_path: Path) -> None:
     assert resp.status_code == 200
     suites = {s["id"]: s["available"] for s in resp.json()["suites"]}
     assert suites["adversarial_heldout_90"] is True
-    assert suites["baseline_50"] is False
+    assert suites["baseline_50"] is True
+    assert suites["adversarial_dev_30"] is False
 
 
 def test_run_summary_with_wilson_and_tamil_highlight(monkeypatch, tmp_path: Path) -> None:
@@ -154,7 +156,10 @@ def test_case_diagnosis_endpoint(monkeypatch, tmp_path: Path) -> None:
                 "language_label": "Tamil",
                 "category": "unit_conversion",
                 "base_answer": "12 days",
-                "arms": {"A": {"answer": "12 days", "abstain": False, "correct": False}},
+                "arms": {
+                    "A": {"answer": "12 days", "abstain": False, "correct": False},
+                    "D": {"answer": "9 days", "abstain": False, "correct": True},
+                },
             }
         ],
     }
@@ -170,6 +175,169 @@ def test_case_diagnosis_endpoint(monkeypatch, tmp_path: Path) -> None:
     assert body["oracle_answer"] is None
     assert body["diagnosis_label"] == "oracle_not_run"
 
+    # When a sibling diagnoses.json exists, oracle replay fields are returned.
+    diag_file = artifacts_root / "part_b" / "eval_heldout_full_90" / "diagnoses.json"
+    diag_file.write_text(
+        json.dumps(
+            {
+                "CASE-TA-01": {
+                    "oracle_answer": "9 days",
+                    "diagnosis_label": "distractor_context",
+                    "explanation": "Answer became correct when only the gold document was supplied.",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    with_oracle = client.get("/api/cases/CASE-TA-01/diagnosis")
+    assert with_oracle.status_code == 200
+    oracle_body = with_oracle.json()
+    assert oracle_body["oracle_answer"] == "9 days"
+    assert oracle_body["diagnosis_label"] == "distractor_context"
+
     missing = client.get("/api/cases/NO-SUCH-CASE/diagnosis")
     assert missing.status_code == 404
     assert missing.json()["error"]["code"] == "case_not_found"
+
+
+def test_cases_list_and_summary_matrix(monkeypatch, tmp_path: Path) -> None:
+    payload = {
+        **SAMPLE_EVALUATION,
+        "records": [
+            {
+                "case_id": "CASE-TA-01",
+                "language_label": "Tamil",
+                "category": "unit_conversion",
+                "question": "Return period in Tamil?",
+                "base_answer": "12 days",
+                "support_only": {"action": "flag_support", "flagged": True},
+                "context_aware": {"action": "flag_support", "flagged": True},
+                "repair": {"answer": "9 days", "changed": True, "abstain": False, "reason": "extractive_repair"},
+                "arms": {
+                    "A": {"answer": "12 days", "abstain": False, "correct": False},
+                    "D": {"answer": "9 days", "abstain": False, "correct": True},
+                },
+            },
+            {
+                "case_id": "CASE-EN-01",
+                "language_label": "English",
+                "category": "multi_doc",
+                "question": "Compare two items?",
+                "base_answer": "Both have 12 months warranty.",
+                "support_only": {"action": "accept", "flagged": False},
+                "context_aware": {"action": "accept", "flagged": False},
+                "repair": {"answer": "Both have 12 months warranty.", "changed": False, "abstain": False, "reason": "not_flagged"},
+                "arms": {
+                    "A": {"answer": "Both have 12 months warranty.", "abstain": False, "correct": True},
+                    "D": {"answer": "Both have 12 months warranty.", "abstain": False, "correct": True},
+                },
+            },
+        ],
+    }
+    artifacts_root = _seed_artifact(tmp_path, payload=payload)
+    monkeypatch.setenv("ARTIFACTS_DIR", str(artifacts_root))
+    client = TestClient(create_app())
+
+    summary = client.get("/api/runs/latest/summary?arm=A").json()
+    assert summary["records_available"] is True
+    assert summary["matrix"]["unit_conversion"]["Tamil"]["correct"] == 0
+    assert summary["matrix"]["unit_conversion"]["Tamil"]["total"] == 1
+    assert summary["matrix"]["multi_doc"]["English"]["correct"] == 1
+
+    all_cases = client.get("/api/cases?arm=A").json()
+    assert all_cases["total"] == 2
+    assert all_cases["cases"][0]["base_answer"] == "12 days"
+
+    tamil_failures = client.get("/api/cases?language=Tamil&arm=A&only_failures=true").json()
+    assert tamil_failures["total"] == 1
+    assert tamil_failures["cases"][0]["case_id"] == "CASE-TA-01"
+    assert tamil_failures["cases"][0]["highlighted_language"] is True
+
+    arm_d_failures = client.get("/api/cases?arm=D&only_failures=true").json()
+    assert arm_d_failures["total"] == 0
+
+
+def test_baseline_diagnoses_and_live_benchmark_endpoints(monkeypatch, tmp_path: Path) -> None:
+    diag_dir = tmp_path / "part_b" / "diagnosis_20261212T074522Z"
+    diag_dir.mkdir(parents=True)
+    (diag_dir / "diagnosis.json").write_text(
+        json.dumps(
+            {
+                "created_at": "2026-12-12T07:45:22Z",
+                "verifier_version": "part_b_v1",
+                "failure_qids": ["Q030"],
+                "records": [
+                    {
+                        "qid": "Q030",
+                        "query": "Return period?",
+                        "gold_answer": "9 days",
+                        "baseline_answer": "12 days",
+                        "relevant_doc_ids": ["DOC-E01"],
+                        "original_context_doc_ids": ["DOC-E01", "DOC-E02"],
+                        "runs": {
+                            "oracle_gold_only": {
+                                "answer": "9 days",
+                                "context_doc_ids": ["DOC-E01"],
+                            }
+                        },
+                        "diagnosis": {
+                            "stage": "context_use_or_distractor_sensitivity",
+                            "explanation": "Fixed when distractors were removed.",
+                            "oracle_corrected": True,
+                            "gold_in_original_context": True,
+                        },
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    live_dir = tmp_path / "part_b_live" / "hybrid_shared_v1"
+    live_dir.mkdir(parents=True)
+    (live_dir / "summary.json").write_text(
+        json.dumps(
+            {
+                "created_at": "2026-12-31T04:59:50Z",
+                "expected_executions": 480,
+                "completed_ok": 480,
+                "failed_executions": 0,
+                "by_arm": {
+                    "A": {"completed_ok": 120, "correct": 75, "accuracy": 0.625},
+                    "D": {
+                        "completed_ok": 120,
+                        "correct": 113,
+                        "accuracy": 0.9416666666666667,
+                        "repair_success_rate": 1.0,
+                        "semantic_escalated_executions": 41,
+                        "semantic_model_calls": 0,
+                        "semantic_cache_hits": 41,
+                    },
+                },
+                "old_vs_new": {
+                    "A": {"legacy_accuracy": 0.625},
+                    "D": {"legacy_accuracy": 0.975, "legacy_repair_success_rate": 0.983},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setenv("ARTIFACTS_DIR", str(tmp_path))
+    client = TestClient(create_app())
+
+    diag_resp = client.get("/api/diagnoses/baseline")
+    assert diag_resp.status_code == 200
+    diag_body = diag_resp.json()
+    assert diag_body["diagnosis_id"] == "diagnosis_20261212T074522Z"
+    assert diag_body["total"] == 1
+    assert diag_body["records"][0]["oracle_answer"] == "9 days"
+    assert diag_body["records"][0]["oracle_corrected"] is True
+
+    live_resp = client.get("/api/live-benchmarks/latest")
+    assert live_resp.status_code == 200
+    live_body = live_resp.json()
+    assert live_body["run_id"] == "hybrid_shared_v1"
+    assert live_body["completed_ok"] == 480
+    assert live_body["arms"]["D"]["accuracy"] == pytest.approx(0.9416666666666667)
+    assert live_body["arms"]["D"]["legacy_accuracy"] == pytest.approx(0.975)
