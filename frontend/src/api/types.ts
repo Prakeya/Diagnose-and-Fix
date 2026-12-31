@@ -210,3 +210,181 @@ export interface ReportResponse {
   honest_limitations: string[];
   summaries: Record<ArmId, ArmSummary>;
 }
+
+/** Role 2 Diagnose endpoints */
+export interface WilsonInterval {
+  low: number;
+  high: number;
+}
+
+export interface SuiteItem {
+  id: string;
+  name: string;
+  description: string;
+  available: boolean;
+}
+
+export interface SuitesResponse {
+  source: "evaluation_artifact";
+  suites: SuiteItem[];
+}
+
+export interface SummaryBreakdownBucket extends BreakdownBucket {
+  wilson_95: WilsonInterval | null;
+  highlighted?: boolean;
+}
+
+export interface MatrixCell {
+  total: number;
+  correct: number;
+  accuracy: number | null;
+  wilson_95: WilsonInterval | null;
+  case_ids: string[];
+}
+
+/** GET /api/runs/{run_id}/summary?arm=A|B|C|D */
+export interface RunSummaryResponse {
+  source: "evaluation_artifact";
+  evaluation_id: string;
+  arm: ArmId;
+  total: number;
+  correct: number;
+  accuracy: number | null;
+  wilson_95: WilsonInterval | null;
+  false_abstentions_on_answerable: number;
+  unsafe_answers_on_abstain_expected: number;
+  by_category: Record<string, SummaryBreakdownBucket>;
+  by_language: Record<string, SummaryBreakdownBucket>;
+  records_available: boolean;
+  matrix: Record<string, Record<string, MatrixCell>> | null;
+}
+
+/** GET /api/cases */
+export interface CaseRecordItem {
+  case_id: string;
+  category: string;
+  language: string;
+  highlighted_language: boolean;
+  question: string | null;
+  base_answer: string | null;
+  arm: ArmId;
+  effective_answer: string | null;
+  abstain: boolean | null;
+  correct: boolean | null;
+  support_action: string | null;
+  context_action: string | null;
+  repair_reason: string | null;
+  has_oracle: boolean;
+  diagnosis_label: string | null;
+}
+
+export interface CasesResponse {
+  source: "evaluation_artifact";
+  evaluation_id: string;
+  arm: ArmId;
+  filters: {
+    category: string | null;
+    language: string | null;
+    only_failures: boolean;
+  };
+  total: number;
+  cases: CaseRecordItem[];
+}
+
+export interface VerifierCheckDetail {
+  action?: string;
+  flagged?: boolean;
+  support?: { status?: string; detail?: string; evidence?: unknown[] };
+  scope?: { status?: string; detail?: string; evidence?: unknown[] };
+  [key: string]: unknown;
+}
+
+export interface RepairDetail {
+  answer?: string;
+  changed?: boolean;
+  abstain?: boolean;
+  reason?: string;
+}
+
+export interface CaseArmOutcome {
+  answer?: string;
+  abstain?: boolean;
+  correct?: boolean;
+}
+
+/** GET /api/cases/{case_id}/diagnosis */
+export interface CaseDiagnosisResponse {
+  source: "evaluation_artifact";
+  evaluation_id: string;
+  case_id: string;
+  language: string | null;
+  category: string | null;
+  question?: string | null;
+  original_answer: string | null;
+  oracle_answer: string | null;
+  diagnosis_label: string;
+  explanation: string;
+  support_only: VerifierCheckDetail | null;
+  context_aware: VerifierCheckDetail | null;
+  repair: RepairDetail | null;
+  arms: Partial<Record<ArmId, CaseArmOutcome>> | null;
+}
+
+/** GET /api/diagnoses/baseline */
+export interface BaselineOracleRecord {
+  qid: string;
+  question: string | null;
+  gold_answer: string | null;
+  original_answer: string | null;
+  oracle_answer: string | null;
+  relevant_doc_ids: string[];
+  original_context_doc_ids: string[];
+  oracle_context_doc_ids: string[];
+  diagnosis_label: string;
+  explanation: string;
+  oracle_corrected: boolean;
+  gold_in_original_context: boolean;
+  original_support: string | null;
+  oracle_support: string | null;
+  oracle_action: string | null;
+}
+
+export interface BaselineDiagnosesResponse {
+  source: "evaluation_artifact";
+  diagnosis_id: string;
+  created_at: string | null;
+  verifier_version: string | null;
+  total: number;
+  failure_qids: string[];
+  records: BaselineOracleRecord[];
+}
+
+/** GET /api/live-benchmarks/latest */
+export interface LiveBenchmarkArm {
+  completed_ok: number | null;
+  correct: number | null;
+  accuracy: number | null;
+  correct_with_language_accuracy: number | null;
+  abstention_rate: number | null;
+  false_abstention_rate_on_answerable: number | null;
+  unsafe_answer_rate_on_abstain_expected: number | null;
+  repair_success_rate: number | null;
+  repair_attempts: number | null;
+  repair_successes: number | null;
+  latency_mean_s: number | null;
+  semantic_escalated_executions: number;
+  semantic_model_calls: number;
+  semantic_cache_hits: number;
+  legacy_accuracy: number | null;
+  legacy_repair_success_rate: number | null;
+}
+
+export interface LiveBenchmarkResponse {
+  source: "evaluation_artifact";
+  run_id: string;
+  created_at: string | null;
+  expected_executions: number | null;
+  completed_ok: number | null;
+  failed_executions: number | null;
+  arms: Partial<Record<ArmId, LiveBenchmarkArm>>;
+}
