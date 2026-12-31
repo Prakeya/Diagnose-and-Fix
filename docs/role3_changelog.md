@@ -42,10 +42,11 @@ contract, and frozen deterministic behavior are unchanged.
 ### Benchmark status (honest)
 - Dev 30 + heldout 90 completed as **explicit replay** (frozen live answers +
   actual Qwen): D 30/30 and 90/90; see `docs/hybrid_semantic_verification.md` §8.
-- New **live** run `hybrid_shared_v1` paused at resumable snapshot
-  **213/480 records / 54 cases (all ok, 0 failures)**; 66 cases remain —
-  resume with `--resume` (final report §10.2). Never report the snapshot as a
-  completed 120-case benchmark.
+- New **live** run `hybrid_shared_v1` **completed**: 480/480 records over 120
+  cases (all ok, 0 failures; manifest `complete`); live accuracy A/B/C/D =
+  0.6250 / 0.6917 / 0.7250 / 0.9417, D repair success 1.000 (53/53),
+  53 fresh Qwen analyses + 82 cache hits; legacy-comparison deltas
+  (B −4, C −1, D −4) documented honestly in final report §10.2.
 
 ## Unreleased — language-matched-repair hardening (`part_b_v3` public interface)
 
