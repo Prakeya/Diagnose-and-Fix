@@ -119,6 +119,6 @@ docs/        API contract, design notes, verification reports
 
 ## Next steps
 
-- Finish the Test and Diagnose screens and live query API.
+- Finish the Test screen and live query/run APIs.
 - Test on a fresh, unseen set reviewed by native speakers.
 - Extend to larger and less structured documents.

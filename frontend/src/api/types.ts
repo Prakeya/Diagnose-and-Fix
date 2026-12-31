@@ -24,6 +24,11 @@ export interface ArmSummary {
   total: number;
   correct: number;
   accuracy: number | null;
+  entity_scoped_correct?: number;
+  entity_scoped_accuracy?: number | null;
+  correct_with_language?: number;
+  correct_with_language_accuracy?: number | null;
+  language_mismatches_on_answerable?: number;
   false_abstentions_on_answerable: number;
   unsafe_answers_on_abstain_expected: number;
   by_category: Record<string, BreakdownBucket>;
@@ -35,6 +40,11 @@ export interface VerifierFlagStats {
   context_aware_flagged: number;
   support_only_false_flags_on_gold_correct: number;
   context_aware_false_flags_on_gold_correct: number;
+  context_aware_action_counts?: Record<string, number>;
+  context_aware_flag_language_on_gold_correct?: number;
+  context_aware_non_language_flags_on_gold_correct?: number;
+  raw_language_mismatches_on_answerable?: number;
+  arm_d_language_mismatches_on_answerable?: number;
 }
 
 /** GET /api/compare */
@@ -161,6 +171,9 @@ export interface ReportArmRow {
   accuracy: number | null;
   accuracy_pct: number | null;
   wilson_95?: WilsonInterval | null;
+  correct_with_language?: number;
+  correct_with_language_accuracy?: number | null;
+  language_mismatches_on_answerable?: number;
   delta_vs_a_pp: number | null;
   false_abstentions_on_answerable: number;
   unsafe_answers_on_abstain_expected: number;

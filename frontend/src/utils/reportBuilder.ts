@@ -52,11 +52,11 @@ export const ARM_DESCRIPTIONS: Record<
 };
 
 export const HONEST_LIMITATIONS: string[] = [
-  "Small, controlled benchmark: 30 documents, 50 baseline queries, and 90 held-out template-based adversarial cases. Results are directional, not proof of open-world production accuracy.",
-  "Template-based repair gain: the extractive repair step targets structured unit, attribute, polarity, and scope failures from this benchmark and should not be described as general RAG accuracy.",
+  "Small, controlled knowledge base: 30 structured product documents, 50 baseline queries, and 120 adversarial cases (30 dev, 90 held-out). Results are directional and do not demonstrate open-world performance at scale.",
+  "Not a fully blind held-out test: repair rules and unit/language patterns were refined after replaying held-out cases, and deterministic repair relies on structured product metadata that may not carry over to free-form documents.",
   "Oracle replay requires labels: root-cause diagnosis works on labeled benchmark suites, not on arbitrary unlabeled live user questions.",
   "CPU-only generation latency: local Qwen3-4B takes roughly 28 seconds per query on CPU, so live demos test individual questions while full-suite metrics are precomputed.",
-  "Partial native-speaker review: translated Tamil, Telugu, and Kannada test templates require ongoing native-speaker validation.",
+  "Partial native-speaker review: translated Tamil, Telugu, and Kannada test templates still require native-speaker validation on a fresh, unseen set.",
 ];
 
 export function formatPct(value: number | null | undefined): string {
@@ -138,6 +138,15 @@ export function buildReportFromCompare(compare: CompareResponse): ReportResponse
       accuracy: s.accuracy,
       accuracy_pct: s.accuracy !== null ? Number((s.accuracy * 100).toFixed(1)) : null,
       wilson_95: wilsonInterval(s.correct, s.total),
+      ...(s.correct_with_language !== undefined
+        ? {
+            correct_with_language: s.correct_with_language,
+            correct_with_language_accuracy: s.correct_with_language_accuracy ?? null,
+          }
+        : {}),
+      ...(s.language_mismatches_on_answerable !== undefined
+        ? { language_mismatches_on_answerable: s.language_mismatches_on_answerable }
+        : {}),
       delta_vs_a_pp: deltaPp,
       false_abstentions_on_answerable: s.false_abstentions_on_answerable,
       unsafe_answers_on_abstain_expected: s.unsafe_answers_on_abstain_expected,
@@ -216,6 +225,19 @@ export function buildReportFromCompare(compare: CompareResponse): ReportResponse
       )} (${topGain.baseline_correct}/${topGain.total}) to ${formatPct(
         topGain.arm_d_accuracy,
       )} (${topGain.arm_d_correct}/${topGain.total}, ${formatDeltaPp(topGain.delta_pp)}).`,
+    );
+  }
+
+  if (
+    armA.language_mismatches_on_answerable !== undefined &&
+    armD.language_mismatches_on_answerable !== undefined
+  ) {
+    plainFindings.push(
+      `Language-matched answers: answer-language mismatches on answerable questions dropped from ${armA.language_mismatches_on_answerable} in Baseline (Arm A, ${formatPct(
+        armA.correct_with_language_accuracy,
+      )} language-matched) to ${armD.language_mismatches_on_answerable} in Arm D (${formatPct(
+        armD.correct_with_language_accuracy,
+      )} language-matched).`,
     );
   }
 

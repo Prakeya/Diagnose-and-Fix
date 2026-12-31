@@ -492,6 +492,13 @@ export function FixPage() {
             <p className="mt-1 font-mono text-xs text-muted">
               Baseline: {baselineSummary.correct}/{baselineSummary.total}
             </p>
+            {selectedSummary.correct_with_language !== undefined && (
+              <p className="mt-0.5 font-mono text-[11px] text-muted">
+                Lang-matched: {formatPct(selectedSummary.correct_with_language_accuracy)} (
+                {selectedSummary.language_mismatches_on_answerable ?? 0} mismatch
+                {(selectedSummary.language_mismatches_on_answerable ?? 0) === 1 ? "" : "es"})
+              </p>
+            )}
           </div>
 
           <div
@@ -590,8 +597,14 @@ export function FixPage() {
                 },
                 { label: "Context flagged", value: compare.verifier_flag_stats.context_aware_flagged },
                 {
-                  label: "Context false flags",
-                  value: compare.verifier_flag_stats.context_aware_false_flags_on_gold_correct,
+                  label:
+                    compare.verifier_flag_stats.context_aware_non_language_flags_on_gold_correct !==
+                    undefined
+                      ? "Factual false flags"
+                      : "Context false flags",
+                  value:
+                    compare.verifier_flag_stats.context_aware_non_language_flags_on_gold_correct ??
+                    compare.verifier_flag_stats.context_aware_false_flags_on_gold_correct,
                 },
               ].map((s, i) => (
                 <div key={s.label} className={i === 0 ? "py-1.5 sm:pr-3" : "py-1.5 sm:px-3"}>
@@ -602,6 +615,16 @@ export function FixPage() {
                 </div>
               ))}
             </dl>
+            {compare.verifier_flag_stats.context_aware_flag_language_on_gold_correct !==
+              undefined && (
+              <p className="mt-2 font-mono text-[11px] text-muted">
+                +{compare.verifier_flag_stats.context_aware_flag_language_on_gold_correct}{" "}
+                language-only flags on legacy-gold-correct answers (right value, wrong language) ·
+                raw mismatches:{" "}
+                {compare.verifier_flag_stats.raw_language_mismatches_on_answerable ?? 0} → Arm D:{" "}
+                {compare.verifier_flag_stats.arm_d_language_mismatches_on_answerable ?? 0}
+              </p>
+            )}
           </div>
 
           <div className="surface-card flex flex-col justify-between rounded-xl p-6 lg:col-span-5">

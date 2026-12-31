@@ -210,3 +210,22 @@ def test_seed_discovers_sorted_migrations_and_cross_endpoint_consistency(
     assert report_resp.status_code == 200
     assert compare_resp.json()["summaries"]["D"]["correct"] == report_resp.json()["summaries"]["D"]["correct"]
     assert fixes_resp.json()["valid_arms"] == ["A", "B", "C", "D"]
+
+
+def test_report_v4_language_metrics_on_real_artifact() -> None:
+    client = TestClient(create_app())
+    resp = client.get("/api/report/eval_role3_v4_heldout_90")
+    assert resp.status_code == 200
+    data = resp.json()
+
+    arm_a = next(row for row in data["arm_comparison"] if row["arm"] == "A")
+    arm_d = next(row for row in data["arm_comparison"] if row["arm"] == "D")
+    assert arm_a["language_mismatches_on_answerable"] == 17
+    assert arm_d["language_mismatches_on_answerable"] == 0
+    assert arm_d["correct_with_language"] == 90
+    assert any("Language-matched answers" in item for item in data["executive_summary"]["plain_findings"])
+    assert any("not a fully blind" in item.lower() for item in data["honest_limitations"])
+
+    html_resp = client.get("/api/report/eval_role3_v4_heldout_90?format=html")
+    assert html_resp.status_code == 200
+    assert "language-mismatch flags" in html_resp.text
