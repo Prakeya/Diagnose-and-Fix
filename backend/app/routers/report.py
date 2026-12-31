@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import json
 from typing import Literal
 
 from fastapi import APIRouter, Query
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from backend.app.config import get_settings
 from backend.app.services.report_generator import (
@@ -69,8 +70,11 @@ def get_report(
 
 
 @router.get("/report/{run_id}/download", response_model=None)
-def download_report(run_id: str):
-    """Download a self-contained, print-to-PDF ready HTML report attachment."""
+def download_report(
+    run_id: str,
+    format: Literal["html", "json"] = Query(default="html"),
+):
+    """Download a self-contained printable HTML report or structured JSON report."""
     settings = get_settings()
     try:
         evaluation_id, artifact = load_evaluation_artifact(settings.part_b_artifacts_dir, run_id)
@@ -81,6 +85,16 @@ def download_report(run_id: str):
         return _error_response(404, "report_not_found", str(exc))
     except ReportLoadError as exc:
         return _error_response(500, "report_load_failed", str(exc))
+
+    if format == "json":
+        filename = f"diagnose-fix-report-{evaluation_id}.json"
+        payload = json.dumps(report, indent=2, ensure_ascii=False)
+        return Response(
+            content=payload,
+            media_type="application/json; charset=utf-8",
+            status_code=200,
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
 
     html_doc = render_report_html(report)
     filename = f"diagnose-fix-report-{evaluation_id}.html"

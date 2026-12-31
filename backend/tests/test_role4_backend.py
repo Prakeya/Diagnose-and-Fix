@@ -114,6 +114,7 @@ def test_health_endpoint(monkeypatch, tmp_path: Path) -> None:
     body = resp.json()
     assert body["status"] == "ok"
     assert body["artifacts"]["evaluation_count"] == 1
+    assert body["migrations_count"] >= 2
 
 
 def test_reports_list_and_json_report(monkeypatch, tmp_path: Path) -> None:
@@ -133,6 +134,8 @@ def test_reports_list_and_json_report(monkeypatch, tmp_path: Path) -> None:
     assert data["total_cases"] == 90
     assert "94.4%" in data["executive_summary"]["headline"]
     assert any(lang["highlighted"] and lang["language"] == "Tamil" for lang in data["language_highlights"])
+    arm_d_row = next(row for row in data["arm_comparison"] if row["arm"] == "D")
+    assert 0.87 < arm_d_row["wilson_95"]["low"] < arm_d_row["accuracy"] < arm_d_row["wilson_95"]["high"] < 0.99
 
     latest_resp = client.get("/api/report/latest")
     assert latest_resp.status_code == 200
@@ -154,6 +157,12 @@ def test_report_html_and_download(monkeypatch, tmp_path: Path) -> None:
     dl_resp = client.get("/api/report/eval_heldout_full_90/download")
     assert dl_resp.status_code == 200
     assert 'attachment; filename="diagnose-fix-report-eval_heldout_full_90.html"' in dl_resp.headers["content-disposition"]
+    assert "95% CI:" in html_resp.text
+
+    dl_json_resp = client.get("/api/report/eval_heldout_full_90/download?format=json")
+    assert dl_json_resp.status_code == 200
+    assert 'attachment; filename="diagnose-fix-report-eval_heldout_full_90.json"' in dl_json_resp.headers["content-disposition"]
+    assert dl_json_resp.json()["evaluation_id"] == "eval_heldout_full_90"
 
 
 def test_report_errors(monkeypatch, tmp_path: Path) -> None:
@@ -176,3 +185,28 @@ def test_report_errors(monkeypatch, tmp_path: Path) -> None:
     corrupt_resp = client.get("/api/report/broken_eval")
     assert corrupt_resp.status_code == 500
     assert corrupt_resp.json()["error"]["code"] == "report_load_failed"
+
+
+def test_seed_discovers_sorted_migrations_and_cross_endpoint_consistency(
+    monkeypatch, tmp_path: Path
+) -> None:
+    from scripts.seed_db import discover_migrations
+
+    migration_names = [p.name for p in discover_migrations()]
+    assert "001_role2_suites_and_cases.sql" in migration_names
+    assert "003_role2_arm_results_checks_diagnoses.sql" in migration_names
+    assert migration_names == sorted(migration_names)
+
+    artifacts_root = _seed_artifact(tmp_path)
+    monkeypatch.setenv("ARTIFACTS_DIR", str(artifacts_root))
+    client = TestClient(create_app())
+
+    compare_resp = client.get("/api/compare?evaluation_id=eval_heldout_full_90")
+    fixes_resp = client.get("/api/fixes")
+    report_resp = client.get("/api/report/eval_heldout_full_90")
+
+    assert compare_resp.status_code == 200
+    assert fixes_resp.status_code == 200
+    assert report_resp.status_code == 200
+    assert compare_resp.json()["summaries"]["D"]["correct"] == report_resp.json()["summaries"]["D"]["correct"]
+    assert fixes_resp.json()["valid_arms"] == ["A", "B", "C", "D"]

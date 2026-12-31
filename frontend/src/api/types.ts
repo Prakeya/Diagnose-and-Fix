@@ -129,6 +129,7 @@ export interface HealthResponse {
     part_b_dir_exists: boolean;
     evaluation_count: number;
   };
+  migrations_count?: number;
   database: {
     status: string;
     detail?: string;
@@ -159,6 +160,7 @@ export interface ReportArmRow {
   correct: number;
   accuracy: number | null;
   accuracy_pct: number | null;
+  wilson_95?: WilsonInterval | null;
   delta_vs_a_pp: number | null;
   false_abstentions_on_answerable: number;
   unsafe_answers_on_abstain_expected: number;

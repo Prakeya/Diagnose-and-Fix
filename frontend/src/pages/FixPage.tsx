@@ -12,9 +12,9 @@ import {
   YAxis,
 } from "recharts";
 import { ArrowRight, Check, Lock, RefreshCw } from "lucide-react";
-import { fetchCompare, fetchFixes } from "../api/client";
+import { fetchCompare, fetchFixes, fetchReportList } from "../api/client";
 import { CONTRACT_COMPARE_FIXTURE, CONTRACT_FIXES_FIXTURE } from "../api/contractFixtures";
-import type { ArmId, CompareResponse, FixesResponse } from "../api/types";
+import type { ArmId, CompareResponse, FixesResponse, ReportListItem } from "../api/types";
 import { AccuracyMeter } from "../components/AccuracyMeter";
 import { DataSourceNotice } from "../components/DataSourceNotice";
 import { RollText } from "../components/RollText";
@@ -28,6 +28,8 @@ import {
   HIGHLIGHT_LANGUAGES,
   formatDeltaPp,
   formatPct,
+  formatWilsonCi,
+  wilsonInterval,
 } from "../utils/reportBuilder";
 
 const ARM_META: Record<ArmId, { title: string; subtitle: string; light: string; dark: string }> = {
@@ -43,6 +45,8 @@ export function FixPage() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
+  const [reports, setReports] = useState<ReportListItem[]>([]);
+  const [selectedEvaluationId, setSelectedEvaluationId] = useState<string | undefined>(undefined);
   const [compare, setCompare] = useState<CompareResponse | null>(null);
   const [fixes, setFixes] = useState<FixesResponse | null>(null);
   const [selectedArm, setSelectedArm] = useState<ArmId>("D");
@@ -69,38 +73,52 @@ export function FixPage() {
     boxShadow: "var(--df-shadow-md)",
   };
 
-  const loadData = useCallback((isManual = false) => {
+  const loadData = useCallback((evaluationId?: string, isManual = false) => {
     const controller = new AbortController();
     if (isManual) setRefreshing(true);
     else setLoading(true);
     setFallbackNote(null);
 
-    Promise.all([fetchCompare(undefined, controller.signal), fetchFixes(controller.signal)])
-      .then(([compareRes, fixesRes]) => {
-        setCompare(compareRes);
-        setFixes(fixesRes);
+    Promise.allSettled([
+      fetchCompare(evaluationId, controller.signal),
+      fetchFixes(controller.signal),
+      fetchReportList(controller.signal),
+    ]).then(([compareResult, fixesResult, reportsResult]) => {
+      if (controller.signal.aborted) return;
+
+      const liveFixes = fixesResult.status === "fulfilled" ? fixesResult.value : null;
+      setFixes(liveFixes ?? CONTRACT_FIXES_FIXTURE);
+
+      if (reportsResult.status === "fulfilled") {
+        setReports(reportsResult.value.reports);
+      } else {
+        setReports([]);
+      }
+
+      if (compareResult.status === "fulfilled") {
+        setCompare(compareResult.value);
         setUsingContractSample(false);
-        setLoading(false);
-        setRefreshing(false);
-      })
-      .catch(() => {
-        if (controller.signal.aborted) return;
+        setFallbackNote(null);
+      } else {
         setCompare(CONTRACT_COMPARE_FIXTURE);
-        setFixes(CONTRACT_FIXES_FIXTURE);
         setUsingContractSample(true);
         setFallbackNote(
-          "Live /api/compare and /api/fixes endpoints aren't mounted yet; showing the docs/api_contract.md fixture (eval_heldout_full_90).",
+          liveFixes
+            ? "Backend /api/fixes is live, but no evaluation artifacts are mounted under artifacts/part_b/ yet; displaying the docs/api_contract.md fixture (eval_heldout_full_90)."
+            : "Backend API is offline; displaying contract fixtures from docs/api_contract.md (eval_heldout_full_90).",
         );
-        setLoading(false);
-        setRefreshing(false);
-      });
+      }
+
+      setLoading(false);
+      setRefreshing(false);
+    });
 
     return () => controller.abort();
   }, []);
 
   useEffect(() => {
-    return loadData(false);
-  }, [loadData]);
+    return loadData(selectedEvaluationId, false);
+  }, [loadData, selectedEvaluationId]);
 
   const armDetails = useMemo(() => {
     if (!fixes) return null;
@@ -168,6 +186,7 @@ export function FixPage() {
     selectedSummary.accuracy !== null && baselineSummary.accuracy !== null
       ? Number(((selectedSummary.accuracy - baselineSummary.accuracy) * 100).toFixed(1))
       : null;
+  const selectedCi = wilsonInterval(selectedSummary.correct, selectedSummary.total);
 
   const overallChartData = ARMS_ORDER.map((arm) => {
     const s = compare.summaries[arm];
@@ -252,9 +271,26 @@ export function FixPage() {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
                 <SourceBadge source={compare.source} isContractSample={usingContractSample} />
-                <span className="border-l border-line pl-4 font-mono text-ink-2">
-                  {compare.evaluation_id}
-                </span>
+                {reports.length > 0 ? (
+                  <label className="inline-flex items-center gap-2 border-l border-line pl-4 text-xs text-muted">
+                    <span>Artifact:</span>
+                    <select
+                      value={compare.evaluation_id}
+                      onChange={(e) => setSelectedEvaluationId(e.target.value)}
+                      className="rounded-md border border-line bg-canvas px-2.5 py-1 font-mono text-xs text-ink"
+                    >
+                      {reports.map((item) => (
+                        <option key={item.evaluation_id} value={item.evaluation_id}>
+                          {item.evaluation_id} ({item.total_cases} cases)
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : (
+                  <span className="border-l border-line pl-4 font-mono text-ink-2">
+                    {compare.evaluation_id}
+                  </span>
+                )}
                 <span className="border-l border-line pl-4 font-mono text-muted">
                   {baselineSummary.total} cases
                 </span>
@@ -276,7 +312,7 @@ export function FixPage() {
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => loadData(true)}
+                onClick={() => loadData(selectedEvaluationId, true)}
                 disabled={refreshing}
                 className="fx-fill inline-flex items-center gap-2 rounded-lg border border-line bg-canvas px-4 py-2.5 text-sm font-semibold text-ink"
               >
@@ -297,7 +333,7 @@ export function FixPage() {
             <div className="mt-5">
               <DataSourceNotice
                 message={fallbackNote}
-                onRetry={() => loadData(true)}
+                onRetry={() => loadData(selectedEvaluationId, true)}
                 isRefreshing={refreshing}
               />
             </div>
@@ -437,6 +473,11 @@ export function FixPage() {
                 {selectedArm === "A" ? "0.0 pp" : formatDeltaPp(accDeltaPp)}
               </span>
             </p>
+            {selectedCi && (
+              <p className="mt-0.5 font-mono text-[11px] text-muted">
+                95% CI: {formatWilsonCi(selectedCi)}
+              </p>
+            )}
           </div>
 
           <div
