@@ -68,8 +68,8 @@ flowchart LR
 | Adversarial suite (30 dev + 90 held-out) and benchmarks | ✅ Done |
 | Automated tests | ✅ 106 passing |
 | Backend: comparison, fixes, diagnosis, report APIs | ✅ Built |
-| Web app: Fix and Report screens | ✅ Built |
-| Web app: Test and Diagnose screens | 🚧 In progress |
+| Web app: Diagnose, Fix and Report screens | ✅ Built |
+| Web app: Test screen | 🚧 In progress |
 | Live query and run APIs | 🚧 Planned |
 
 ## Tech stack
