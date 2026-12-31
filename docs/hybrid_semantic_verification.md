@@ -261,12 +261,14 @@ python scripts/part_b/run_live_benchmark.py \
 
 - Live Qwen CPU generation and semantic prefill are slow on the benchmark host:
   observed ~90–150 s per new live case, prompt eval ~49–59 s for ~900 tokens,
-  and forced semantic calls ~86–155 s. The full 120-case live benchmark is
-  therefore estimated at ~4–5 hours on this host (CPU governor `powersave`, no
-  sudo). The live run was paused at a resumable snapshot of **213/480
-  executions (54 cases, all ok, 0 failures)** — see
-  `docs/final_verification_report.md` section 10.2 for snapshot metrics;
-  replay outputs are labeled separately and are not new live results.
+  and forced semantic calls ~86–155 s. The full 120-case live benchmark
+  (`hybrid_shared_v1`) eventually completed over multiple resumed sessions:
+  **480/480 executions over 120 cases, all `status=ok`, 0 failures**; live
+  accuracy A/B/C/D = 0.6250 / 0.6917 / 0.7250 / 0.9417 (53 fresh Qwen analyses
+  + 82 cache hits; D repairs 53/53, unsupported 0). See
+  `docs/final_verification_report.md` section 10.2 for full metrics and honest
+  hybrid-vs-legacy divergences; replay outputs are labeled separately and are
+  not new live results.
 - Semantic analysis can still hallucinate claims or refuse valid ones; invalid
   or unverifiable outputs are discarded conservatively, which may miss some
   rescues.
@@ -283,11 +285,17 @@ python scripts/part_b/run_live_benchmark.py \
   manufacturing warranty” answer (semantic `SUPPORTED`) where legacy B/D
   abstained because the benchmark expects abstention for an absent attribute;
   the evaluator therefore scores hybrid B one case lower than legacy B
-  (26/30 vs 27/30) even though the semantic decision is doc-grounded. This is
-  preserved and reported rather than hidden or patched in the benchmark.
+  (26/30 vs 27/30) even though the semantic decision is doc-grounded. The live
+  120-case run shows the same pattern plus additional cases: five
+  `absent_attribute` false accepts in B (`ADV-0027/0028/0033/0034/0036`), two in
+  C/D (`ADV-0028/0033`), three skipped `polarity_repair` fixes in D
+  (`ADV-0104/0107/0114`), and one multi-doc rescue (`ADV-0090`) — net B −4, C
+  −1, D −4 versus the legacy deterministic comparison on identical raw answers.
+  This is preserved and reported rather than hidden or patched in the
+  benchmark.
 - Replay uses frozen live baseline answers and real Qwen semantic evaluation;
   it does not rerun embeddings, retrieval or generation. It is not a substitute
-  for the incomplete full live run.
+  for the completed live benchmark, which is reported separately.
 
 ## 8. Replay protocol and observed metrics
 
@@ -364,3 +372,59 @@ at 57.75/90 by an aborted shell, completed via new `--resume` support, plus a
   rescue pattern as dev `ADV-0036`); A and C match legacy exactly; D equals
   legacy 90/90 after the Telugu `మాసాల` months fix (section 2).
 
+
+## 9. Live 120-case benchmark (completed)
+
+Run: `hybrid_shared_v1` over dev_30 + heldout_90 (120 cases × 4 arms), shared
+live generation (one real `bge-m3` + FAISS + Qwen3-4B generation per case
+reused by B–D), selective hybrid semantics, executed from the repository root
+with `--resume --skip-model-hash`. Output directory:
+`artifacts/part_b_live/hybrid_shared_v1/` (`results.jsonl`, `summary.json`,
+`report.md`, `run_manifest.json` with `status: complete`).
+
+- **Completion: 480/480 execution records over 120 cases — all `status=ok`,
+  0 failures, 0 unfinished, 0 duplicate keys, 0 truncated lines.**
+- Resumable history: checkpointed at 213 → 276 records, then 276 → 480 via a
+  detached auto-restart wrapper; every resume skipped completed (case, arm)
+  keys; kills were external session aborts, never code/validation errors.
+
+| Metric | A | B | C | D |
+|---|---:|---:|---:|---:|
+| accuracy | 0.6250 (75/120) | 0.6917 (83/120) | 0.7250 (87/120) | **0.9417 (113/120)** |
+| correct + language | 0.5917 | 0.6583 | 0.7250 | **0.9417** |
+| abstention rate | 0.3000 | 0.5500 | 0.6500 | 0.4333 |
+| false abstain (answerable) | 0.0000 | 0.3333 | 0.3939 | 0.0000 |
+| unsafe (abstain expected) | 0.3333 | 0.1852 | 0.0370 | 0.0370 |
+| verification precision / recall | — | 0.811 / 0.612 | 0.792 / 0.857 | 0.792 / 0.857 |
+| repair success | — | — | — | **1.000 (53/53)** |
+| unsupported repair rate | — | — | — | 0.0000 |
+| evidence grounding (n answered) | 0.5357 (84) | 0.8333 (54) | 0.8571 (42) | 0.9118 (68) |
+| latency mean / median (s) | 83.96 / 72.86 | 144.76 / 115.18 | 83.96 / 72.85 | 105.88 / 90.95 |
+
+Per-language accuracy (live; 17 cases each except Tamil 18):
+English A 0.9412 / B 1.0000 / C 1.0000 / D 1.0000; Hindi 0.8235 / 0.9412 /
+1.0000 / 1.0000; Hinglish 0.5882 / 0.6471 / 0.6471 / 0.9412; Kannada 0.2353 /
+0.2941 / 0.5294 / 0.8824; Tanglish 0.8824 / 0.8824 / 0.7059 / 1.0000;
+Tamil 0.3889 / 0.5000 / 0.6111 / 0.9444; Telugu 0.5294 / 0.5882 / 0.5882 /
+0.8235.
+
+Semantic backend (live): A 0 escalated; B 53 escalated / 24 usable / 53 fresh
+model calls / 0 cache hits, verdicts `SUPPORTED:22, INSUFFICIENT:29,
+CONTRADICTED:2`, analysis latency mean/median 137.7 s / 117.4 s; C and D each
+41 escalated / 18 usable / 0 model calls / 41 cache hits (reusing B analyses),
+verdicts `SUPPORTED:16, INSUFFICIENT:23, CONTRADICTED:2` — 53 fresh Qwen calls
++ 82 cache hits total. D repairs: 53 changed (`semantic_evidence_repair` 13,
+`source_fact_unavailable` 12, `scope_guard:absent_variant` 10,
+`extractive_repair` 8, `polarity_repair` 5, `scope_guard:absent_target` 5),
+67 `not_flagged`, 53/53 correct, 0 unsupported.
+
+Legacy comparison on identical live raw answers (derived offline, not new
+generation): accuracy A 0.6250 = legacy 0.6250, B 0.6917 vs 0.7250, C 0.7250
+vs 0.7333, D 0.9417 vs 0.9750 (legacy repair success 0.983); verification P/R
+B live 0.811/0.612 vs legacy 0.826/0.776, C/D live 0.792/0.857 vs legacy
+0.797/0.959. Honest per-case deltas (all semantic `SUPPORTED` rescues):
+B five `absent_attribute` accepts (`ADV-0027/0028/0033/0034/0036`) + rescue
+`ADV-0090`; C `ADV-0028/0033` + rescue `ADV-0090`; D three skipped
+`polarity_repair` fixes (`ADV-0104/0107/0114`) + `ADV-0028/0033` + rescue
+`ADV-0090` — net B −4, C −1, D −4 vs legacy. Full analysis in
+`docs/final_verification_report.md` §10.2.

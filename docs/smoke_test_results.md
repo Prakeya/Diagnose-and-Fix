@@ -288,7 +288,8 @@ These are later, separate live runs; earlier sections remain historical v3 recor
   360 records, 0 failures, `replay_only: true`; A/B/C/D accuracy 71/73/61/90 of
   90, D repairs 32/32 after the Telugu `మాసాల` months-vocabulary fix; metrics
   in `docs/hybrid_semantic_verification.md` section 8.
-- **Partial new live run**: `artifacts/part_b_live/hybrid_shared_v1` contains
-  a resumable incomplete snapshot — **213/480 records, 54 cases, all ok, 0
-  failures** (see final report section 10.2 for metrics); it is not a
-  completed 120-case benchmark.
+- **Completed new live run**: `artifacts/part_b_live/hybrid_shared_v1`
+  contains the completed 120-case benchmark — **480/480 records, all ok, 0
+  failures** (manifest `complete`; live accuracy A/B/C/D =
+  0.6250/0.6917/0.7250/0.9417, D repair success 1.000; see final report
+  section 10.2 for full metrics and documented hybrid-vs-legacy deltas).

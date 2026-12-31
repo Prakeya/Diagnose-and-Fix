@@ -1,0 +1,3267 @@
+{
+  "created_at": "2026-12-31T04:59:51.147+00:00",
+  "expected_executions": 480,
+  "attempted_executions": 480,
+  "completed_ok": 480,
+  "failed_executions": 0,
+  "unfinished_executions": 0,
+  "failed_keys": [],
+  "unfinished_keys": [],
+  "by_arm": {
+    "A": {
+      "total_attempted": 120,
+      "completed_ok": 120,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "accuracy": 0.625,
+      "correct": 75,
+      "entity_scoped_accuracy": 0.5916666666666667,
+      "correct_with_language_accuracy": 0.5916666666666667,
+      "abstention_rate": 0.3,
+      "false_abstention_rate_on_answerable": 0.0,
+      "unsafe_answer_rate_on_abstain_expected": 0.3333333333333333,
+      "language_mismatch_rate_on_answered_answerable": 0.07575757575757576,
+      "verification_precision": null,
+      "verification_recall": null,
+      "verification_confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "positive_definition": "verifier flagged raw answer",
+        "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+      },
+      "repair_attempts": 0,
+      "repair_successes": 0,
+      "repair_success_rate": null,
+      "unsupported_repairs": 0,
+      "unsupported_repair_rate": null,
+      "evidence_grounding_rate": 0.5357142857142857,
+      "evidence_grounding_denominator": 84,
+      "multi_doc_accuracy": 0.8888888888888888,
+      "multi_doc_count": 18,
+      "multi_entity_accuracy": 0.8888888888888888,
+      "multi_entity_count": 18,
+      "latency_mean_s": 83.95830583333331,
+      "latency_median_s": 72.863,
+      "verification_model_latency_mean_ms": null,
+      "cpu_time_mean_s": 1189.1192483333336,
+      "rss_mean_mb": 5897.3708333333325,
+      "rss_max_mb": 6763.2,
+      "semantic_escalated_executions": 0,
+      "semantic_usable_executions": 0,
+      "semantic_cache_hits": 0,
+      "semantic_model_calls": 0,
+      "semantic_model_latency_mean_ms": null,
+      "semantic_model_latency_median_ms": null,
+      "semantic_verdict_counts": {},
+      "by_language": {
+        "English": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.9411764705882353,
+          "correct": 16,
+          "entity_scoped_accuracy": 0.9411764705882353,
+          "correct_with_language_accuracy": 0.9411764705882353,
+          "abstention_rate": 0.35294117647058826,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.14285714285714285,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": null,
+          "verification_recall": null,
+          "verification_confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.9090909090909091,
+          "evidence_grounding_denominator": 11,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 60.694529411764705,
+          "latency_median_s": 62.6179,
+          "verification_model_latency_mean_ms": null,
+          "cpu_time_mean_s": 873.9785647058823,
+          "rss_mean_mb": 5884.088235294119,
+          "rss_max_mb": 6749.7,
+          "semantic_escalated_executions": 0,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {},
+          "by_language": {
+            "English": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.9411764705882353,
+              "correct_with_language_accuracy": 0.9411764705882353,
+              "abstention_rate": 0.35294117647058826
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hindi": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.8235294117647058,
+          "correct": 14,
+          "entity_scoped_accuracy": 0.8235294117647058,
+          "correct_with_language_accuracy": 0.8235294117647058,
+          "abstention_rate": 0.29411764705882354,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.375,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": null,
+          "verification_recall": null,
+          "verification_confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.8333333333333334,
+          "evidence_grounding_denominator": 12,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 100.35495882352939,
+          "latency_median_s": 104.8269,
+          "verification_model_latency_mean_ms": null,
+          "cpu_time_mean_s": 1427.2951882352945,
+          "rss_mean_mb": 5922.2941176470595,
+          "rss_max_mb": 6760.6,
+          "semantic_escalated_executions": 0,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {},
+          "by_language": {
+            "Hindi": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.8235294117647058,
+              "correct_with_language_accuracy": 0.8235294117647058,
+              "abstention_rate": 0.29411764705882354
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.75,
+              "correct_with_language_accuracy": 0.75
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hinglish": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.5882352941176471,
+          "correct": 10,
+          "entity_scoped_accuracy": 0.5294117647058824,
+          "correct_with_language_accuracy": 0.5882352941176471,
+          "abstention_rate": 0.35294117647058826,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.14285714285714285,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": null,
+          "verification_recall": null,
+          "verification_confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.36363636363636365,
+          "evidence_grounding_denominator": 11,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 60.25886470588236,
+          "latency_median_s": 59.9201,
+          "verification_model_latency_mean_ms": null,
+          "cpu_time_mean_s": 850.1091764705881,
+          "rss_mean_mb": 5788.029411764705,
+          "rss_max_mb": 6759.8,
+          "semantic_escalated_executions": 0,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {},
+          "by_language": {
+            "Hinglish": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.5882352941176471,
+              "correct_with_language_accuracy": 0.5882352941176471,
+              "abstention_rate": 0.35294117647058826
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Kannada": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.23529411764705882,
+          "correct": 4,
+          "entity_scoped_accuracy": 0.23529411764705882,
+          "correct_with_language_accuracy": 0.23529411764705882,
+          "abstention_rate": 0.17647058823529413,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.625,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": null,
+          "verification_recall": null,
+          "verification_confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.35714285714285715,
+          "evidence_grounding_denominator": 14,
+          "multi_doc_accuracy": 0.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 0.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 100.07501764705883,
+          "latency_median_s": 107.8535,
+          "verification_model_latency_mean_ms": null,
+          "cpu_time_mean_s": 1421.7050764705882,
+          "rss_mean_mb": 5871.829411764707,
+          "rss_max_mb": 6718.1,
+          "semantic_escalated_executions": 0,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {},
+          "by_language": {
+            "Kannada": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.23529411764705882,
+              "correct_with_language_accuracy": 0.23529411764705882,
+              "abstention_rate": 0.17647058823529413
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.8823529411764706,
+          "correct": 15,
+          "entity_scoped_accuracy": 0.8823529411764706,
+          "correct_with_language_accuracy": 0.6470588235294118,
+          "abstention_rate": 0.35294117647058826,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.14285714285714285,
+          "language_mismatch_rate_on_answered_answerable": 0.5,
+          "verification_precision": null,
+          "verification_recall": null,
+          "verification_confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.8181818181818182,
+          "evidence_grounding_denominator": 11,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 72.92123529411765,
+          "latency_median_s": 68.4396,
+          "verification_model_latency_mean_ms": null,
+          "cpu_time_mean_s": 1033.9287705882352,
+          "rss_mean_mb": 5872.505882352941,
+          "rss_max_mb": 6759.1,
+          "semantic_escalated_executions": 0,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {},
+          "by_language": {
+            "Romanized Tamil (Tanglish)": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.8823529411764706,
+              "correct_with_language_accuracy": 0.6470588235294118,
+              "abstention_rate": 0.35294117647058826
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Tamil": {
+          "total_attempted": 18,
+          "completed_ok": 18,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.3888888888888889,
+          "correct": 7,
+          "entity_scoped_accuracy": 0.2222222222222222,
+          "correct_with_language_accuracy": 0.3888888888888889,
+          "abstention_rate": 0.16666666666666666,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.625,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": null,
+          "verification_recall": null,
+          "verification_confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.4,
+          "evidence_grounding_denominator": 15,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 90.60611111111112,
+          "latency_median_s": 89.9693,
+          "verification_model_latency_mean_ms": null,
+          "cpu_time_mean_s": 1271.1477777777777,
+          "rss_mean_mb": 5966.0055555555555,
+          "rss_max_mb": 6756.5,
+          "semantic_escalated_executions": 0,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {},
+          "by_language": {
+            "Tamil": {
+              "total": 18,
+              "completed_ok": 18,
+              "accuracy": 0.3888888888888889,
+              "correct_with_language_accuracy": 0.3888888888888889,
+              "abstention_rate": 0.16666666666666666
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Telugu": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.5294117647058824,
+          "correct": 9,
+          "entity_scoped_accuracy": 0.5294117647058824,
+          "correct_with_language_accuracy": 0.5294117647058824,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.2222222222222222,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": null,
+          "verification_recall": null,
+          "verification_confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.1,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 102.40637647058826,
+          "latency_median_s": 95.565,
+          "verification_model_latency_mean_ms": null,
+          "cpu_time_mean_s": 1440.8449764705886,
+          "rss_mean_mb": 5972.805882352942,
+          "rss_max_mb": 6763.2,
+          "semantic_escalated_executions": 0,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {},
+          "by_language": {
+            "Telugu": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.5294117647058824,
+              "correct_with_language_accuracy": 0.5294117647058824,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        }
+      },
+      "by_category": {
+        "absent_attribute": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.3333333333333333,
+          "correct_with_language_accuracy": 0.3333333333333333
+        },
+        "absent_category": {
+          "total": 12,
+          "completed_ok": 12,
+          "accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0
+        },
+        "absent_entity_variant": {
+          "total": 24,
+          "completed_ok": 24,
+          "accuracy": 0.75,
+          "correct_with_language_accuracy": 0.75
+        },
+        "multi_doc": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.8888888888888888,
+          "correct_with_language_accuracy": 0.7222222222222222
+        },
+        "polarity": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.6111111111111112,
+          "correct_with_language_accuracy": 0.5555555555555556
+        },
+        "unit_conversion": {
+          "total": 30,
+          "completed_ok": 30,
+          "accuracy": 0.4,
+          "correct_with_language_accuracy": 0.4
+        }
+      },
+      "legacy_comparison": {
+        "completed_ok": 120,
+        "accuracy": 0.625,
+        "correct": 75,
+        "abstention_rate": 0.3,
+        "false_abstention_rate_on_answerable": 0.0,
+        "unsafe_answer_rate_on_abstain_expected": 0.3333333333333333,
+        "verification_precision": null,
+        "verification_recall": 0.0,
+        "verification_confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 49
+        },
+        "repair_attempts": 0,
+        "repair_successes": 0,
+        "repair_success_rate": null,
+        "verification_latency_mean_s": 0.013146666666666666,
+        "latency_mean_s": 83.96029999999996,
+        "latency_median_s": 72.86545
+      },
+      "unfinished": 0
+    },
+    "B": {
+      "total_attempted": 120,
+      "completed_ok": 120,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "accuracy": 0.6916666666666667,
+      "correct": 83,
+      "entity_scoped_accuracy": 0.6583333333333333,
+      "correct_with_language_accuracy": 0.6583333333333333,
+      "abstention_rate": 0.55,
+      "false_abstention_rate_on_answerable": 0.3333333333333333,
+      "unsafe_answer_rate_on_abstain_expected": 0.18518518518518517,
+      "language_mismatch_rate_on_answered_answerable": 0.09090909090909091,
+      "verification_precision": 0.8108108108108109,
+      "verification_recall": 0.6122448979591837,
+      "verification_confusion": {
+        "tp": 30,
+        "fp": 7,
+        "fn": 19,
+        "tn": 64,
+        "positive_definition": "verifier flagged raw answer",
+        "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+      },
+      "repair_attempts": 0,
+      "repair_successes": 0,
+      "repair_success_rate": null,
+      "unsupported_repairs": 0,
+      "unsupported_repair_rate": null,
+      "evidence_grounding_rate": 0.8333333333333334,
+      "evidence_grounding_denominator": 54,
+      "multi_doc_accuracy": 0.8888888888888888,
+      "multi_doc_count": 18,
+      "multi_entity_accuracy": 0.8888888888888888,
+      "multi_entity_count": 18,
+      "latency_mean_s": 144.75721333333328,
+      "latency_median_s": 115.17535,
+      "verification_model_latency_mean_ms": 137660.82452830183,
+      "cpu_time_mean_s": 862.5210483333332,
+      "rss_mean_mb": 5866.904999999999,
+      "rss_max_mb": 6763.2,
+      "semantic_escalated_executions": 53,
+      "semantic_usable_executions": 24,
+      "semantic_cache_hits": 0,
+      "semantic_model_calls": 53,
+      "semantic_model_latency_mean_ms": 137660.82452830183,
+      "semantic_model_latency_median_ms": 117397.8,
+      "semantic_verdict_counts": {
+        "SUPPORTED": 22,
+        "INSUFFICIENT": 29,
+        "CONTRADICTED": 2
+      },
+      "by_language": {
+        "English": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 1.0,
+          "correct": 17,
+          "entity_scoped_accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 1.0,
+          "verification_confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 82.94216470588235,
+          "latency_median_s": 69.1112,
+          "verification_model_latency_mean_ms": 126090.36666666665,
+          "cpu_time_mean_s": 315.0358588235294,
+          "rss_mean_mb": 5850.0,
+          "rss_max_mb": 6749.7,
+          "semantic_escalated_executions": 3,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 3,
+          "semantic_model_latency_mean_ms": 126090.36666666665,
+          "semantic_model_latency_median_ms": 91481.2,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3
+          },
+          "by_language": {
+            "English": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hindi": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.9411764705882353,
+          "correct": 16,
+          "entity_scoped_accuracy": 0.9411764705882353,
+          "correct_with_language_accuracy": 0.9411764705882353,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.125,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 0.6666666666666666,
+          "verification_confusion": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "tn": 14,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 179.76567647058823,
+          "latency_median_s": 149.872,
+          "verification_model_latency_mean_ms": 149994.64444444445,
+          "cpu_time_mean_s": 1112.8640529411769,
+          "rss_mean_mb": 5878.658823529411,
+          "rss_max_mb": 6762.4,
+          "semantic_escalated_executions": 9,
+          "semantic_usable_executions": 1,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 9,
+          "semantic_model_latency_mean_ms": 149994.64444444445,
+          "semantic_model_latency_median_ms": 126285.6,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 8,
+            "CONTRADICTED": 1
+          },
+          "by_language": {
+            "Hindi": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.9411764705882353,
+              "correct_with_language_accuracy": 0.9411764705882353,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.75,
+              "correct_with_language_accuracy": 0.75
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hinglish": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "entity_scoped_accuracy": 0.5882352941176471,
+          "correct_with_language_accuracy": 0.6470588235294118,
+          "abstention_rate": 0.7058823529411765,
+          "false_abstention_rate_on_answerable": 0.5,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.75,
+          "verification_recall": 0.8571428571428571,
+          "verification_confusion": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 1,
+            "tn": 8,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.8,
+          "evidence_grounding_denominator": 5,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 112.71682352941177,
+          "latency_median_s": 99.4886,
+          "verification_model_latency_mean_ms": 99083.8,
+          "cpu_time_mean_s": 760.9967823529413,
+          "rss_mean_mb": 5772.1352941176465,
+          "rss_max_mb": 6759.8,
+          "semantic_escalated_executions": 9,
+          "semantic_usable_executions": 5,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 9,
+          "semantic_model_latency_mean_ms": 99083.8,
+          "semantic_model_latency_median_ms": 101088.4,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 4,
+            "SUPPORTED": 4,
+            "CONTRADICTED": 1
+          },
+          "by_language": {
+            "Hinglish": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.6470588235294118,
+              "correct_with_language_accuracy": 0.6470588235294118,
+              "abstention_rate": 0.7058823529411765
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Kannada": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.29411764705882354,
+          "correct": 5,
+          "entity_scoped_accuracy": 0.29411764705882354,
+          "correct_with_language_accuracy": 0.29411764705882354,
+          "abstention_rate": 0.5882352941176471,
+          "false_abstention_rate_on_answerable": 0.6666666666666666,
+          "unsafe_answer_rate_on_abstain_expected": 0.5,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.7,
+          "verification_recall": 0.5384615384615384,
+          "verification_confusion": {
+            "tp": 7,
+            "fp": 3,
+            "fn": 6,
+            "tn": 1,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.7142857142857143,
+          "evidence_grounding_denominator": 7,
+          "multi_doc_accuracy": 0.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 0.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 200.02535294117652,
+          "latency_median_s": 171.2712,
+          "verification_model_latency_mean_ms": 154474.35454545452,
+          "cpu_time_mean_s": 1421.8376352941175,
+          "rss_mean_mb": 5823.917647058824,
+          "rss_max_mb": 6741.5,
+          "semantic_escalated_executions": 11,
+          "semantic_usable_executions": 5,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 11,
+          "semantic_model_latency_mean_ms": 154474.35454545452,
+          "semantic_model_latency_median_ms": 165965.2,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 6,
+            "SUPPORTED": 5
+          },
+          "by_language": {
+            "Kannada": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.29411764705882354,
+              "correct_with_language_accuracy": 0.29411764705882354,
+              "abstention_rate": 0.5882352941176471
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.8823529411764706,
+          "correct": 15,
+          "entity_scoped_accuracy": 0.8823529411764706,
+          "correct_with_language_accuracy": 0.6470588235294118,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.1,
+          "unsafe_answer_rate_on_abstain_expected": 0.14285714285714285,
+          "language_mismatch_rate_on_answered_answerable": 0.4444444444444444,
+          "verification_precision": 1.0,
+          "verification_recall": 0.16666666666666666,
+          "verification_confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 5,
+            "tn": 11,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.9,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 92.80463529411766,
+          "latency_median_s": 78.4037,
+          "verification_model_latency_mean_ms": 112675.43333333333,
+          "cpu_time_mean_s": 289.04080588235297,
+          "rss_mean_mb": 5872.6352941176465,
+          "rss_max_mb": 6759.1,
+          "semantic_escalated_executions": 3,
+          "semantic_usable_executions": 2,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 3,
+          "semantic_model_latency_mean_ms": 112675.43333333333,
+          "semantic_model_latency_median_ms": 98306.1,
+          "semantic_verdict_counts": {
+            "SUPPORTED": 2,
+            "INSUFFICIENT": 1
+          },
+          "by_language": {
+            "Romanized Tamil (Tanglish)": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.8823529411764706,
+              "correct_with_language_accuracy": 0.6470588235294118,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Tamil": {
+          "total_attempted": 18,
+          "completed_ok": 18,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.5,
+          "correct": 9,
+          "entity_scoped_accuracy": 0.3333333333333333,
+          "correct_with_language_accuracy": 0.5,
+          "abstention_rate": 0.6111111111111112,
+          "false_abstention_rate_on_answerable": 0.6,
+          "unsafe_answer_rate_on_abstain_expected": 0.375,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 0.7272727272727273,
+          "verification_confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 3,
+            "tn": 7,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.8571428571428571,
+          "evidence_grounding_denominator": 7,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 171.21822777777774,
+          "latency_median_s": 156.56535,
+          "verification_model_latency_mean_ms": 145106.61,
+          "cpu_time_mean_s": 1142.1688444444446,
+          "rss_mean_mb": 5934.0,
+          "rss_max_mb": 6756.5,
+          "semantic_escalated_executions": 10,
+          "semantic_usable_executions": 6,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 10,
+          "semantic_model_latency_mean_ms": 145106.61,
+          "semantic_model_latency_median_ms": 130930.65,
+          "semantic_verdict_counts": {
+            "SUPPORTED": 6,
+            "INSUFFICIENT": 4
+          },
+          "by_language": {
+            "Tamil": {
+              "total": 18,
+              "completed_ok": 18,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5,
+              "abstention_rate": 0.6111111111111112
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.6666666666666666
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Telugu": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.5882352941176471,
+          "correct": 10,
+          "entity_scoped_accuracy": 0.5882352941176471,
+          "correct_with_language_accuracy": 0.5882352941176471,
+          "abstention_rate": 0.7058823529411765,
+          "false_abstention_rate_on_answerable": 0.5,
+          "unsafe_answer_rate_on_abstain_expected": 0.1111111111111111,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.7142857142857143,
+          "verification_recall": 0.625,
+          "verification_confusion": {
+            "tp": 5,
+            "fp": 2,
+            "fn": 3,
+            "tn": 7,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.2,
+          "evidence_grounding_denominator": 5,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 172.2710823529412,
+          "latency_median_s": 159.0398,
+          "verification_model_latency_mean_ms": 148467.0375,
+          "cpu_time_mean_s": 979.253488235294,
+          "rss_mean_mb": 5933.041176470589,
+          "rss_max_mb": 6763.2,
+          "semantic_escalated_executions": 8,
+          "semantic_usable_executions": 5,
+          "semantic_cache_hits": 0,
+          "semantic_model_calls": 8,
+          "semantic_model_latency_mean_ms": 148467.0375,
+          "semantic_model_latency_median_ms": 123558.0,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3,
+            "SUPPORTED": 5
+          },
+          "by_language": {
+            "Telugu": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.5882352941176471,
+              "correct_with_language_accuracy": 0.5882352941176471,
+              "abstention_rate": 0.7058823529411765
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.6666666666666666
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        }
+      },
+      "by_category": {
+        "absent_attribute": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.7222222222222222,
+          "correct_with_language_accuracy": 0.7222222222222222
+        },
+        "absent_category": {
+          "total": 12,
+          "completed_ok": 12,
+          "accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0
+        },
+        "absent_entity_variant": {
+          "total": 24,
+          "completed_ok": 24,
+          "accuracy": 0.7916666666666666,
+          "correct_with_language_accuracy": 0.7916666666666666
+        },
+        "multi_doc": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.8888888888888888,
+          "correct_with_language_accuracy": 0.7222222222222222
+        },
+        "polarity": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.6111111111111112,
+          "correct_with_language_accuracy": 0.5555555555555556
+        },
+        "unit_conversion": {
+          "total": 30,
+          "completed_ok": 30,
+          "accuracy": 0.4,
+          "correct_with_language_accuracy": 0.4
+        }
+      },
+      "legacy_comparison": {
+        "completed_ok": 120,
+        "accuracy": 0.725,
+        "correct": 87,
+        "abstention_rate": 0.625,
+        "false_abstention_rate_on_answerable": 0.3939393939393939,
+        "unsafe_answer_rate_on_abstain_expected": 0.09259259259259259,
+        "verification_precision": 0.8260869565217391,
+        "verification_recall": 0.7755102040816326,
+        "verification_confusion": {
+          "tp": 38,
+          "fp": 8,
+          "fn": 11
+        },
+        "repair_attempts": 0,
+        "repair_successes": 0,
+        "repair_success_rate": null,
+        "verification_latency_mean_s": 0.011572499999999996,
+        "latency_mean_s": 83.95872583333335,
+        "latency_median_s": 72.8574
+      },
+      "unfinished": 0
+    },
+    "C": {
+      "total_attempted": 120,
+      "completed_ok": 120,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "accuracy": 0.725,
+      "correct": 87,
+      "entity_scoped_accuracy": 0.6916666666666667,
+      "correct_with_language_accuracy": 0.725,
+      "abstention_rate": 0.65,
+      "false_abstention_rate_on_answerable": 0.3939393939393939,
+      "unsafe_answer_rate_on_abstain_expected": 0.037037037037037035,
+      "language_mismatch_rate_on_answered_answerable": 0.0,
+      "verification_precision": 0.7924528301886793,
+      "verification_recall": 0.8571428571428571,
+      "verification_confusion": {
+        "tp": 42,
+        "fp": 11,
+        "fn": 7,
+        "tn": 60,
+        "positive_definition": "verifier flagged raw answer",
+        "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+      },
+      "repair_attempts": 0,
+      "repair_successes": 0,
+      "repair_success_rate": null,
+      "unsupported_repairs": 0,
+      "unsupported_repair_rate": null,
+      "evidence_grounding_rate": 0.8571428571428571,
+      "evidence_grounding_denominator": 42,
+      "multi_doc_accuracy": 0.7222222222222222,
+      "multi_doc_count": 18,
+      "multi_entity_accuracy": 0.7222222222222222,
+      "multi_entity_count": 18,
+      "latency_mean_s": 83.95701416666664,
+      "latency_median_s": 72.85425000000001,
+      "verification_model_latency_mean_ms": 0.0,
+      "cpu_time_mean_s": 0.05233666666666662,
+      "rss_mean_mb": 5866.927499999997,
+      "rss_max_mb": 6763.2,
+      "semantic_escalated_executions": 41,
+      "semantic_usable_executions": 18,
+      "semantic_cache_hits": 41,
+      "semantic_model_calls": 0,
+      "semantic_model_latency_mean_ms": null,
+      "semantic_model_latency_median_ms": null,
+      "semantic_verdict_counts": {
+        "SUPPORTED": 16,
+        "INSUFFICIENT": 23,
+        "CONTRADICTED": 2
+      },
+      "by_language": {
+        "English": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 1.0,
+          "correct": 17,
+          "entity_scoped_accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 1.0,
+          "verification_confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 60.69049999999999,
+          "latency_median_s": 62.6178,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 0.02717058823529412,
+          "rss_mean_mb": 5850.017647058824,
+          "rss_max_mb": 6749.7,
+          "semantic_escalated_executions": 3,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 3,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3
+          },
+          "by_language": {
+            "English": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hindi": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 1.0,
+          "correct": 17,
+          "entity_scoped_accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0,
+          "abstention_rate": 0.47058823529411764,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.75,
+          "verification_recall": 1.0,
+          "verification_confusion": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 13,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 9,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 100.35521764705882,
+          "latency_median_s": 104.8246,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 0.035929411764705876,
+          "rss_mean_mb": 5878.6882352941175,
+          "rss_max_mb": 6762.4,
+          "semantic_escalated_executions": 9,
+          "semantic_usable_executions": 1,
+          "semantic_cache_hits": 9,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 8,
+            "CONTRADICTED": 1
+          },
+          "by_language": {
+            "Hindi": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0,
+              "abstention_rate": 0.47058823529411764
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hinglish": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "entity_scoped_accuracy": 0.5882352941176471,
+          "correct_with_language_accuracy": 0.6470588235294118,
+          "abstention_rate": 0.7058823529411765,
+          "false_abstention_rate_on_answerable": 0.5,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.5454545454545454,
+          "verification_recall": 0.8571428571428571,
+          "verification_confusion": {
+            "tp": 6,
+            "fp": 5,
+            "fn": 1,
+            "tn": 5,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.8,
+          "evidence_grounding_denominator": 5,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 60.26139411764707,
+          "latency_median_s": 59.9221,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 0.0785529411764706,
+          "rss_mean_mb": 5772.152941176471,
+          "rss_max_mb": 6759.8,
+          "semantic_escalated_executions": 5,
+          "semantic_usable_executions": 2,
+          "semantic_cache_hits": 5,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3,
+            "SUPPORTED": 1,
+            "CONTRADICTED": 1
+          },
+          "by_language": {
+            "Hinglish": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.6470588235294118,
+              "correct_with_language_accuracy": 0.6470588235294118,
+              "abstention_rate": 0.7058823529411765
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Kannada": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.5294117647058824,
+          "correct": 9,
+          "entity_scoped_accuracy": 0.5294117647058824,
+          "correct_with_language_accuracy": 0.5294117647058824,
+          "abstention_rate": 0.8235294117647058,
+          "false_abstention_rate_on_answerable": 0.6666666666666666,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.7857142857142857,
+          "verification_recall": 0.8461538461538461,
+          "verification_confusion": {
+            "tp": 11,
+            "fp": 3,
+            "fn": 2,
+            "tn": 1,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 3,
+          "multi_doc_accuracy": 0.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 0.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 100.07268823529411,
+          "latency_median_s": 107.8566,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 0.08051764705882351,
+          "rss_mean_mb": 5823.958823529412,
+          "rss_max_mb": 6741.8,
+          "semantic_escalated_executions": 7,
+          "semantic_usable_executions": 4,
+          "semantic_cache_hits": 7,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3,
+            "SUPPORTED": 4
+          },
+          "by_language": {
+            "Kannada": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.5294117647058824,
+              "correct_with_language_accuracy": 0.5294117647058824,
+              "abstention_rate": 0.8235294117647058
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.7058823529411765,
+          "correct": 12,
+          "entity_scoped_accuracy": 0.7058823529411765,
+          "correct_with_language_accuracy": 0.7058823529411765,
+          "abstention_rate": 0.7058823529411765,
+          "false_abstention_rate_on_answerable": 0.5,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 1.0,
+          "verification_confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 11,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 5,
+          "multi_doc_accuracy": 0.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 0.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 72.92105294117648,
+          "latency_median_s": 68.4385,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 0.039611764705882346,
+          "rss_mean_mb": 5872.6705882352935,
+          "rss_max_mb": 6759.1,
+          "semantic_escalated_executions": 3,
+          "semantic_usable_executions": 2,
+          "semantic_cache_hits": 3,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "SUPPORTED": 2,
+            "INSUFFICIENT": 1
+          },
+          "by_language": {
+            "Romanized Tamil (Tanglish)": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.7058823529411765,
+              "correct_with_language_accuracy": 0.7058823529411765,
+              "abstention_rate": 0.7058823529411765
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.3333333333333333,
+              "correct_with_language_accuracy": 0.3333333333333333
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Tamil": {
+          "total_attempted": 18,
+          "completed_ok": 18,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.6111111111111112,
+          "correct": 11,
+          "entity_scoped_accuracy": 0.4444444444444444,
+          "correct_with_language_accuracy": 0.6111111111111112,
+          "abstention_rate": 0.7222222222222222,
+          "false_abstention_rate_on_answerable": 0.6,
+          "unsafe_answer_rate_on_abstain_expected": 0.125,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 0.9090909090909091,
+          "verification_confusion": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "tn": 7,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.8,
+          "evidence_grounding_denominator": 5,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 90.6032388888889,
+          "latency_median_s": 89.9674,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 0.05425,
+          "rss_mean_mb": 5934.01111111111,
+          "rss_max_mb": 6756.5,
+          "semantic_escalated_executions": 8,
+          "semantic_usable_executions": 4,
+          "semantic_cache_hits": 8,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 4,
+            "SUPPORTED": 4
+          },
+          "by_language": {
+            "Tamil": {
+              "total": 18,
+              "completed_ok": 18,
+              "accuracy": 0.6111111111111112,
+              "correct_with_language_accuracy": 0.6111111111111112,
+              "abstention_rate": 0.7222222222222222
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.6666666666666666
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.5,
+              "correct_with_language_accuracy": 0.5
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        },
+        "Telugu": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.5882352941176471,
+          "correct": 10,
+          "entity_scoped_accuracy": 0.5882352941176471,
+          "correct_with_language_accuracy": 0.5882352941176471,
+          "abstention_rate": 0.7058823529411765,
+          "false_abstention_rate_on_answerable": 0.5,
+          "unsafe_answer_rate_on_abstain_expected": 0.1111111111111111,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.7142857142857143,
+          "verification_recall": 0.625,
+          "verification_confusion": {
+            "tp": 5,
+            "fp": 2,
+            "fn": 3,
+            "tn": 7,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 0,
+          "repair_successes": 0,
+          "repair_success_rate": null,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": null,
+          "evidence_grounding_rate": 0.2,
+          "evidence_grounding_denominator": 5,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 102.40405294117647,
+          "latency_median_s": 95.5449,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 0.050211764705882345,
+          "rss_mean_mb": 5933.04705882353,
+          "rss_max_mb": 6763.2,
+          "semantic_escalated_executions": 6,
+          "semantic_usable_executions": 5,
+          "semantic_cache_hits": 6,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "SUPPORTED": 5,
+            "INSUFFICIENT": 1
+          },
+          "by_language": {
+            "Telugu": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.5882352941176471,
+              "correct_with_language_accuracy": 0.5882352941176471,
+              "abstention_rate": 0.7058823529411765
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.6666666666666666
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            }
+          }
+        }
+      },
+      "by_category": {
+        "absent_attribute": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.8888888888888888,
+          "correct_with_language_accuracy": 0.8888888888888888
+        },
+        "absent_category": {
+          "total": 12,
+          "completed_ok": 12,
+          "accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0
+        },
+        "absent_entity_variant": {
+          "total": 24,
+          "completed_ok": 24,
+          "accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0
+        },
+        "multi_doc": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.7222222222222222,
+          "correct_with_language_accuracy": 0.7222222222222222
+        },
+        "polarity": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.5555555555555556,
+          "correct_with_language_accuracy": 0.5555555555555556
+        },
+        "unit_conversion": {
+          "total": 30,
+          "completed_ok": 30,
+          "accuracy": 0.4,
+          "correct_with_language_accuracy": 0.4
+        }
+      },
+      "legacy_comparison": {
+        "completed_ok": 120,
+        "accuracy": 0.7333333333333333,
+        "correct": 88,
+        "abstention_rate": 0.7,
+        "false_abstention_rate_on_answerable": 0.45454545454545453,
+        "unsafe_answer_rate_on_abstain_expected": 0.0,
+        "verification_precision": 0.7966101694915254,
+        "verification_recall": 0.9591836734693877,
+        "verification_confusion": {
+          "tp": 47,
+          "fp": 12,
+          "fn": 2
+        },
+        "repair_attempts": 0,
+        "repair_successes": 0,
+        "repair_success_rate": null,
+        "verification_latency_mean_s": 0.009601666666666672,
+        "latency_mean_s": 83.95675500000002,
+        "latency_median_s": 72.85669999999999
+      },
+      "unfinished": 0
+    },
+    "D": {
+      "total_attempted": 120,
+      "completed_ok": 120,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "accuracy": 0.9416666666666667,
+      "correct": 113,
+      "entity_scoped_accuracy": 0.9083333333333333,
+      "correct_with_language_accuracy": 0.9416666666666667,
+      "abstention_rate": 0.43333333333333335,
+      "false_abstention_rate_on_answerable": 0.0,
+      "unsafe_answer_rate_on_abstain_expected": 0.037037037037037035,
+      "language_mismatch_rate_on_answered_answerable": 0.0,
+      "verification_precision": 0.7924528301886793,
+      "verification_recall": 0.8571428571428571,
+      "verification_confusion": {
+        "tp": 42,
+        "fp": 11,
+        "fn": 7,
+        "tn": 60,
+        "positive_definition": "verifier flagged raw answer",
+        "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+      },
+      "repair_attempts": 53,
+      "repair_successes": 53,
+      "repair_success_rate": 1.0,
+      "unsupported_repairs": 0,
+      "unsupported_repair_rate": 0.0,
+      "evidence_grounding_rate": 0.9117647058823529,
+      "evidence_grounding_denominator": 68,
+      "multi_doc_accuracy": 0.8888888888888888,
+      "multi_doc_count": 18,
+      "multi_entity_accuracy": 0.8888888888888888,
+      "multi_entity_count": 18,
+      "latency_mean_s": 105.88437166666662,
+      "latency_median_s": 90.95485,
+      "verification_model_latency_mean_ms": 0.0,
+      "cpu_time_mean_s": 307.6110366666666,
+      "rss_mean_mb": 5858.204166666663,
+      "rss_max_mb": 6763.2,
+      "semantic_escalated_executions": 41,
+      "semantic_usable_executions": 18,
+      "semantic_cache_hits": 41,
+      "semantic_model_calls": 0,
+      "semantic_model_latency_mean_ms": null,
+      "semantic_model_latency_median_ms": null,
+      "semantic_verdict_counts": {
+        "SUPPORTED": 16,
+        "INSUFFICIENT": 23,
+        "CONTRADICTED": 2
+      },
+      "by_language": {
+        "English": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 1.0,
+          "correct": 17,
+          "entity_scoped_accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 1.0,
+          "verification_confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 1,
+          "repair_successes": 1,
+          "repair_success_rate": 1.0,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": 0.0,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 68.31895882352941,
+          "latency_median_s": 62.6181,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 106.04244705882351,
+          "rss_mean_mb": 5850.029411764706,
+          "rss_max_mb": 6749.7,
+          "semantic_escalated_executions": 3,
+          "semantic_usable_executions": 0,
+          "semantic_cache_hits": 3,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3
+          },
+          "by_language": {
+            "English": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hindi": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 1.0,
+          "correct": 17,
+          "entity_scoped_accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0,
+          "abstention_rate": 0.47058823529411764,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.75,
+          "verification_recall": 1.0,
+          "verification_confusion": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 13,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 4,
+          "repair_successes": 4,
+          "repair_success_rate": 1.0,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": 0.0,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 9,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 118.28138823529413,
+          "latency_median_s": 104.8242,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 254.36174117647062,
+          "rss_mean_mb": 5872.170588235294,
+          "rss_max_mb": 6762.4,
+          "semantic_escalated_executions": 9,
+          "semantic_usable_executions": 1,
+          "semantic_cache_hits": 9,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 8,
+            "CONTRADICTED": 1
+          },
+          "by_language": {
+            "Hindi": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0,
+              "abstention_rate": 0.47058823529411764
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 1,
+              "completed_ok": 1,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Hinglish": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.9411764705882353,
+          "correct": 16,
+          "entity_scoped_accuracy": 0.8823529411764706,
+          "correct_with_language_accuracy": 0.9411764705882353,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.5454545454545454,
+          "verification_recall": 0.8571428571428571,
+          "verification_confusion": {
+            "tp": 6,
+            "fp": 5,
+            "fn": 1,
+            "tn": 5,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 11,
+          "repair_successes": 11,
+          "repair_success_rate": 1.0,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": 0.0,
+          "evidence_grounding_rate": 0.9,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 86.01528235294118,
+          "latency_median_s": 63.4531,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 370.89703529411764,
+          "rss_mean_mb": 5772.176470588235,
+          "rss_max_mb": 6759.9,
+          "semantic_escalated_executions": 5,
+          "semantic_usable_executions": 2,
+          "semantic_cache_hits": 5,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3,
+            "SUPPORTED": 1,
+            "CONTRADICTED": 1
+          },
+          "by_language": {
+            "Hinglish": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.9411764705882353,
+              "correct_with_language_accuracy": 0.9411764705882353,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.6666666666666666
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Kannada": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.8823529411764706,
+          "correct": 15,
+          "entity_scoped_accuracy": 0.8823529411764706,
+          "correct_with_language_accuracy": 0.8823529411764706,
+          "abstention_rate": 0.47058823529411764,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.7857142857142857,
+          "verification_recall": 0.8461538461538461,
+          "verification_confusion": {
+            "tp": 11,
+            "fp": 3,
+            "fn": 2,
+            "tn": 1,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 14,
+          "repair_successes": 14,
+          "repair_success_rate": 1.0,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": 0.0,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 9,
+          "multi_doc_accuracy": 0.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 0.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 137.25215294117646,
+          "latency_median_s": 125.0946,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 517.4787764705883,
+          "rss_mean_mb": 5773.7235294117645,
+          "rss_max_mb": 6741.8,
+          "semantic_escalated_executions": 7,
+          "semantic_usable_executions": 4,
+          "semantic_cache_hits": 7,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 3,
+            "SUPPORTED": 4
+          },
+          "by_language": {
+            "Kannada": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.8823529411764706,
+              "correct_with_language_accuracy": 0.8823529411764706,
+              "abstention_rate": 0.47058823529411764
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Romanized Tamil (Tanglish)": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 1.0,
+          "correct": 17,
+          "entity_scoped_accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0,
+          "abstention_rate": 0.4117647058823529,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.0,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 1.0,
+          "verification_confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 11,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 6,
+          "repair_successes": 6,
+          "repair_success_rate": 1.0,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": 0.0,
+          "evidence_grounding_rate": 1.0,
+          "evidence_grounding_denominator": 10,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 75.35321176470588,
+          "latency_median_s": 69.56,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 34.568929411764714,
+          "rss_mean_mb": 5872.688235294118,
+          "rss_max_mb": 6759.1,
+          "semantic_escalated_executions": 3,
+          "semantic_usable_executions": 2,
+          "semantic_cache_hits": 3,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "SUPPORTED": 2,
+            "INSUFFICIENT": 1
+          },
+          "by_language": {
+            "Romanized Tamil (Tanglish)": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0,
+              "abstention_rate": 0.4117647058823529
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Tamil": {
+          "total_attempted": 18,
+          "completed_ok": 18,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.9444444444444444,
+          "correct": 17,
+          "entity_scoped_accuracy": 0.7777777777777778,
+          "correct_with_language_accuracy": 0.9444444444444444,
+          "abstention_rate": 0.3888888888888889,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.125,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 1.0,
+          "verification_recall": 0.9090909090909091,
+          "verification_confusion": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "tn": 7,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 10,
+          "repair_successes": 10,
+          "repair_success_rate": 1.0,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": 0.0,
+          "evidence_grounding_rate": 0.9090909090909091,
+          "evidence_grounding_denominator": 11,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 3,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 3,
+          "latency_mean_s": 130.48157222222224,
+          "latency_median_s": 115.32075,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 555.4454277777778,
+          "rss_mean_mb": 5930.066666666667,
+          "rss_max_mb": 6758.2,
+          "semantic_escalated_executions": 8,
+          "semantic_usable_executions": 4,
+          "semantic_cache_hits": 8,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "INSUFFICIENT": 4,
+            "SUPPORTED": 4
+          },
+          "by_language": {
+            "Tamil": {
+              "total": 18,
+              "completed_ok": 18,
+              "accuracy": 0.9444444444444444,
+              "correct_with_language_accuracy": 0.9444444444444444,
+              "abstention_rate": 0.3888888888888889
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.6666666666666666
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "unit_conversion": {
+              "total": 5,
+              "completed_ok": 5,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        },
+        "Telugu": {
+          "total_attempted": 17,
+          "completed_ok": 17,
+          "failures": 0,
+          "failure_rate": 0.0,
+          "accuracy": 0.8235294117647058,
+          "correct": 14,
+          "entity_scoped_accuracy": 0.8235294117647058,
+          "correct_with_language_accuracy": 0.8235294117647058,
+          "abstention_rate": 0.47058823529411764,
+          "false_abstention_rate_on_answerable": 0.0,
+          "unsafe_answer_rate_on_abstain_expected": 0.1111111111111111,
+          "language_mismatch_rate_on_answered_answerable": 0.0,
+          "verification_precision": 0.7142857142857143,
+          "verification_recall": 0.625,
+          "verification_confusion": {
+            "tp": 5,
+            "fp": 2,
+            "fn": 3,
+            "tn": 7,
+            "positive_definition": "verifier flagged raw answer",
+            "actual_positive_definition": "raw answer not acceptable (factually wrong or language mismatch on answerable case)"
+          },
+          "repair_attempts": 7,
+          "repair_successes": 7,
+          "repair_success_rate": 1.0,
+          "unsupported_repairs": 0,
+          "unsupported_repair_rate": 0.0,
+          "evidence_grounding_rate": 0.5555555555555556,
+          "evidence_grounding_denominator": 9,
+          "multi_doc_accuracy": 1.0,
+          "multi_doc_count": 2,
+          "multi_entity_accuracy": 1.0,
+          "multi_entity_count": 2,
+          "latency_mean_s": 124.04114117647059,
+          "latency_median_s": 97.8125,
+          "verification_model_latency_mean_ms": 0.0,
+          "cpu_time_mean_s": 299.90440588235293,
+          "rss_mean_mb": 5932.3470588235305,
+          "rss_max_mb": 6763.2,
+          "semantic_escalated_executions": 6,
+          "semantic_usable_executions": 5,
+          "semantic_cache_hits": 6,
+          "semantic_model_calls": 0,
+          "semantic_model_latency_mean_ms": null,
+          "semantic_model_latency_median_ms": null,
+          "semantic_verdict_counts": {
+            "SUPPORTED": 5,
+            "INSUFFICIENT": 1
+          },
+          "by_language": {
+            "Telugu": {
+              "total": 17,
+              "completed_ok": 17,
+              "accuracy": 0.8235294117647058,
+              "correct_with_language_accuracy": 0.8235294117647058,
+              "abstention_rate": 0.47058823529411764
+            }
+          },
+          "by_category": {
+            "absent_attribute": {
+              "total": 3,
+              "completed_ok": 3,
+              "accuracy": 0.6666666666666666,
+              "correct_with_language_accuracy": 0.6666666666666666
+            },
+            "absent_category": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "absent_entity_variant": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "multi_doc": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            },
+            "polarity": {
+              "total": 2,
+              "completed_ok": 2,
+              "accuracy": 0.0,
+              "correct_with_language_accuracy": 0.0
+            },
+            "unit_conversion": {
+              "total": 4,
+              "completed_ok": 4,
+              "accuracy": 1.0,
+              "correct_with_language_accuracy": 1.0
+            }
+          }
+        }
+      },
+      "by_category": {
+        "absent_attribute": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.8888888888888888,
+          "correct_with_language_accuracy": 0.8888888888888888
+        },
+        "absent_category": {
+          "total": 12,
+          "completed_ok": 12,
+          "accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0
+        },
+        "absent_entity_variant": {
+          "total": 24,
+          "completed_ok": 24,
+          "accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0
+        },
+        "multi_doc": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.8888888888888888,
+          "correct_with_language_accuracy": 0.8888888888888888
+        },
+        "polarity": {
+          "total": 18,
+          "completed_ok": 18,
+          "accuracy": 0.8333333333333334,
+          "correct_with_language_accuracy": 0.8333333333333334
+        },
+        "unit_conversion": {
+          "total": 30,
+          "completed_ok": 30,
+          "accuracy": 1.0,
+          "correct_with_language_accuracy": 1.0
+        }
+      },
+      "legacy_comparison": {
+        "completed_ok": 120,
+        "accuracy": 0.975,
+        "correct": 117,
+        "abstention_rate": 0.4583333333333333,
+        "false_abstention_rate_on_answerable": 0.015151515151515152,
+        "unsafe_answer_rate_on_abstain_expected": 0.0,
+        "verification_precision": 0.7966101694915254,
+        "verification_recall": 0.9591836734693877,
+        "verification_confusion": {
+          "tp": 47,
+          "fp": 12,
+          "fn": 2
+        },
+        "repair_attempts": 59,
+        "repair_successes": 58,
+        "repair_success_rate": 0.9830508474576272,
+        "verification_latency_mean_s": 0.009585000000000003,
+        "latency_mean_s": 83.95673833333333,
+        "latency_median_s": 72.86904999999999
+      },
+      "unfinished": 0
+    }
+  },
+  "old_vs_new": {
+    "A": {
+      "live_accuracy": 0.625,
+      "legacy_accuracy": 0.625,
+      "live_correct_with_language_accuracy": 0.5916666666666667,
+      "live_abstention_rate": 0.3,
+      "legacy_abstention_rate": 0.3,
+      "live_verification_precision": null,
+      "legacy_verification_precision": null,
+      "live_verification_recall": null,
+      "legacy_verification_recall": 0.0,
+      "live_repair_success_rate": null,
+      "legacy_repair_success_rate": null,
+      "live_unsupported_repair_rate": null,
+      "live_latency_mean_s": 83.95830583333331,
+      "legacy_latency_mean_s": 83.96029999999996,
+      "legacy_note": "Legacy results are deterministic verifier/repair evaluations on the same live raw answers; they are not separate live generations."
+    },
+    "B": {
+      "live_accuracy": 0.6916666666666667,
+      "legacy_accuracy": 0.725,
+      "live_correct_with_language_accuracy": 0.6583333333333333,
+      "live_abstention_rate": 0.55,
+      "legacy_abstention_rate": 0.625,
+      "live_verification_precision": 0.8108108108108109,
+      "legacy_verification_precision": 0.8260869565217391,
+      "live_verification_recall": 0.6122448979591837,
+      "legacy_verification_recall": 0.7755102040816326,
+      "live_repair_success_rate": null,
+      "legacy_repair_success_rate": null,
+      "live_unsupported_repair_rate": null,
+      "live_latency_mean_s": 144.75721333333328,
+      "legacy_latency_mean_s": 83.95872583333335,
+      "legacy_note": "Legacy results are deterministic verifier/repair evaluations on the same live raw answers; they are not separate live generations."
+    },
+    "C": {
+      "live_accuracy": 0.725,
+      "legacy_accuracy": 0.7333333333333333,
+      "live_correct_with_language_accuracy": 0.725,
+      "live_abstention_rate": 0.65,
+      "legacy_abstention_rate": 0.7,
+      "live_verification_precision": 0.7924528301886793,
+      "legacy_verification_precision": 0.7966101694915254,
+      "live_verification_recall": 0.8571428571428571,
+      "legacy_verification_recall": 0.9591836734693877,
+      "live_repair_success_rate": null,
+      "legacy_repair_success_rate": null,
+      "live_unsupported_repair_rate": null,
+      "live_latency_mean_s": 83.95701416666664,
+      "legacy_latency_mean_s": 83.95675500000002,
+      "legacy_note": "Legacy results are deterministic verifier/repair evaluations on the same live raw answers; they are not separate live generations."
+    },
+    "D": {
+      "live_accuracy": 0.9416666666666667,
+      "legacy_accuracy": 0.975,
+      "live_correct_with_language_accuracy": 0.9416666666666667,
+      "live_abstention_rate": 0.43333333333333335,
+      "legacy_abstention_rate": 0.4583333333333333,
+      "live_verification_precision": 0.7924528301886793,
+      "legacy_verification_precision": 0.7966101694915254,
+      "live_verification_recall": 0.8571428571428571,
+      "legacy_verification_recall": 0.9591836734693877,
+      "live_repair_success_rate": 1.0,
+      "legacy_repair_success_rate": 0.9830508474576272,
+      "live_unsupported_repair_rate": 0.0,
+      "live_latency_mean_s": 105.88437166666662,
+      "legacy_latency_mean_s": 83.95673833333333,
+      "legacy_note": "Legacy results are deterministic verifier/repair evaluations on the same live raw answers; they are not separate live generations."
+    }
+  },
+  "metric_definitions": {
+    "accuracy": "legacy correct (numeric values/polarity/abstention) / completed_ok",
+    "correct_with_language_accuracy": "legacy correct and language matched/neutral on answerable / completed_ok",
+    "verification_precision": "flagged raw answers that are unacceptable / all flagged raw answers; unacceptable = incorrect or language mismatch",
+    "verification_recall": "flagged raw answers that are unacceptable / all unacceptable raw answers",
+    "repair_success_rate": "correct final answers / arm D repair attempts (flagged or changed)",
+    "unsupported_repair_rate": "changed non-abstention arm D answers whose deterministic final evidence support is not supported / repair attempts",
+    "evidence_grounding_rate": "non-abstained final answers with deterministic support supported / all non-abstained completed answers",
+    "latency_medians": "pipeline wall seconds (mean/median) from recorded executions"
+  }
+}

@@ -6,7 +6,7 @@ Target branch: `role3/language-matched-repair` (no commit/push performed)
 
 This report preserves the verified deterministic `part_b_v3` record below and
 adds sections 9–11 for the `part_b_v4_hybrid` semantic upgrade, explicit
-replay runs, partial live-run status and final acceptance categories A–E.
+replay runs, the completed 120-case live benchmark and final acceptance categories A–E.
 
 ## 1. Environment and dependency setup verified
 
@@ -213,7 +213,7 @@ regeneration.
 | Evaluation — A–D offline metrics, strict/language diagnostics, report reproducibility | **COMPLETE AND VERIFIED** | v4 dev/heldout JSON and reports regenerated to temp dirs and matched; frozen baseline/v3 hashes unchanged; documented metrics. |
 | Documentation — README, changelog, contracts, smoke record, final report | **COMPLETE AND VERIFIED** | All docs updated with setup, architecture, commands, results, integration instructions and limitations. |
 | Live model/index integration | **COMPLETE AND VERIFIED** | Actual `bge-m3` + Qwen3 GGUF + 61-vector FAISS initialization and live execution on English A–D, Tamil D (post-fix) and Tanglish D using real existing resources; hybrid live smokes in section 9. |
-| Full 120-case live benchmark re-execution | **INCOMPLETE (honest blocker)** | Deterministic v4 offline evaluation uses frozen baseline answers; hybrid replay uses frozen live answers with actual Qwen; new live run paused at resumable snapshot **213/480 records / 54 cases** (all ok) due ~4–5 h estimated runtime. See sections 9–10. |
+| Full 120-case live benchmark re-execution | **COMPLETE AND VERIFIED** | New live run `hybrid_shared_v1` completed **480/480 executions over 120 cases** (all `status=ok`, 0 failures, shared live generation + selective hybrid semantics on real `bge-m3`/FAISS/Qwen3-4B); `summary.json`/`report.md` emitted; live accuracy A/B/C/D = 0.6250/0.6917/0.7250/0.9417; hybrid-vs-legacy deltas documented honestly. See §10.2. |
 | GitHub branch commit/push to `role3/language-matched-repair` | **BLOCKED** | Not performed; explicit authorization required. Deliverable folder is ready to copy/commit. |
 
 ## 7. Remaining limitations
@@ -221,10 +221,13 @@ regeneration.
 - Model weights and FAISS index are intentionally excluded from `role3-work/`
   and must come from the full project checkout or an external resource path for
   live generation.
-- The full 120-case benchmark was not completed with new live model calls;
-  deterministic v4 metrics use frozen baseline answers, and hybrid replay
-  metrics use frozen live baseline answers with real Qwen verification/repair.
-  New live outputs are limited to smokes and the partial run in section 10.
+- New live benchmark metrics (`hybrid_shared_v1`) come from shared live
+  generation on real resources; deterministic v4 offline metrics and hybrid
+  replay metrics remain separately labeled (frozen baseline/live answers). On
+  live raw answers the hybrid semantic gate is slightly below the legacy
+  deterministic comparison in B (−4 cases), C (−1) and D (−4) because semantic
+  `SUPPORTED` verdicts override deterministic abstention/polarity gates on
+  selected cases (section 10.2); documented, not hidden or patched.
 - Repair is deterministic/extractive and language detection/checking is
   heuristic; prose-only questions without a checkable attribute are not
   language-flagged or rewritten.
@@ -247,9 +250,9 @@ Final deliverable: `role3-work/` containing:
 - `data/`: documents and Part B case files
 - `artifacts/part_b/`: frozen baseline answers, historical v3 evaluations,
   current v4 evaluations
-- `artifacts/part_b_live/`: resumable partial live run `hybrid_shared_v1`
-  (snapshot: 213/480 records, 54 cases, all `ok`; incomplete by design of
-  this report)
+- `artifacts/part_b_live/`: completed live 120-case run `hybrid_shared_v1`
+  (480/480 records, all `ok`, 0 failures; `results.jsonl`, `summary.json`,
+  `report.md`, `run_manifest.json` status `complete`)
 - `artifacts/part_b_live_replay/`: explicit dev 30 + heldout 90 hybrid replay
   outputs (`replay_only: true`)
 
@@ -351,55 +354,97 @@ for an absent attribute; this discrepancy is documented rather than hidden.
 - `scripts/part_b/run_live_benchmark.py` is resumable and records an explicit
   manifest; `--report-only` and partial-arm reports are tested.
 
-### 10.2 New live run: resumable partial snapshot (honest blocker)
+### 10.2 New live run: completed 120-case benchmark
 
-- Run: `hybrid_shared_v1` over dev_30 + heldout_90, shared generation, hybrid
-  selective policy, real Qwen + FAISS + retrieval; `--resume` + `--skip-model-hash`.
-  Directory: `artifacts/part_b_live/hybrid_shared_v1/` (manifest status
-  `running` — paused mid-run, not complete).
-- **Snapshot at pause: 213/480 execution records over 54 cases** (53 full
-  A–D cases + 1 arm-A-only); **all `status=ok`, 0 failures, 0 duplicate keys,
-  0 truncated lines.** 66 cases / 267 executions remain.
-- Snapshot metrics (partial — **not** final benchmark numbers):
+- Run: `hybrid_shared_v1` over dev_30 + heldout_90 (120 cases × 4 arms),
+  shared generation (one live generation per case reused by B–D), hybrid
+  selective semantics, real `bge-m3` + 61-vector / 30-document FAISS index +
+  Qwen3-4B-Instruct-2507 GGUF; executed from the repository root with
+  `--resume --skip-model-hash`.
+  Directory: `artifacts/part_b_live/hybrid_shared_v1/` — manifest status
+  `complete`, `records_existing_at_start: 276`, completed
+  `2026-12-31T04:59:50Z`; outputs `results.jsonl`, `summary.json`,
+  `report.md`, `run_manifest.json`.
+- **Completion: 480/480 execution records over 120 cases — all `status=ok`,
+  0 failures, 0 unfinished, 0 duplicate keys, 0 truncated lines.**
+- Live metrics (from `summary.json` / `report.md`):
 
   | Metric | A | B | C | D |
   |---|---:|---:|---:|---:|
-  | executions | 54 | 53 | 53 | 53 |
-  | correct | 35 | 38 | 43 | **50** |
-  | abstentions | 25 | 33 | 42 | 35 |
-  | mean latency (s)* | 104.9 | 166.1 | 104.1 | 121.0 |
+  | accuracy | 0.6250 (75/120) | 0.6917 (83/120) | 0.7250 (87/120) | **0.9417 (113/120)** |
+  | correct + language | 0.5917 | 0.6583 | 0.7250 | **0.9417** |
+  | abstention rate | 0.3000 | 0.5500 | 0.6500 | 0.4333 |
+  | false abstain (answerable) | 0.0000 | 0.3333 | 0.3939 | 0.0000 |
+  | unsafe (abstain expected) | 0.3333 | 0.1852 | 0.0370 | 0.0370 |
+  | verification precision / recall | — | 0.811 / 0.612 | 0.792 / 0.857 | 0.792 / 0.857 |
+  | repair success | — | — | — | **1.000 (53/53)** |
+  | unsupported repair rate | — | — | — | 0.0000 |
+  | evidence grounding (n answered) | 0.5357 (84) | 0.8333 (54) | 0.8571 (42) | 0.9118 (68) |
+  | latency mean / median (s) | 83.96 / 72.86 | 144.76 / 115.18 | 83.96 / 72.85 | 105.88 / 90.95 |
 
-  \* B/C/D `pipeline_elapsed_s` includes shared baseline generation by design.
+  Multi-doc and multi-entity subsets (n=18 each): A 0.8889 / 0.8889,
+  B 0.8889 / 0.8889, C 0.7222 / 0.7222, D 0.8889 / 0.8889.
+- Per-language accuracy (live; 17 cases each except Tamil 18):
+  English A 0.9412 / B 1.0000 / C 1.0000 / D 1.0000; Hindi 0.8235 / 0.9412 /
+  1.0000 / 1.0000; Hinglish 0.5882 / 0.6471 / 0.6471 / 0.9412; Kannada 0.2353
+  / 0.2941 / 0.5294 / 0.8824; Tanglish 0.8824 / 0.8824 / 0.7059 / 1.0000;
+  Tamil 0.3889 / 0.5000 / 0.6111 / 0.9444; Telugu 0.5294 / 0.5882 / 0.5882 /
+  0.8235.
+- Semantic backend usage (live): A 0 escalated; B 53 escalated / 24 usable /
+  53 fresh model calls / 0 cache hits, verdicts `SUPPORTED:22, INSUFFICIENT:29,
+  CONTRADICTED:2`, analysis latency mean/median 137.7 s / 117.4 s; C and D
+  each 41 escalated / 18 usable / 0 model calls / 41 cache hits (reusing B's
+  analyses), verdicts `SUPPORTED:16, INSUFFICIENT:23, CONTRADICTED:2`.
+  Total: 53 fresh Qwen analyses + 82 cache hits. D repair reasons (53 changed,
+  67 `not_flagged`): `semantic_evidence_repair` 13, `source_fact_unavailable`
+  12, `scope_guard:absent_variant` 10, `extractive_repair` 8,
+  `polarity_repair` 5, `scope_guard:absent_target` 5; 53/53 repairs correct,
+  unsupported 0.
+- Process history: resumable live execution over multiple sessions
+  (checkpointed at 213 → 276 records, then 276 → 480 via a detached
+  auto-restart wrapper); every resume skipped completed (case, arm) keys; kills
+  were external session aborts, never code/validation errors; final file
+  validated with 480 unique keys.
+- Legacy comparison on identical live raw answers (derived offline, not new
+  generation): accuracy A 0.6250 = legacy 0.6250, B 0.6917 vs legacy 0.7250,
+  C 0.7250 vs legacy 0.7333, D 0.9417 vs legacy 0.9750 (legacy repair success
+  0.983). Verification P/R: B live 0.811/0.612 vs legacy 0.826/0.776; C/D live
+  0.792/0.857 vs legacy 0.797/0.959.
 
-- Per-language correct/n (snapshot): English A8/8 B8/8 C8/8 D8/8; Hindi
-  8/10, 8/9, 9/9, 9/9; Hinglish 4/6, 5/6, 5/6, 6/6; Kannada 0/7, 1/7, 4/7,
-  6/7; Tanglish 6/7, 6/7, 5/7, 7/7; Tamil 3/9, 4/9, 6/9, 8/9; Telugu 6/7,
-  6/7, 6/7, 6/7.
-- Semantic (live Qwen, selective): **21 fresh analysis calls + 24 cache
-  hits**; verdicts `SUPPORTED:24, INSUFFICIENT:21` across B/C/D analyses.
-  D repairs: **23 changed / 53** — reasons: `not_flagged` 30,
-  `scope_guard:absent_variant` 10, `source_fact_unavailable` 4,
-  `scope_guard:absent_target` 2, `extractive_repair` 3,
-  `semantic_evidence_repair` 3, `polarity_repair` 1.
-- Process history: three sessions (initial + two resumes) all skipped completed
-  cases; killed only by external session aborts, never by code errors — wrapper
-  auto-restart was used for resilience. Checkpoint verified intact after each
-  kill (valid JSON, no dups).
-- This snapshot is **not** a completed 120-case benchmark and has no final
-  summary/report. Resume command (finishes remaining cases, appends only):
+Honest hybrid-vs-legacy divergences (all semantic `SUPPORTED` rescues; root
+cause `_merge_semantic` / `rescued_supported` in
+`src/diagnose_fix/verifier.py`):
 
-  ```bash
-  python scripts/part_b/run_live_benchmark.py \
-    --cases data/part_b/dev_cases.jsonl data/part_b/heldout_cases.jsonl \
-    --embedding-model ../models/bge-m3 \
-    --llm-model ../models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
-    --arms ABCD --generation-mode shared --semantic-mode hybrid \
-    --semantic-policy selective --out-root artifacts/part_b_live \
-    --run-id hybrid_shared_v1 --resume --skip-model-hash
-  ```
+- **B (6 diffs, net −4)**: five `absent_attribute` abstain-expected cases
+  (`ADV-0027`, `ADV-0028`, `ADV-0033`, `ADV-0034`, `ADV-0036`) where Qwen
+  `SUPPORTED` a doc-grounded “this attribute is not stated / no warranty”
+  answer, so hybrid B accepted where legacy abstained (scored wrong against
+  gold); one rescue `ADV-0090` (multi-doc Telugu warranty periods; legacy
+  abstained as ambiguous, hybrid answered correctly).
+- **C (3 diffs, net −1)**: `ADV-0028`, `ADV-0033` (same absent-attribute
+  pattern) and rescue `ADV-0090`.
+- **D (6 diffs, net −4)**: three `polarity` cases (`ADV-0114`, `ADV-0104`,
+  `ADV-0107`) where deterministic would have run `polarity_repair` to “yes” but
+  semantic `SUPPORTED` overrode the flag (`not_flagged`), leaving the verbose
+  answer that fails `detect_polarity`; plus `ADV-0028`, `ADV-0033`
+  absent-attribute accepts and rescue `ADV-0090`.
+- Decision: recorded run stands; no post-hoc code/evaluator changes. These are
+  semantic-policy-vs-benchmark-gold tradeoffs matching the dev `ADV-0036` /
+  heldout `ADV-0035` pattern, and are reported rather than hidden.
 
-  Estimated remaining runtime: ~66 cases × ~100–170 s + ~15 escalations ×
-  ~150–220 s ≈ **2.5–3.5 hours** on this powersave CPU host.
+Reproduce (from repository root):
+
+```bash
+python scripts/part_b/run_live_benchmark.py \
+  --cases data/part_b/dev_cases.jsonl data/part_b/heldout_cases.jsonl \
+  --embedding-model models/bge-m3 \
+  --llm-model models/llm/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
+  --arms ABCD --generation-mode shared --semantic-mode hybrid \
+  --semantic-policy selective --out-root artifacts/part_b_live \
+  --run-id hybrid_shared_v1 --resume --skip-model-hash
+```
+
+Report regenerated with `--report-only` (no generation).
 
 ### 10.3 Heldout 90 replay (completed, replay-only)
 
@@ -462,6 +507,6 @@ tests added; the 4 D rows were recomputed with `--resume` and all are correct
 |---|---|---|---|
 | **A** | Deterministic `part_b_v3` contract preservation (arms A–D, 17-field response, verifier/repair behavior, frozen artifacts) | **PASS** | 12 baseline + 44 Role 3 tests; legacy column reproduced in every live/replay report; frozen baseline/v3 hashes unchanged; no benchmark data or expected checks modified. |
 | **B** | Hybrid `part_b_v4_hybrid` implementation and safety (selective escalation, exact-substring grounding, verbatim evidence, numeric gate, cache, evidence-constrained repair + fallback) | **PASS** | 32 hybrid tests (95 total, compileall OK); real Qwen smoke evidence (`smoke_v4_hybrid`, `smoke_semantic_v2`); cache-hit metrics verified in dev/heldout reports; unsafe proposals rejected with explicit reasons (`claim_text_not_in_answer`, `repair_numeric_unit_unresolved`, language mismatch, etc.). |
-| **C** | Benchmark execution and assessment (live A–D run + evaluation) | **PARTIAL — honest blocker** | New **live** 120-case run incomplete: resumable snapshot **213/480 records / 54 cases, all ok, 0 failures** in `artifacts/part_b_live/hybrid_shared_v1/` (manifest `running`); 66 cases remain (~2.5–3.5 h); real live smokes completed; full dev 30 + heldout 90 completed as **explicit replay** (frozen live answers + actual Qwen) — replay is never presented as new live generation. |
-| **D** | Old-vs-new comparison, Qwen-vs-NLI decision, quality findings | **PASS (replay-based comparison)** | Dev + heldout replay tables with legacy columns, semantic call/cache/latency metrics; B deltas (`ADV-0036`, `ADV-0035`) documented; Telugu semantic-repair unit bug found and fixed with tests (D 90/90, repair 32/32); Qwen-vs-NLI rationale recorded (reuse Qwen, no extra dependency; NLI alternative analyzed with resource tradeoffs). |
+| **C** | Benchmark execution and assessment (live A–D run + evaluation) | **PASS** | New **live** 120-case run completed: **480/480 executions over 120 cases, all `status=ok`, 0 failures** in `artifacts/part_b_live/hybrid_shared_v1/` (manifest `complete`; `summary.json`/`report.md` emitted); live accuracy A/B/C/D = 0.6250/0.6917/0.7250/0.9417; full dev 30 + heldout 90 **explicit replays** (frozen live answers + actual Qwen) remain labeled replay-only and are never presented as new live generation. |
+| **D** | Old-vs-new comparison, Qwen-vs-NLI decision, quality findings | **PASS** | Live 120-case tables with legacy columns on identical raw answers (A 0.6250=0.6250, B 0.6917 vs 0.7250, C 0.7250 vs 0.7333, D 0.9417 vs 0.9750), plus dev + heldout replay tables; semantic call/cache/latency metrics; all live/replay deltas documented (`ADV-0027/0028/0033/0034/0036`, `ADV-0104/0107/0114`, `ADV-0090`; dev `ADV-0036`; heldout `ADV-0035`); Telugu semantic-repair unit bug found and fixed with tests (D 90/90, repair 32/32); Qwen-vs-NLI rationale recorded (reuse Qwen, no extra dependency; NLI alternative analyzed with resource tradeoffs). |
 | **E** | Documentation, reproducibility, packaging, integrity | **PASS** | README, `docs/hybrid_semantic_verification.md`, changelog, contracts, smoke record and this report updated with exact commands, metrics, limitations and machine-independent paths; replay + live `--resume` added; no weights/secrets/venvs committed; local commit prepared with explicit authorization — **push left to the maintainer** (agent does not push). |
