@@ -68,14 +68,14 @@ HIGHLIGHT_LANGUAGES = {"Tamil", "Romanized Tamil (Tanglish)"}
 
 HONEST_LIMITATIONS: list[str] = [
     (
-        "Small, controlled benchmark: the corpus contains 30 documents, 50 baseline queries, "
-        "and 90 held-out template-based adversarial cases. Numbers are directional rather than "
-        "proof of open-world production accuracy."
+        "Small, controlled knowledge base: the corpus contains 30 structured product documents, "
+        "50 baseline queries, and 120 adversarial cases (30 dev, 90 held-out). Results are "
+        "directional and do not demonstrate open-world performance at scale."
     ),
     (
-        "Template-based repair gain: the extractive repair step was designed for structured "
-        "attribute, unit, polarity, and scope failures seen in this benchmark and should not be "
-        "presented as general-purpose RAG accuracy."
+        "Not a fully blind held-out test: repair rules and unit/language patterns were refined "
+        "after replaying held-out cases, and deterministic repair relies on structured product "
+        "metadata that may not carry over directly to free-form documents."
     ),
     (
         "Oracle replay requires labels: root-cause diagnosis via oracle replay works on labeled "
@@ -83,12 +83,12 @@ HONEST_LIMITATIONS: list[str] = [
     ),
     (
         "CPU-only generation latency: local Qwen3-4B generation takes roughly 28 seconds per query "
-        "on CPU (and longer on complex prompts), so live demos test individual questions while "
-        "full-suite figures are loaded from precomputed evaluation artifacts."
+        "on CPU, so live demos test individual questions while full-suite metrics are loaded from "
+        "precomputed evaluation artifacts."
     ),
     (
         "Partial native-speaker review: translated Tamil, Telugu, and Kannada test templates "
-        "require ongoing native-speaker validation."
+        "still require native-speaker validation on a fresh, unseen set."
     ),
 ]
 
@@ -247,26 +247,34 @@ def build_report_from_evaluation(evaluation_id: str, data: dict[str, Any]) -> di
         correct = int(summary.get("correct", 0))
         delta = (acc - base_acc) if (acc is not None and base_acc is not None) else None
         meta = ARM_METADATA[arm]
-        arm_comparison.append(
-            {
-                "arm": arm,
-                "name": meta["name"],
-                "short_name": meta["short_name"],
-                "plain_description": meta["plain_description"],
-                "total": total,
-                "correct": correct,
-                "accuracy": acc,
-                "accuracy_pct": _pct(acc),
-                "wilson_95": wilson_interval(correct, total),
-                "delta_vs_a_pp": round(delta * 100.0, 1) if delta is not None else None,
-                "false_abstentions_on_answerable": int(
-                    summary.get("false_abstentions_on_answerable", 0)
-                ),
-                "unsafe_answers_on_abstain_expected": int(
-                    summary.get("unsafe_answers_on_abstain_expected", 0)
-                ),
-            }
-        )
+        row_dict: dict[str, Any] = {
+            "arm": arm,
+            "name": meta["name"],
+            "short_name": meta["short_name"],
+            "plain_description": meta["plain_description"],
+            "total": total,
+            "correct": correct,
+            "accuracy": acc,
+            "accuracy_pct": _pct(acc),
+            "wilson_95": wilson_interval(correct, total),
+            "delta_vs_a_pp": round(delta * 100.0, 1) if delta is not None else None,
+            "false_abstentions_on_answerable": int(
+                summary.get("false_abstentions_on_answerable", 0)
+            ),
+            "unsafe_answers_on_abstain_expected": int(
+                summary.get("unsafe_answers_on_abstain_expected", 0)
+            ),
+        }
+        if "correct_with_language" in summary:
+            row_dict["correct_with_language"] = int(summary["correct_with_language"])
+            row_dict["correct_with_language_accuracy"] = summary.get(
+                "correct_with_language_accuracy"
+            )
+        if "language_mismatches_on_answerable" in summary:
+            row_dict["language_mismatches_on_answerable"] = int(
+                summary["language_mismatches_on_answerable"]
+            )
+        arm_comparison.append(row_dict)
 
     # Category comparison (Baseline A vs Arm D)
     categories = sorted(
@@ -356,6 +364,18 @@ def build_report_from_evaluation(evaluation_id: str, data: dict[str, Any]) -> di
             f"{_fmt_pct(top_gain_cat['arm_d_accuracy'])} "
             f"({top_gain_cat['arm_d_correct']}/{top_gain_cat['total']}, "
             f"+{top_gain_cat['delta_pp']:.1f} pp)."
+        )
+
+    if (
+        "language_mismatches_on_answerable" in arm_a
+        and "language_mismatches_on_answerable" in arm_d
+    ):
+        plain_findings.append(
+            f"Language-matched answers: answer-language mismatches on answerable questions "
+            f"dropped from {arm_a['language_mismatches_on_answerable']} in Baseline (Arm A, "
+            f"{_fmt_pct(arm_a.get('correct_with_language_accuracy'))} language-matched) to "
+            f"{arm_d['language_mismatches_on_answerable']} in Arm D "
+            f"({_fmt_pct(arm_d.get('correct_with_language_accuracy'))} language-matched)."
         )
 
     if tamil_rows:
@@ -735,7 +755,8 @@ def render_report_html(report: dict[str, Any]) -> str:
         </div>
         <div class="stat-card">
           <div class="stat-label">Context-Aware False Flags</div>
-          <div class="stat-value">{esc(str(flag_stats.get("context_aware_false_flags_on_gold_correct", "N/A")))}</div>
+          <div class="stat-value">{esc(str(flag_stats.get("context_aware_non_language_flags_on_gold_correct", flag_stats.get("context_aware_false_flags_on_gold_correct", "N/A"))))}</div>
+          {"<div class='sub'>+ " + esc(str(flag_stats['context_aware_flag_language_on_gold_correct'])) + " language-mismatch flags</div>" if "context_aware_flag_language_on_gold_correct" in flag_stats else ""}
         </div>
       </div>
     </section>

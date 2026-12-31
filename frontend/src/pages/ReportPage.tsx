@@ -353,6 +353,13 @@ export function ReportPage() {
                         <td className="px-4 py-3 align-top">
                           <div className="font-semibold text-ink">{row.name}</div>
                           <div className="mt-0.5 text-xs text-muted">{row.plain_description}</div>
+                          {row.correct_with_language !== undefined && (
+                            <div className="mt-1 font-mono text-[11px] text-ink-2">
+                              Language-matched: {row.correct_with_language}/{row.total} (
+                              {formatPct(row.correct_with_language_accuracy)}) ·{" "}
+                              {row.language_mismatches_on_answerable ?? 0} mismatches
+                            </div>
+                          )}
                         </td>
                         <td className="tabular px-4 py-3 text-right align-top font-mono text-xs text-ink-2">
                           {row.correct}/{row.total}
