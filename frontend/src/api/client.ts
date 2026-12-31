@@ -77,8 +77,12 @@ export function fetchReport(
   return fetchJson<ReportResponse>(`/api/report/${encodeURIComponent(runId)}`, signal);
 }
 
-export function getReportDownloadUrl(runId: string): string {
-  return `${API_BASE}/api/report/${encodeURIComponent(runId)}/download`;
+export function getReportDownloadUrl(
+  runId: string,
+  format: "html" | "json" = "html",
+): string {
+  const suffix = format === "json" ? "?format=json" : "";
+  return `${API_BASE}/api/report/${encodeURIComponent(runId)}/download${suffix}`;
 }
 
 export function fetchSuites(signal?: AbortSignal): Promise<SuitesResponse> {

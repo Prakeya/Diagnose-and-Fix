@@ -17,6 +17,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from backend.app.services.stats import wilson_interval
+
 ARMS_ORDER = ("A", "B", "C", "D")
 
 ARM_METADATA: dict[str, dict[str, str]] = {
@@ -241,6 +243,8 @@ def build_report_from_evaluation(evaluation_id: str, data: dict[str, Any]) -> di
     for arm in ARMS_ORDER:
         summary = summaries[arm]
         acc = summary.get("accuracy")
+        total = int(summary.get("total", 0))
+        correct = int(summary.get("correct", 0))
         delta = (acc - base_acc) if (acc is not None and base_acc is not None) else None
         meta = ARM_METADATA[arm]
         arm_comparison.append(
@@ -249,10 +253,11 @@ def build_report_from_evaluation(evaluation_id: str, data: dict[str, Any]) -> di
                 "name": meta["name"],
                 "short_name": meta["short_name"],
                 "plain_description": meta["plain_description"],
-                "total": int(summary.get("total", 0)),
-                "correct": int(summary.get("correct", 0)),
+                "total": total,
+                "correct": correct,
                 "accuracy": acc,
                 "accuracy_pct": _pct(acc),
+                "wilson_95": wilson_interval(correct, total),
                 "delta_vs_a_pp": round(delta * 100.0, 1) if delta is not None else None,
                 "false_abstentions_on_answerable": int(
                     summary.get("false_abstentions_on_answerable", 0)
@@ -454,11 +459,17 @@ def render_report_html(report: dict[str, Any]) -> str:
             if row["arm"] == "A" or row["delta_vs_a_pp"] is None
             else (f"+{row['delta_vs_a_pp']:.1f} pp" if row["delta_vs_a_pp"] > 0 else f"{row['delta_vs_a_pp']:.1f} pp")
         )
+        ci = row.get("wilson_95")
+        ci_sub = (
+            f"<div class='sub'>95% CI: {_fmt_pct(ci['low'])}–{_fmt_pct(ci['high'])}</div>"
+            if isinstance(ci, dict)
+            else ""
+        )
         arm_rows_html += (
             f"<tr>"
             f"<td><strong>Arm {esc(row['arm'])}</strong><div class='sub'>{esc(row['name'])}</div></td>"
             f"<td class='num'>{row['correct']} / {row['total']}</td>"
-            f"<td class='num'><strong>{_fmt_pct(row['accuracy'])}</strong></td>"
+            f"<td class='num'><strong>{_fmt_pct(row['accuracy'])}</strong>{ci_sub}</td>"
             f"<td class='num'>{esc(delta_str)}</td>"
             f"<td class='num'>{row['false_abstentions_on_answerable']}</td>"
             f"<td class='num'>{row['unsafe_answers_on_abstain_expected']}</td>"

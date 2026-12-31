@@ -5,6 +5,7 @@ import type {
   ReportCategoryHighlight,
   ReportLanguageHighlight,
   ReportResponse,
+  WilsonInterval,
 } from "../api/types";
 
 export const ARMS_ORDER: ArmId[] = ["A", "B", "C", "D"];
@@ -69,6 +70,30 @@ export function formatDeltaPp(deltaPp: number | null | undefined): string {
   return `${deltaPp > 0 ? "+" : ""}${deltaPp.toFixed(1)} pp`;
 }
 
+const WILSON_Z_95 = 1.959963984540054;
+
+/**
+ * Wilson score 95% confidence interval, matching backend/app/services/stats.py.
+ */
+export function wilsonInterval(correct: number, total: number): WilsonInterval | null {
+  if (total <= 0 || correct < 0 || correct > total) return null;
+  const pHat = correct / total;
+  const z2 = WILSON_Z_95 * WILSON_Z_95;
+  const denom = 1 + z2 / total;
+  const center = (pHat + z2 / (2 * total)) / denom;
+  const halfWidth =
+    (WILSON_Z_95 * Math.sqrt((pHat * (1 - pHat) + z2 / (4 * total)) / total)) / denom;
+  return {
+    low: Math.max(0, center - halfWidth),
+    high: Math.min(1, center + halfWidth),
+  };
+}
+
+export function formatWilsonCi(ci: WilsonInterval | null | undefined): string {
+  if (!ci) return "N/A";
+  return `${(ci.low * 100).toFixed(1)}%–${(ci.high * 100).toFixed(1)}%`;
+}
+
 /**
  * Deterministic plain-language report builder (mirrors backend/app/services/report_generator.py).
  * Allows building a non-expert report directly from any CompareResponse payload.
@@ -112,6 +137,7 @@ export function buildReportFromCompare(compare: CompareResponse): ReportResponse
       correct: s.correct,
       accuracy: s.accuracy,
       accuracy_pct: s.accuracy !== null ? Number((s.accuracy * 100).toFixed(1)) : null,
+      wilson_95: wilsonInterval(s.correct, s.total),
       delta_vs_a_pp: deltaPp,
       false_abstentions_on_answerable: s.false_abstentions_on_answerable,
       unsafe_answers_on_abstain_expected: s.unsafe_answers_on_abstain_expected,
@@ -290,16 +316,19 @@ export function buildStandaloneReportHtml(report: ReportResponse): string {
     .join("");
 
   const armRows = report.arm_comparison
-    .map(
-      (row) => `<tr>
+    .map((row) => {
+      const ciHtml = row.wilson_95
+        ? `<div class="sub">95% CI: ${esc(formatWilsonCi(row.wilson_95))}</div>`
+        : "";
+      return `<tr>
         <td><strong>Arm ${esc(row.arm)}</strong><div class="sub">${esc(row.name)}</div></td>
         <td class="num">${row.correct} / ${row.total}</td>
-        <td class="num"><strong>${formatPct(row.accuracy)}</strong></td>
+        <td class="num"><strong>${formatPct(row.accuracy)}</strong>${ciHtml}</td>
         <td class="num">${row.arm === "A" ? "—" : esc(formatDeltaPp(row.delta_vs_a_pp))}</td>
         <td class="num">${row.false_abstentions_on_answerable}</td>
         <td class="num">${row.unsafe_answers_on_abstain_expected}</td>
-      </tr>`,
-    )
+      </tr>`;
+    })
     .join("");
 
   const catRows = report.category_highlights

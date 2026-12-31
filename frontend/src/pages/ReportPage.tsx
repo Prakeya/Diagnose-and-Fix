@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, Download, Printer, RefreshCw } from "lucide-react";
+import { AlertTriangle, Download, FileJson2, Printer, RefreshCw } from "lucide-react";
 import { fetchReport, fetchReportList, getReportDownloadUrl } from "../api/client";
 import { CONTRACT_COMPARE_FIXTURE } from "../api/contractFixtures";
 import type { ArmId, ReportListItem, ReportResponse } from "../api/types";
@@ -13,6 +13,7 @@ import {
   buildStandaloneReportHtml,
   formatDeltaPp,
   formatPct,
+  formatWilsonCi,
 } from "../utils/reportBuilder";
 
 const ARM_COLORS_LIGHT: Record<ArmId, string> = {
@@ -85,7 +86,7 @@ export function ReportPage() {
   const handleDownloadHtml = () => {
     if (!report) return;
     if (!usingContractSample) {
-      window.location.href = getReportDownloadUrl(report.evaluation_id);
+      window.location.href = getReportDownloadUrl(report.evaluation_id, "html");
       return;
     }
 
@@ -95,6 +96,25 @@ export function ReportPage() {
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = `diagnose-fix-report-${report.evaluation_id}.html`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadJson = () => {
+    if (!report) return;
+    if (!usingContractSample) {
+      window.location.href = getReportDownloadUrl(report.evaluation_id, "json");
+      return;
+    }
+
+    const jsonText = JSON.stringify(report, null, 2);
+    const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `diagnose-fix-report-${report.evaluation_id}.json`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -146,6 +166,14 @@ export function ReportPage() {
             >
               <RefreshCw size={13} className={refreshing ? "animate-spin" : ""} />
               Refresh
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadJson}
+              className="fx-fill inline-flex items-center gap-1.5 rounded-lg border border-line bg-canvas px-3.5 py-2 text-xs font-semibold text-ink"
+            >
+              <FileJson2 size={13} />
+              JSON
             </button>
             <button
               type="button"
@@ -330,7 +358,12 @@ export function ReportPage() {
                           {row.correct}/{row.total}
                         </td>
                         <td className="tabular px-4 py-3 text-right align-top font-mono font-bold text-ink">
-                          {formatPct(row.accuracy)}
+                          <div>{formatPct(row.accuracy)}</div>
+                          {row.wilson_95 && (
+                            <div className="mt-0.5 text-[10.5px] font-normal text-muted">
+                              {formatWilsonCi(row.wilson_95)}
+                            </div>
+                          )}
                         </td>
                         <td
                           className={`tabular px-4 py-3 text-right align-top font-mono text-xs font-semibold ${

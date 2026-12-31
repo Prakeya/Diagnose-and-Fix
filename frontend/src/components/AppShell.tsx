@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { SlidersHorizontal } from "lucide-react";
-import { fetchHealth } from "../api/client";
-import type { HealthResponse } from "../api/types";
+import { fetchHealth, fetchSuites } from "../api/client";
+import type { HealthResponse, SuiteItem } from "../api/types";
 import { BrandMark } from "./BrandMark";
 import { RollText } from "./RollText";
 import { SystemDrawer } from "./SystemDrawer";
@@ -17,22 +17,29 @@ const NAV_LINKS = [
 
 export function AppShell() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [suites, setSuites] = useState<SuiteItem[]>([]);
   const [healthOffline, setHealthOffline] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const probeHealth = useCallback(() => {
     const controller = new AbortController();
-    fetchHealth(controller.signal)
-      .then((res) => {
-        setHealth(res);
-        setHealthOffline(false);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) {
+    Promise.allSettled([fetchHealth(controller.signal), fetchSuites(controller.signal)]).then(
+      ([healthRes, suitesRes]) => {
+        if (controller.signal.aborted) return;
+        if (healthRes.status === "fulfilled") {
+          setHealth(healthRes.value);
+          setHealthOffline(false);
+        } else {
           setHealth(null);
           setHealthOffline(true);
         }
-      });
+        if (suitesRes.status === "fulfilled") {
+          setSuites(suitesRes.value.suites);
+        } else {
+          setSuites([]);
+        }
+      },
+    );
     return () => controller.abort();
   }, []);
 
@@ -151,6 +158,7 @@ export function AppShell() {
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         health={health}
+        suites={suites}
         offline={healthOffline}
         onRefreshHealth={probeHealth}
       />

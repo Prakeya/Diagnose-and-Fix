@@ -69,30 +69,33 @@ def apply_migrations(database_url: str, migrations: list[Path], dry_run: bool) -
             "Install backend requirements or run inside the Docker seed service."
         ) from exc
 
-    with psycopg.connect(database_url, autocommit=True) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
-                CREATE TABLE IF NOT EXISTS _schema_migrations (
-                    filename TEXT PRIMARY KEY,
-                    applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-                )
-                """
-            )
-            cur.execute("SELECT filename FROM _schema_migrations")
-            applied = {row[0] for row in cur.fetchall()}
-
-            for mig in migrations:
-                if mig.name in applied:
-                    print(f"[seed] Skipping already-applied migration: {mig.name}")
-                    continue
-                print(f"[seed] Applying migration: {mig.name}")
-                sql = mig.read_text(encoding="utf-8")
-                cur.execute(sql)
+    with psycopg.connect(database_url, autocommit=False) as conn:
+        with conn.transaction():
+            with conn.cursor() as cur:
                 cur.execute(
-                    "INSERT INTO _schema_migrations (filename) VALUES (%s) ON CONFLICT DO NOTHING",
-                    (mig.name,),
+                    """
+                    CREATE TABLE IF NOT EXISTS _schema_migrations (
+                        filename TEXT PRIMARY KEY,
+                        applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                    )
+                    """
                 )
+                cur.execute("SELECT filename FROM _schema_migrations")
+                applied = {row[0] for row in cur.fetchall()}
+
+        for mig in migrations:
+            if mig.name in applied:
+                print(f"[seed] Skipping already-applied migration: {mig.name}")
+                continue
+            print(f"[seed] Applying migration: {mig.name}")
+            sql = mig.read_text(encoding="utf-8")
+            with conn.transaction():
+                with conn.cursor() as cur:
+                    cur.execute(sql)
+                    cur.execute(
+                        "INSERT INTO _schema_migrations (filename) VALUES (%s) ON CONFLICT DO NOTHING",
+                        (mig.name,),
+                    )
 
 
 def run_import_scripts(scripts: list[Path], dry_run: bool) -> None:

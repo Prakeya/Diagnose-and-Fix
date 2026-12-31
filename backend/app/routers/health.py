@@ -7,10 +7,17 @@ from typing import Any
 
 from fastapi import APIRouter
 
-from backend.app.config import get_settings
+from backend.app.config import REPO_ROOT, get_settings
 from backend.app.services.report_generator import list_evaluation_artifacts
 
 router = APIRouter(prefix="/api", tags=["health"])
+
+
+def _count_migrations() -> int:
+    migrations_dir = REPO_ROOT / "db" / "migrations"
+    if not migrations_dir.exists():
+        return 0
+    return sum(1 for p in migrations_dir.glob("*.sql") if p.is_file())
 
 
 def _probe_database(database_url: str) -> dict[str, Any]:
@@ -44,6 +51,7 @@ def health_check() -> dict[str, Any]:
             "part_b_dir_exists": part_b_dir.exists(),
             "evaluation_count": len(evaluations),
         },
+        "migrations_count": _count_migrations(),
         "database": _probe_database(settings.database_url),
     }
 

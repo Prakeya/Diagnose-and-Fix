@@ -42,7 +42,7 @@ export function ErrorState({
                 <button
                   type="button"
                   onClick={onRetry}
-                  className="fx-fill inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink"
+                  className="fx-fill inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink"
                 >
                   <RefreshCw size={14} />
                   <RollText text="Try again" />
