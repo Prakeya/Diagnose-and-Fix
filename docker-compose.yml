@@ -21,6 +21,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      network: host
     container_name: diagnose-fix-backend
     restart: unless-stopped
     depends_on:
@@ -52,6 +53,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      network: host
     container_name: diagnose-fix-frontend
     restart: unless-stopped
     depends_on:
@@ -70,6 +72,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      network: host
     container_name: diagnose-fix-seed
     profiles: ["seed"]
     depends_on:
