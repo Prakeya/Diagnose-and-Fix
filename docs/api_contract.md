@@ -968,3 +968,24 @@ Implemented in `backend/app/routers/diagnose.py` to power the Diagnose screen (`
 - **`GET /api/cases/{case_id}/diagnosis`** (optional `evaluation_id`) — Returns raw `original_answer` (`base_answer`), `oracle_answer` (from per-record fields or an optional sibling `diagnoses.json`/`diagnosis.json`), `diagnosis_label`, `explanation`, verifier checks (`support_only`, `context_aware`), `repair`, and `arms`. When no oracle replay exists for that case, it honestly returns `oracle_answer: null` and `diagnosis_label: "oracle_not_run"`.
 - **`GET /api/diagnoses/baseline`** — Reads the newest `artifacts/part_b/diagnosis_*/diagnosis.json` oracle-replay file (the 6 baseline failures: `Q017`, `Q030`, `Q031`, `Q036`, `Q038`, `Q043`), returning `original_answer`, `oracle_answer`, `gold_answer`, `relevant_doc_ids`, `original_context_doc_ids`, `diagnosis_label` (`stage`), `oracle_corrected`, and `explanation`.
 - **`GET /api/live-benchmarks/latest`** — Reads the newest `artifacts/part_b_live/<run_id>/summary.json` (currently `hybrid_shared_v1`, 480/480 live runs), returning per-arm `accuracy`, `correct_with_language_accuracy`, `abstention_rate`, `repair_success_rate`, semantic call/cache counts, and the derived offline `legacy_accuracy` / `legacy_repair_success_rate` comparison on the identical raw answers.
+
+---
+
+## 15. Role 1 live endpoints (implemented)
+
+`POST /api/query` and `GET /api/runs` are implemented as specified in sections 4 and 5 (`backend/app/routers/query.py`, `backend/app/routers/runs.py`, service in `backend/app/services/live_service.py`). Differences and additions, all additive:
+
+- **Single worker.** Every `run_pipeline` call goes through one worker thread. `POST /api/query` waits for the job and returns the live dict; after `LIVE_QUERY_TIMEOUT_S` (default 900) it returns `504 query_timeout` with `error.job_id` so the client can poll.
+- **Additive response fields on `/api/query`:** `cache_hit` (bool), `run_id` (the `runs.id` that produced the answer), `config_hash` (sha256 of the frozen `ExperimentConfig`, without machine paths, plus `semantic_mode`) and `resolved_language` (`detect_language(question, language)`, display only). The request's `language` is still echoed unchanged.
+- **Cache.** Key = NFC-normalized, whitespace-collapsed question + language hint + arm + `config_hash`. Only `status: "ok"` results are cached, in memory and in `answers` (so the cache survives restarts when Postgres is up).
+- **Input safety.** Control characters become spaces; BOM, lone surrogates and zero-width format characters other than ZWJ/ZWNJ are removed (ZWJ/ZWNJ matter in Indic scripts). The text is otherwise sent to the pipeline unchanged. New error: `400 question_too_long` over 2000 characters. A body that is not a JSON object returns `400 invalid_request`.
+- **Semantic mode.** `LIVE_SEMANTIC_MODE` defaults to `deterministic`, which reproduces the frozen arms A–D. `hybrid` turns on the `part_b_v4_hybrid` semantic checks (extra LLM calls per question).
+- **`GET /api/runs`** returns the contract's `runs` plus an additive `live_runs` list (live runs from memory and the `runs` table).
+- **New endpoints:**
+  - `POST /api/query/jobs` takes the same body as `/api/query` and returns `202` with a job (`job_id`, `run_id`, `status` queued/running/done/error, `stage`, `queue_position`, `result`, `error`). A cache hit returns `200` with `status: "done"`.
+  - `GET /api/query/jobs/{job_id}` returns the job, or `404 job_not_found`. `stage` values come from `on_stage`: `loading_pipeline`, `retrieving_generating`, `verifying`, `repairing`, `complete`, plus `queued`/`error`.
+  - `GET /api/query/status` returns pipeline loaded/loading/load error, semantic mode, config hash, whether the worker is busy, queued questions, active suite runs, cache size and whether persistence is on.
+  - `POST /api/runs` takes `{suite_id, arm="A", limit=null, fixes=null}` and returns `202` with a live run. Errors: `400 invalid_suite`, `404 suite_not_available`, `400 invalid_arm`, `400 invalid_request` (bad `limit`), `501 custom_fixes_not_supported`. Only the question and `language_label` are read from the suite file, never gold answers. Suite cases run at a lower priority than single live questions.
+  - `GET /api/runs/{run_id}` returns live run status, `progress`, `counts` (ok/error/abstained/flagged/cache_hits) and per-case `answers`, or `404 run_not_found`. `/api/runs/{run_id}/summary` is still Role 2's evaluation-artifact endpoint.
+  - `POST /api/runs/{run_id}/cancel` stops the run after the current case (`status: "cancelled"`).
+- **Database.** `runs` and `answers` are defined in `db/migrations/002_role1_runs_and_answers.sql`, and the backend applies that file idempotently on first use. Writes are best-effort (`LIVE_PERSIST=0` turns them off). `answers.source` is always `live`.

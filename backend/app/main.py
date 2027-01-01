@@ -9,6 +9,8 @@ Router ownership (per docs/work_plan.md Section 5):
 
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -45,10 +47,18 @@ def create_app() -> FastAPI:
     app.include_router(compare.router)
     app.include_router(fixes.router)
     app.include_router(diagnose.router)
-    # Role 1 (uncomment once merged):
-    # from backend.app.routers import query, runs
-    # app.include_router(query.router)
-    # app.include_router(runs.router)
+    # Role 1: live query, suite runs, single-worker job queue.
+    from backend.app.routers import query, runs
+
+    app.include_router(query.router)
+    app.include_router(runs.router)
+
+    if os.environ.get("LIVE_PIPELINE_PRELOAD", "0") in {"1", "true", "yes"}:
+        from backend.app.services.live_service import get_live_service
+
+        # Load the models on the worker thread at startup so the first live
+        # question does not also pay the model load time.
+        app.add_event_handler("startup", lambda: get_live_service().preload())
 
     return app
 

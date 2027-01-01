@@ -7,9 +7,14 @@ import type {
   FixesResponse,
   HealthResponse,
   LiveBenchmarkResponse,
+  LiveQueryJob,
+  LiveQueryRequest,
+  LiveRun,
+  LiveServiceStatus,
   ReportListResponse,
   ReportResponse,
   RunSummaryResponse,
+  RunsListResponse,
   SuitesResponse,
 } from "./types";
 
@@ -26,9 +31,18 @@ export class ApiClientError extends Error {
   }
 }
 
-async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+async function fetchJson<T>(
+  path: string,
+  signal?: AbortSignal,
+  init?: { method?: string; body?: unknown },
+): Promise<T> {
+  const hasBody = init?.body !== undefined;
   const response = await fetch(`${API_BASE}${path}`, {
-    headers: { Accept: "application/json" },
+    method: init?.method ?? "GET",
+    headers: hasBody
+      ? { Accept: "application/json", "Content-Type": "application/json" }
+      : { Accept: "application/json" },
+    body: hasBody ? JSON.stringify(init?.body) : undefined,
     signal,
   });
 
@@ -146,4 +160,43 @@ export function fetchLatestLiveBenchmark(
   signal?: AbortSignal,
 ): Promise<LiveBenchmarkResponse> {
   return fetchJson<LiveBenchmarkResponse>("/api/live-benchmarks/latest", signal);
+}
+
+/* ---------- Role 1: live query, query jobs and suite runs ---------- */
+
+export function submitQueryJob(
+  request: LiveQueryRequest,
+  signal?: AbortSignal,
+): Promise<LiveQueryJob> {
+  return fetchJson<LiveQueryJob>("/api/query/jobs", signal, { method: "POST", body: request });
+}
+
+export function fetchQueryJob(jobId: string, signal?: AbortSignal): Promise<LiveQueryJob> {
+  return fetchJson<LiveQueryJob>(`/api/query/jobs/${encodeURIComponent(jobId)}`, signal);
+}
+
+export function fetchLiveStatus(signal?: AbortSignal): Promise<LiveServiceStatus> {
+  return fetchJson<LiveServiceStatus>("/api/query/status", signal);
+}
+
+export function fetchRuns(signal?: AbortSignal): Promise<RunsListResponse> {
+  return fetchJson<RunsListResponse>("/api/runs", signal);
+}
+
+export function startSuiteRun(
+  body: { suite_id: string; arm: ArmId; limit?: number | null },
+  signal?: AbortSignal,
+): Promise<LiveRun> {
+  return fetchJson<LiveRun>("/api/runs", signal, { method: "POST", body });
+}
+
+export function fetchLiveRun(runId: string, signal?: AbortSignal): Promise<LiveRun> {
+  return fetchJson<LiveRun>(`/api/runs/${encodeURIComponent(runId)}`, signal);
+}
+
+export function cancelLiveRun(runId: string, signal?: AbortSignal): Promise<LiveRun> {
+  return fetchJson<LiveRun>(`/api/runs/${encodeURIComponent(runId)}/cancel`, signal, {
+    method: "POST",
+    body: {},
+  });
 }
