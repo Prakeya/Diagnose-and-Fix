@@ -128,6 +128,115 @@ export interface LiveQueryResponse {
   repair_changed: boolean;
   repair_reason: string;
   verifier_details: Record<string, unknown> | null;
+  /** Additive Role 1 fields (service layer, not run_pipeline). */
+  cache_hit?: boolean;
+  run_id?: string;
+  config_hash?: string;
+  resolved_language?: string | null;
+}
+
+/** Progress stages emitted by run_pipeline's on_stage callback, plus service states. */
+export type LiveStage =
+  | "queued"
+  | "loading_pipeline"
+  | "retrieving_generating"
+  | "verifying"
+  | "repairing"
+  | "complete"
+  | "error"
+  | "cancelling"
+  | "cancelled"
+  | "done";
+
+/** POST /api/query/jobs · GET /api/query/jobs/{job_id} */
+export interface LiveQueryJob {
+  job_id: string;
+  run_id: string;
+  status: "queued" | "running" | "done" | "error";
+  stage: LiveStage;
+  question: string;
+  language: string | null;
+  arm: ArmId;
+  created_at: string | null;
+  started_at: string | null;
+  finished_at: string | null;
+  result: LiveQueryResponse | null;
+  error: { code: string; message: string; http_status?: string } | null;
+  queue_position: number;
+}
+
+/** GET /api/query/status */
+export interface LiveServiceStatus {
+  pipeline_loaded: boolean;
+  pipeline_loading: boolean;
+  load_error: string | null;
+  pipeline_info: Record<string, unknown> | null;
+  semantic_mode: string;
+  config_hash: string;
+  worker_busy: boolean;
+  queued_queries: number;
+  active_suite_runs: number;
+  cache_entries: number;
+  persistence_enabled: boolean;
+}
+
+export interface LiveRunAnswer {
+  case_id: string | null;
+  question: string | null;
+  language: string | null;
+  status: "ok" | "error" | null;
+  answer: string | null;
+  repaired_answer: string | null;
+  abstained: boolean;
+  verifier_action: string | null;
+  repair_reason: string | null;
+  citations: string[];
+  latency_s: number | null;
+  cache_hit: boolean;
+}
+
+/** POST /api/runs · GET /api/runs/{run_id} (live runs) */
+export interface LiveRun {
+  run_id: string;
+  kind: "query" | "suite";
+  suite_id: string | null;
+  arm: ArmId;
+  status: "queued" | "running" | "done" | "error" | "cancelled";
+  stage: LiveStage | null;
+  current_case_id?: string | null;
+  total_cases: number;
+  completed_cases: number;
+  progress?: number;
+  counts?: {
+    ok: number;
+    error: number;
+    abstained: number;
+    flagged: number;
+    cache_hits: number;
+  };
+  config_hash: string;
+  error: string | null;
+  created_at: string | null;
+  started_at: string | null;
+  finished_at: string | null;
+  source: "live";
+  answers?: LiveRunAnswer[];
+}
+
+/** GET /api/runs — `runs` per docs/api_contract.md §5, plus additive `live_runs`. */
+export interface ArtifactRun {
+  run_id: string;
+  created_at: string;
+  finished_at: string;
+  num_cases: number;
+  wall_seconds: number;
+  cases_path: string;
+  [key: string]: unknown;
+}
+
+export interface RunsListResponse {
+  runs: ArtifactRun[];
+  live_runs: LiveRun[];
 }
 
 /** GET /api/health */

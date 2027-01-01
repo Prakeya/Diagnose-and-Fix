@@ -22,6 +22,8 @@ services:
       context: .
       dockerfile: backend/Dockerfile
       network: host
+      args:
+        INSTALL_PIPELINE_DEPS: ${INSTALL_PIPELINE_DEPS:-0}
     container_name: diagnose-fix-backend
     restart: unless-stopped
     depends_on:
@@ -33,6 +35,9 @@ services:
       DATA_DIR: ${DATA_DIR:-/app/data}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       PYTHONPATH: /app/src:/app/backend
+      LIVE_SEMANTIC_MODE: ${LIVE_SEMANTIC_MODE:-deterministic}
+      LIVE_PIPELINE_PRELOAD: ${LIVE_PIPELINE_PRELOAD:-0}
+      LIVE_PERSIST: ${LIVE_PERSIST:-1}
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     volumes:
@@ -43,6 +48,8 @@ services:
       - ./db:/app/db:ro
       - ./data:/app/data
       - ./artifacts:/app/artifacts
+      # Model weights for live inference (fetched by scripts/download_models.py, never committed).
+      - ./models:/app/models:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
       interval: 10s

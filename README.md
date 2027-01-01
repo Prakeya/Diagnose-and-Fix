@@ -66,11 +66,11 @@ flowchart LR
 |---|---|
 | RAG pipeline, verifier, repair | ✅ Done |
 | Adversarial suite (30 dev + 90 held-out) and benchmarks | ✅ Done |
-| Automated tests | ✅ 106 passing |
+| Automated tests | ✅ 130 passing |
 | Backend: comparison, fixes, diagnosis, report APIs | ✅ Built |
 | Web app: Diagnose, Fix and Report screens | ✅ Built |
-| Web app: Test screen | 🚧 In progress |
-| Live query and run APIs | 🚧 Planned |
+| Web app: Test screen (live question, suite runner) | ✅ Built |
+| Live query and run APIs (single CPU worker, cache, `runs`/`answers` tables) | ✅ Built |
 
 ## Tech stack
 
@@ -96,7 +96,26 @@ pip install -r requirements.txt -r backend/requirements.txt
 PYTHONPATH=src:. pytest tests backend/tests
 ```
 
-**Live model inference** needs the model files first: `python scripts/download_models.py`. Expect it to be slow on CPU.
+**Live model inference** (Test screen, `POST /api/query`, `POST /api/runs`) needs the model files and the pipeline libraries:
+
+```bash
+python scripts/download_models.py
+python scripts/build_index.py
+INSTALL_PIPELINE_DEPS=1 docker compose up --build
+```
+
+Then open `http://localhost:5173/test`. Models load on the first question (or at startup with `LIVE_PIPELINE_PRELOAD=1`). Each uncached question takes about 28 s on CPU, and the same question with the same arm comes back instantly from the cache. Live runs and answers go to the `runs` and `answers` tables (`db/migrations/002_role1_runs_and_answers.sql`). If the models are missing, the live endpoints return `503 pipeline_not_initialized` and the rest of the app keeps working.
+
+Live API (Role 1):
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/query` | Runs one question and returns the live `run_pipeline` result (contract §4) |
+| `POST /api/query/jobs`, `GET /api/query/jobs/{id}` | Same as above as an async job with progress stages (used by the Test screen) |
+| `GET /api/query/status` | Worker, pipeline and cache status |
+| `GET /api/runs` | Stored baseline run artifacts (contract §5) plus `live_runs` |
+| `POST /api/runs` | Queues a suite (`baseline_50`, `adversarial_dev_30`, `adversarial_heldout_90`) with `arm` and optional `limit` |
+| `GET /api/runs/{id}`, `POST /api/runs/{id}/cancel` | Live run progress and per-case answers; stop after the current case |
 
 ## Project structure
 
@@ -119,6 +138,5 @@ docs/        API contract, design notes, verification reports
 
 ## Next steps
 
-- Finish the Test screen and live query/run APIs.
 - Test on a fresh, unseen set reviewed by native speakers.
 - Extend to larger and less structured documents.

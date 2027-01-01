@@ -1,5 +1,5 @@
 -- Role 2 migration: precomputed arm results, verifier checks, diagnoses, and fix_map.
--- Runs after 002_role1_runs_and_answers.sql once Role 1 adds it.
+-- Runs after 002_role1_runs_and_answers.sql.
 -- Idempotent so scripts/seed_db.py can be re-run safely.
 
 CREATE TABLE IF NOT EXISTS arm_results (
