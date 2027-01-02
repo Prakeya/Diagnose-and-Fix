@@ -218,3 +218,37 @@ def test_real_artifacts_default_to_frozen_first_run_not_tuned_100() -> None:
     reg = client.get("/api/compare?evaluation_id=eval_role3_v4_heldout_90").json()
     assert reg["evaluation_id"] == "eval_role3_v4_heldout_90"
     assert reg["summaries"]["D"]["correct"] == 90
+
+
+@pytest.mark.parametrize(
+    ("question", "input_lang", "expected_resolved"),
+    [
+        ("What is the warranty of VoltEdge X200 Smartphone?", None, "English"),
+        ("What is the warranty of VoltEdge X200 Smartphone?", "English", "English"),
+        ("NimbusBook 14 லேப்டாப்பிற்கு எத்தனை ஆண்டு வாரண்டி உள்ளது?", None, "Tamil"),
+        ("VoltEdge X200 Smartphone return panna mudiyuma?", None, "Romanized Tamil (Tanglish)"),
+        ("VoltEdge X200 Smartphone return panna mudiyuma?", "Tanglish", "Romanized Tamil (Tanglish)"),
+    ],
+)
+def test_live_pipeline_exposes_resolved_language_and_preserves_input_echo(
+    question: str, input_lang: str | None, expected_resolved: str
+) -> None:
+    pipe = LivePipeline(_StubRAG("9 days", ["DOC-E01"], ["DOC-E01"]))
+    res = pipe.run_pipeline(question, language=input_lang, arm="A")
+    assert res["status"] == "ok"
+    assert res["language"] == input_lang
+    assert res["resolved_language"] == expected_resolved
+
+
+def test_live_pipeline_error_path_also_includes_resolved_language() -> None:
+    class _BrokenRAG:
+        parent_text_by_doc = DOC_BY_ID
+
+        def answer(self, *_args: Any, **_kwargs: Any) -> dict[str, Any]:
+            raise RuntimeError("simulated model crash")
+
+    pipe = LivePipeline(_BrokenRAG())
+    res = pipe.run_pipeline("NimbusBook 14 வாரண்டி எத்தனை மாதங்கள்?", language=None, arm="D")
+    assert res["status"] == "error"
+    assert res["language"] is None
+    assert res["resolved_language"] == "Tamil"

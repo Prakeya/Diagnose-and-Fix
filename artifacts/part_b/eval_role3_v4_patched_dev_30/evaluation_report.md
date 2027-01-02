@@ -2,8 +2,8 @@
 
 - Cases: `data/part_b/dev_cases.jsonl`
 - Answers: `artifacts\part_b\part_b_dev_A_baseline\answers.jsonl`
-- Cases SHA-256: `85d69b2dda6f8e51b4cf9f77e458e184f93b1b98806bb3a97790215c79706fbb`
-- Answers SHA-256: `38d4be6be676417ec371fc7cd973a6a05126ba5ee34d165b17554fc3feca0ed8`
+- Cases SHA-256: `df3ccc10ec2e9763af657380ac3bf61811bcb3828ea51ae99ac0bf2df1f20b3c`
+- Answers SHA-256: `0a6b4c08f43efa90f0a51e67968f3b3b8968952caa73c2271f32341cf2f988ff`
 
 | arm | correct | accuracy | entity-scoped correct | correct + language | language mismatches (answerable) | false abstentions (answerable) | unsafe answers (abstain expected) |
 |---|---:|---:|---:|---:|---:|---:|---:|

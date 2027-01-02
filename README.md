@@ -1,8 +1,8 @@
-# Diagnose-and-Fix
+# Diagnose-and-Fix: Stress-Testing Multilingual RAG for Tamil and Indian Languages
 
 **A diagnostic, verification, and evidence-constrained repair workbench for multilingual RAG: stress-test an AI assistant across Indian languages, diagnose why answers fail, apply verified fixes, and measure every trade-off honestly.**
 
-`GHCI 27 Hackathon` · `Track 3 (PS3: Break the Machine)` · `Round 2 Prototype`
+`GHCI 27 Hackathon` · `Theme: Human-Centered AI: Solving for Scale, Solving for All` · `Track 3: Break the Machine (AI Safety, Trust & Red-Teaming)` · `Round 2 Prototype`
 
 ---
 
@@ -42,8 +42,10 @@ Evaluated on the frozen first-run held-out baseline answers (`answers_sha256: c5
 | **A** | Raw baseline RAG (no check) | **78.9%** (71/90) | 3 | 1 |
 | **B** | Support-only verifier → abstain | 82.2% (74/90) | 0 | 16 |
 | **C** | Context-aware verifier → abstain | 77.8% (70/90) | 0 | 20 |
-| **D** | Context-aware verifier + extractive repair | **94.4%** (85/90) | **0** | 5 *(4 had correct raw answers)* |
+| **D** | Context-aware verifier + extractive repair | **94.4%** (85/90) | **0** | 5 *(4 multi-doc with correct raw answers + 1 Tanglish polarity with wrong raw answer)* |
 
+- **Exact 5 false abstentions on answerable cases (verified in `eval_heldout_full_90/evaluation.json`):** 4 `multi_doc` cases with correct raw answers (`ADV-0088` English, `ADV-0090` Telugu, `ADV-0097` Telugu, `ADV-0099` Tamil — `scope_guard:wrong_entity`) plus 1 Tanglish `polarity` case whose raw answer was already incorrect (`ADV-0117` — `review_not_repaired`).
+- **Arm C note (`70/90` frozen vs `61/90` in v4):** Current `part_b_v4` code adds `flag_language` checks on wrong-language answers (13 gold-correct cases), causing conservative Arm C (which abstains on any flag) to drop to `61/90 (67.8%)` in v4 replays while Arm D repairs all 13 into the requested language.
 - **Duplicate & unseen-split caveat (important):** 10 held-out unit-conversion questions repeat dev questions word-for-word (104 unique questions across 120 dev+held-out cases; 84/90 reuse dev templates). On the **74 unique held-out questions not seen in dev**, the first-run gain is **64/74 (86.5%) → 69/74 (93.2%) (+6.7 pp)**; unit conversion improves from **1/6 → 6/6** on unique unseen questions.
 - **Baseline 50-query suite (`baseline_bge_m3_qwen3_4b`):** 100% Recall@5 on the 43 answerable queries; accuracy **37/43 (86.0%)** on answerable queries (**44/50 = 88.0%** overall); **6 failures** with the right document in context (`Q017` Telugu; `Q030`, `Q031`, `Q036`, `Q038`, `Q043` Tamil/Tanglish), diagnosed via offline oracle replay.
 
@@ -62,9 +64,11 @@ Evaluated on the frozen first-run held-out baseline answers (`answers_sha256: c5
 
 - **Honest hybrid vs deterministic finding:** The selective LLM layer does **not** raise aggregate accuracy over deterministic repair on these structured benchmark answers (`113/120` vs `117/120`) because semantic `SUPPORTED` rescues overrode 5 rule flags (`ADV-0028`, `ADV-0033`, `ADV-0104`, `ADV-0107`, `ADV-0114`) while rescuing 1 real multi-doc Telugu case (`ADV-0090`).
 
-### 2.3 Post-Tuning Regression Replays (Not Blind Held-Out Accuracy)
+### 2.3 Post-Tuning Regression Replays & Historical Artifacts (Not Blind Held-Out Accuracy)
 
-- `eval_role3_v4_heldout_90` (90/90 Arm D, 61/90 Arm C) and `eval_role3_v4_patched_*` (replayed after patching the conditional yes/no repair bug below) reflect rules refined after inspecting held-out replays. They are **regression checks**, never blind held-out accuracy.
+- `eval_role3_v4_heldout_90` (90/90 Arm D, 61/90 Arm C) and `eval_role3_v4_patched_*` (byte-identical records regenerated on canonical LF inputs after patching the conditional yes/no repair bug — confirming **0 regressions**, not an independent new experiment) reflect rules refined after inspecting held-out replays. They are **regression checks**, never blind held-out accuracy.
+- `eval_heldout_partial_42` is a historical mid-run partial artifact (42 cases, created 21 minutes before `eval_heldout_full_90`) retained for provenance only and never cited as a full held-out evaluation.
+- Full artifact hashes, provenance, and reproduction commands: [docs/evaluation_provenance.md](docs/evaluation_provenance.md). Team ownership reconciliation: [docs/team_ownership.md](docs/team_ownership.md).
 
 ---
 

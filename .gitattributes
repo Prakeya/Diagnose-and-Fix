@@ -1,0 +1,5 @@
+# Keep data and evaluation artifacts strictly LF across Windows/Linux/macOS
+# so SHA-256 provenance hashes reproduce bit-for-bit on every platform.
+*.jsonl text eol=lf
+*.json text eol=lf
+*.csv text eol=lf

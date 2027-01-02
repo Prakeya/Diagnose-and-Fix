@@ -336,11 +336,18 @@ def main() -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_dir = Path(args.out_dir) if args.out_dir else OUT_ROOT / f"eval_{stamp}"
     out_dir.mkdir(parents=True, exist_ok=True)
+    def _portable_path(p: Path) -> str:
+        resolved = p.resolve()
+        try:
+            return resolved.relative_to(ROOT).as_posix()
+        except ValueError:
+            return str(resolved)
+
     payload = {
         "created_at": now_iso(),
-        "cases_path": str(Path(args.cases).resolve()),
+        "cases_path": _portable_path(Path(args.cases)),
         "cases_sha256": sha256_file(args.cases),
-        "answers_path": str(answers_path.resolve()),
+        "answers_path": _portable_path(answers_path),
         "answers_sha256": sha256_file(answers_path),
         "summaries": summaries,
         "records": records,

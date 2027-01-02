@@ -2,8 +2,8 @@
 
 - Cases: `data/part_b/heldout_cases.jsonl`
 - Answers: `artifacts\part_b\part_b_heldout_A_baseline\answers.jsonl`
-- Cases SHA-256: `ae74039ad3de875e497fa81dd7173fc9681d044ee86c774e8476f2c4bfc8f8c2`
-- Answers SHA-256: `1fa4a62badc5e177cca9db437dc4f66fe935393d48283e2f41071cd5abeac3cc`
+- Cases SHA-256: `97ce4229bb4c576b5f0a68e168563ae9141b8e6ac74062c4598cc5cc5212ff2c`
+- Answers SHA-256: `c5a300476f4ff2f5f3543b8a834eeddfdda9cb4ee534854f0d18df690d60f5a4`
 
 | arm | correct | accuracy | entity-scoped correct | correct + language | language mismatches (answerable) | false abstentions (answerable) | unsafe answers (abstain expected) |
 |---|---:|---:|---:|---:|---:|---:|---:|

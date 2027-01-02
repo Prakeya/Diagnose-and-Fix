@@ -1,5 +1,7 @@
 # Role 3 (Verification & Repair Engine) Changelog
 
+> **Consolidation note:** Historical entries below mention `role3-work/`, an earlier standalone staging folder. In commits `8251ea4` and `fea98f3`, all Role 3 code, tests, scripts, datasets, and artifacts were consolidated directly into the repository root (`src/`, `tests/`, `scripts/`, `data/`, `artifacts/`). Run all commands from the repository root.
+
 ## Unreleased — hybrid semantic verification & evidence-constrained repair (`part_b_v4_hybrid`)
 
 Public version constants: legacy `VERIFIER_VERSION` stays `part_b_v3`;

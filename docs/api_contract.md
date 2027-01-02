@@ -27,7 +27,7 @@ This document was written after inspecting the current repository.
 ### What does not exist
 
 - No HTTP backend implementation (no FastAPI/Flask routes, no router modules, no request handlers).
-- No database models, ORM tables, migrations, or SQL schema.
+- SQL migrations exist in `db/migrations/` (Role 1 actively persists live runs and cached answers in `002_role1_runs_and_answers.sql`; Role 2's `001`/`003` migrations exist for schema parity while Compare/Diagnose/Report endpoints read JSON artifacts directly).
 - No frontend code or frontend API calls.
 - No runtime schema/contract modules in source; contracts exist only as documentation files.
 - No implementation of `POST /api/query`, `GET /api/runs`, `GET /api/compare`, or `GET /api/fixes`.
@@ -927,7 +927,7 @@ Response (`200 OK`, actual values from `artifacts/part_b/part_b_heldout_A_baseli
 - **Latency units:** `/api/query` `latency_s` and `/api/runs` `wall_seconds` are seconds (floats). Neither endpoint returns milliseconds. `/api/compare` does not expose latency.
 - **Request IDs vs QIDs:** No HTTP endpoint defines `request_id` or `qid` request fields. `/api/query` returns `verifier_details.qid: null` because `live_pipeline` does not pass a `qid` to `RAGPipeline.answer`. Offline `/api/compare` and `/api/runs` artifacts use `case_id` / `qid` as described in sections 2.7 and 5.6.
 - **Status/error handling:** `/api/query` preserves the live dictionary's `status: "ok"`/`"error"` values; validation exceptions are mapped to `400`/`501`/`503`, and caught pipeline exceptions (`status: "error"`) to `500` with the exact live error dict. `/api/compare`, `/api/runs`, and `/api/fixes` have only read/static errors (`400`/`404`/`500` as documented).
-- **Database:** No database schema, authentication, CORS, rate limiting, or persistence is implied by any endpoint.
+- **Database:** Role 1 persists live runs and cached answers via `db/migrations/002_role1_runs_and_answers.sql` (with in-memory fallback when PostgreSQL is unavailable). Compare, Fixes, Diagnose, and Report endpoints read file-backed JSON artifacts directly.
 
 
 ---
