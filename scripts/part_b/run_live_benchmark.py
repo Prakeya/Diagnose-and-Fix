@@ -14,7 +14,10 @@ import copy
 import json
 import os
 import platform
-import resource
+try:
+    import resource
+except ImportError:  # Windows does not provide Unix's stdlib resource module.
+    resource = None  # type: ignore[assignment]
 import signal
 import statistics
 import sys
@@ -108,7 +111,9 @@ def _rss_mb() -> float | None:
     return None
 
 
-def _peak_rss_mb() -> float:
+def _peak_rss_mb() -> float | None:
+    if resource is None:
+        return None
     return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
 
 

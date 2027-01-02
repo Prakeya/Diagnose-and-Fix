@@ -88,10 +88,9 @@ export const CONTRACT_COMPARE_FIXTURE: CompareResponse = {
   source: "evaluation_artifact",
   evaluation_id: "eval_heldout_full_90",
   created_at: "2026-12-12T09:11:57.502+00:00",
-  cases_path: "/home/prakeya-shakthivel/Hackathon/hackathon/data/part_b/heldout_cases.jsonl",
+  cases_path: "data/part_b/heldout_cases.jsonl",
   cases_sha256: "97ce4229bb4c576b5f0a68e168563ae9141b8e6ac74062c4598cc5cc5212ff2c",
-  answers_path:
-    "/home/prakeya-shakthivel/Hackathon/hackathon/artifacts/part_b/part_b_heldout_A_baseline/answers.jsonl",
+  answers_path: "artifacts/part_b/part_b_heldout_A_baseline/answers.jsonl",
   answers_sha256: "c5a300476f4ff2f5f3543b8a834eeddfdda9cb4ee534854f0d18df690d60f5a4",
   summaries: {
     A: {

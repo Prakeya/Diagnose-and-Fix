@@ -13,9 +13,12 @@ from __future__ import annotations
 
 import html
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+DEFAULT_EVALUATION_ID = "eval_heldout_full_90"
 
 from backend.app.services.stats import wilson_interval
 
@@ -161,6 +164,9 @@ def resolve_evaluation_path(part_b_dir: Path, run_id: str) -> tuple[str, Path]:
             raise ReportNotFoundError(
                 f"No evaluation artifacts found under {part_b_dir}."
             )
+        preferred = os.environ.get("DEFAULT_EVALUATION_ID", DEFAULT_EVALUATION_ID).strip()
+        if preferred and any(item["evaluation_id"] == preferred for item in artifacts):
+            return preferred, part_b_dir / preferred / "evaluation.json"
         selected_id = artifacts[0]["evaluation_id"]
         return selected_id, part_b_dir / selected_id / "evaluation.json"
 

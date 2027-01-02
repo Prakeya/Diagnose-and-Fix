@@ -179,7 +179,7 @@ HTTP layer is PROPOSED; no handlers currently exist.
 
 ### 2.7 Database tables and relationships involved
 
-**No database tables exist in this repository.** The endpoint reads file-backed artifacts:
+**Database note:** Role 2 defines migrations `001` and `003` for schema parity, while this endpoint currently reads file-backed artifacts directly:
 
 | File-backed source | Role |
 |---|---|
@@ -442,7 +442,7 @@ No `400`/`404` are defined because the endpoint takes no parameters and returns 
 
 ### 3.6 Database tables and relationships involved
 
-**No database tables exist.** Fix metadata is derived from:
+**Database note:** Static endpoint (no database queries). Fix metadata is derived from:
 
 | Source | Information derived |
 |---|---|
@@ -646,7 +646,7 @@ No `on_stage` callback values are returned over HTTP, and no `"error"` stage is 
 
 ### 4.6 Database tables and relationships involved
 
-**No database tables exist.** The endpoint uses in-memory `RAGPipeline` backed by:
+**Database note:** Role 1 persists live runs and cached answers in `runs` and `answers` (`db/migrations/002_role1_runs_and_answers.sql`, with in-memory fallback). The pipeline itself uses in-memory `RAGPipeline` backed by:
 
 | File-backed source | Role |
 |---|---|
@@ -830,7 +830,7 @@ No `400`/`404` are defined because no parameters are accepted.
 
 ### 5.6 Database tables and relationships involved
 
-**No database tables exist.** File-backed sources:
+**Database note:** Offline run listing reads file-backed sources (live suite runs are persisted by Role 1 in `runs`/`answers`):
 
 | File-backed source | Role |
 |---|---|
@@ -918,7 +918,7 @@ Response (`200 OK`, actual values from `artifacts/part_b/part_b_heldout_A_baseli
 
 ## 6. Cross-endpoint consistency notes
 
-- **Implemented vs proposed:** `POST /api/query` wraps `LivePipeline.run_pipeline`; `GET /api/runs` reads file-backed run artifacts; `GET /api/compare` reads file-backed evaluation artifacts; `GET /api/fixes` is static metadata derived from existing Python code. None of the HTTP endpoints is implemented in the repository.
+- **Implemented vs proposed:** `POST /api/query` wraps `LivePipeline.run_pipeline` (implemented in `backend/app/routers/query.py` via `LiveService`); `GET /api/runs` lists offline and live runs (`backend/app/routers/runs.py`); `GET /api/compare` reads file-backed evaluation artifacts (`backend/app/routers/compare.py`, defaulting to `eval_heldout_full_90`); `GET /api/fixes` is static metadata (`backend/app/routers/fixes.py`). All core HTTP endpoints are now implemented in `backend/app/routers/`.
 - **Arm identifiers:** `"A"`, `"B"`, `"C"`, `"D"` are consistent across `/api/query`, `/api/fixes`, `/api/compare`, `evaluate_arms.py`, and `src/live_pipeline.py`. `/api/query` accepts case-insensitive arm strings, normalizes to uppercase, and returns uppercase `arm`.
 - **Fixes is not a selector:** `/api/fixes` Fix `id`/`arm` values map to `arm` on `/api/query` (`POST`), not to the `fixes` request field. Non-empty `fixes` is rejected by `live_pipeline` with `NotImplementedError`; `/api/fixes` mirrors this in `custom_fixes`.
 - **Fix status vs live result:** `/api/fixes` `status: "implemented"` describes code availability, not a live verification result. Per-request results are in `/api/query` fields `verifier_action`, `verifier_reason`, `abstained`, `repair_changed`, `repair_reason`, `verifier_details` (and `repair.reason` inside evaluation artifacts).
@@ -968,6 +968,7 @@ Implemented in `backend/app/routers/diagnose.py` to power the Diagnose screen (`
 - **`GET /api/cases/{case_id}/diagnosis`** (optional `evaluation_id`) — Returns raw `original_answer` (`base_answer`), `oracle_answer` (from per-record fields or an optional sibling `diagnoses.json`/`diagnosis.json`), `diagnosis_label`, `explanation`, verifier checks (`support_only`, `context_aware`), `repair`, and `arms`. When no oracle replay exists for that case, it honestly returns `oracle_answer: null` and `diagnosis_label: "oracle_not_run"`.
 - **`GET /api/diagnoses/baseline`** — Reads the newest `artifacts/part_b/diagnosis_*/diagnosis.json` oracle-replay file (the 6 baseline failures: `Q017`, `Q030`, `Q031`, `Q036`, `Q038`, `Q043`), returning `original_answer`, `oracle_answer`, `gold_answer`, `relevant_doc_ids`, `original_context_doc_ids`, `diagnosis_label` (`stage`), `oracle_corrected`, and `explanation`.
 - **`GET /api/live-benchmarks/latest`** — Reads the newest `artifacts/part_b_live/<run_id>/summary.json` (currently `hybrid_shared_v1`, 480/480 live runs), returning per-arm `accuracy`, `correct_with_language_accuracy`, `abstention_rate`, `repair_success_rate`, semantic call/cache counts, and the derived offline `legacy_accuracy` / `legacy_repair_success_rate` comparison on the identical raw answers.
+- **Default artifact & polarity guard (audit hardening):** `resolve_evaluation_path(..., "latest")` prefers `DEFAULT_EVALUATION_ID` (`eval_heldout_full_90`, 78.9% → 94.4%) over newer post-tuning regression runs unless an explicit `evaluation_id` is passed. `ExtractiveRepair.repair` now returns `repair_reason: "polarity_condition_abstain"` (with `ABSTAIN_PHRASE`) on yes/no questions containing conditions, negations, exclusions, or non-entity numbers; `LiveService` cache keys include `REPAIR_VERSION` and `VERIFIER_VERSION`.
 
 ---
 

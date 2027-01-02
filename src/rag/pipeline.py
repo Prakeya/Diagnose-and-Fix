@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .config import (
     EmbeddingConfig,
@@ -11,11 +11,13 @@ from .config import (
     LLMConfig,
     RetrievalConfig,
 )
-from .embeddings import MultilingualEmbedder
 from .llm import LocalLLM
 from .prompting import build_messages, parse_response
 from .utils import now_iso, sha256_text
-from .vector_store import FaissVectorStore
+
+if TYPE_CHECKING:
+    from .embeddings import MultilingualEmbedder
+    from .vector_store import FaissVectorStore
 
 
 class RAGPipeline:
@@ -39,6 +41,9 @@ class RAGPipeline:
 
     @classmethod
     def from_config(cls, cfg: ExperimentConfig, index_dir: str) -> "RAGPipeline":
+        from .embeddings import MultilingualEmbedder
+        from .vector_store import FaissVectorStore
+
         store = FaissVectorStore.load(index_dir)
         manifest = FaissVectorStore.load_manifest(index_dir)
         embedder = MultilingualEmbedder(cfg.embedding)
