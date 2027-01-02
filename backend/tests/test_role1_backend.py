@@ -276,8 +276,33 @@ def test_single_worker_runs_one_generation_at_a_time(client, fake) -> None:
 def test_status_endpoint(client) -> None:
     body = client.get("/api/query/status").json()
     assert body["pipeline_loaded"] is True
+    assert body["live_ready"] is True
+    assert body["setup_hint"] is None
     assert body["semantic_mode"] == "hybrid"
     assert len(body["config_hash"]) == 64
+
+
+def test_status_reports_friendly_setup_hint_in_lightweight_mode(monkeypatch) -> None:
+    service = LiveService(persist=False)
+    monkeypatch.setattr(
+        live_service,
+        "check_live_readiness",
+        lambda: {
+            "live_ready": False,
+            "missing_packages": ["faiss", "llama_cpp"],
+            "missing_models": ["models/bge-m3"],
+            "setup_hint": "Live LLM inference is off in lightweight mode.",
+        },
+    )
+    set_live_service(service)
+    try:
+        body = TestClient(create_app()).get("/api/query/status").json()
+        assert body["pipeline_loaded"] is False
+        assert body["live_ready"] is False
+        assert "faiss" in body["missing_packages"]
+        assert "lightweight mode" in body["setup_hint"]
+    finally:
+        set_live_service(None)
 
 
 # -- Runs -------------------------------------------------------------------

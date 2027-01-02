@@ -178,6 +178,10 @@ export interface LiveServiceStatus {
   active_suite_runs: number;
   cache_entries: number;
   persistence_enabled: boolean;
+  live_ready?: boolean;
+  missing_packages?: string[];
+  missing_models?: string[];
+  setup_hint?: string | null;
 }
 
 export interface LiveRunAnswer {

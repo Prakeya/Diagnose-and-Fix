@@ -22,6 +22,7 @@ present in the original frozen baseline prompts.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import itertools
 import json
 import logging
@@ -222,6 +223,52 @@ def _strip_machine_paths(value: Any) -> Any:
     if isinstance(value, dict):
         return {k: _strip_machine_paths(v) for k, v in value.items() if k != "model_path"}
     return value
+
+
+def check_live_readiness() -> dict[str, Any]:
+    """Check whether live ML packages and local model weights are available without importing heavy libs."""
+    required_pkgs = ("faiss", "sentence_transformers", "llama_cpp")
+    missing_packages = [pkg for pkg in required_pkgs if importlib.util.find_spec(pkg) is None]
+
+    missing_models: list[str] = []
+    try:
+        _ensure_src_on_path()
+        from rag.config import ExperimentConfig
+
+        cfg = ExperimentConfig()
+        llm_path = Path(cfg.llm.model_path)
+        if not llm_path.is_absolute():
+            llm_path = REPO_ROOT / llm_path
+        if not llm_path.is_file():
+            missing_models.append(str(cfg.llm.model_file))
+        embed_dir = REPO_ROOT / "models" / "bge-m3"
+        if not embed_dir.is_dir():
+            missing_models.append("models/bge-m3")
+    except Exception:
+        pass
+
+    if missing_packages:
+        hint = (
+            f"Live LLM inference is off in lightweight mode (missing ML packages: {', '.join(missing_packages)}). "
+            "To run live queries, download model weights with `python scripts/download_models.py` (~4.8 GB) and "
+            "start with `INSTALL_PIPELINE_DEPS=1 docker compose up --build` (or run uvicorn inside your ML venv). "
+            "Stored benchmark results are available immediately on Diagnose, Fix, and Report."
+        )
+    elif missing_models:
+        hint = (
+            f"ML packages are installed, but local model weights are missing ({', '.join(missing_models)}). "
+            "Run `python scripts/download_models.py` (~4.8 GB) and restart to enable live queries. "
+            "Stored benchmark results are available immediately on Diagnose, Fix, and Report."
+        )
+    else:
+        hint = None
+
+    return {
+        "live_ready": not missing_packages and not missing_models,
+        "missing_packages": missing_packages,
+        "missing_models": missing_models,
+        "setup_hint": hint,
+    }
 
 
 def compute_config_hash(semantic_mode: str) -> str:
@@ -687,11 +734,18 @@ class LiveService:
         except Exception as exc:
             self._load_error = f"{type(exc).__name__}: {exc}"
             logger.exception("live pipeline failed to load")
+            readiness = check_live_readiness()
+            if isinstance(exc, (ModuleNotFoundError, FileNotFoundError)) and readiness["setup_hint"]:
+                friendly_msg = readiness["setup_hint"]
+            else:
+                friendly_msg = (
+                    "Pipeline is not initialized. Call initialize_pipeline(cfg, index_dir) at startup. "
+                    f"Load error: {self._load_error}"
+                )
             raise LiveServiceError(
                 503,
                 "pipeline_not_initialized",
-                "Pipeline is not initialized. Call initialize_pipeline(cfg, index_dir) at startup. "
-                f"Load error: {self._load_error}",
+                friendly_msg,
             ) from exc
         finally:
             self._loading = False
@@ -1029,6 +1083,15 @@ class LiveService:
         with self._lock:
             queued_queries = sum(1 for j in self._jobs.values() if j.status == "queued")
             active_runs = sum(1 for r in self._runs.values() if r.kind == "suite" and r.status in {"queued", "running"})
+        if self._runner is not None:
+            readiness = {
+                "live_ready": True,
+                "missing_packages": [],
+                "missing_models": [],
+                "setup_hint": None,
+            }
+        else:
+            readiness = check_live_readiness()
         return {
             "pipeline_loaded": self._runner is not None,
             "pipeline_loading": self._loading,
@@ -1041,6 +1104,7 @@ class LiveService:
             "active_suite_runs": active_runs,
             "cache_entries": len(self._cache),
             "persistence_enabled": self.store.enabled,
+            **readiness,
         }
 
 

@@ -169,16 +169,56 @@ export function TestPage() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-start gap-3 border-l-2 border-l-brand bg-brand-soft px-4 py-3 text-sm text-ink-2">
-            <Cpu size={16} className="mt-0.5 shrink-0 text-brand" />
-            <p className="leading-relaxed">
-              <strong className="text-ink">Runs on the local CPU, one question at a time.</strong>{" "}
-              Qwen3-4B takes about {SECONDS_PER_CASE} s per question with the frozen baseline
-              settings. Questions you already asked with the same arm come back instantly from the
-              cache. Everything on this screen is live; stored benchmark numbers are on the Fix
-              and Report screens.
-            </p>
-          </div>
+          {status && status.live_ready === false ? (
+            <div
+              role="status"
+              className="mt-5 flex flex-col gap-2.5 border-l-2 border-l-warn bg-warn-soft px-4 py-3.5 text-sm text-ink-2"
+            >
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" />
+                <div className="space-y-1">
+                  <p className="font-semibold text-ink">
+                    Lightweight mode active — stored benchmarks are ready; live LLM weights/packages are not loaded here.
+                  </p>
+                  <p className="leading-relaxed">
+                    {status.setup_hint ??
+                      "Install ML dependencies (INSTALL_PIPELINE_DEPS=1) and download model weights (python scripts/download_models.py) to run live queries."}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pl-6 font-mono text-xs">
+                <Link
+                  to="/diagnose"
+                  className="rounded border border-warn-border bg-surface px-2.5 py-1 font-semibold text-ink hover:bg-hover"
+                >
+                  Open Diagnose (stored)
+                </Link>
+                <Link
+                  to="/fix"
+                  className="rounded border border-warn-border bg-surface px-2.5 py-1 font-semibold text-ink hover:bg-hover"
+                >
+                  Open Fix Workbench (94.4%)
+                </Link>
+                <Link
+                  to="/report"
+                  className="rounded border border-warn-border bg-surface px-2.5 py-1 font-semibold text-ink hover:bg-hover"
+                >
+                  Open Report
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-5 flex items-start gap-3 border-l-2 border-l-brand bg-brand-soft px-4 py-3 text-sm text-ink-2">
+              <Cpu size={16} className="mt-0.5 shrink-0 text-brand" />
+              <p className="leading-relaxed">
+                <strong className="text-ink">Runs on the local CPU, one question at a time.</strong>{" "}
+                Qwen3-4B takes about {SECONDS_PER_CASE} s per question with the frozen baseline
+                settings. Questions you already asked with the same arm come back instantly from the
+                cache. Everything on this screen is live; stored benchmark numbers are on the Fix
+                and Report screens.
+              </p>
+            </div>
+          )}
         </section>
 
         <LiveQueryPanel onFinished={refreshStatus} />
@@ -203,7 +243,10 @@ function WorkerStatusLine({
     text = "Backend unreachable";
     tone = "text-bad";
   } else if (status) {
-    if (status.load_error) {
+    if (status.live_ready === false) {
+      text = "Lightweight mode · live ML deps/models not installed";
+      tone = "text-warn";
+    } else if (status.load_error) {
       text = "Pipeline failed to load";
       tone = "text-bad";
     } else if (status.pipeline_loading) {
