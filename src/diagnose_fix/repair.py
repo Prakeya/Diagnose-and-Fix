@@ -8,6 +8,7 @@ language when that language is one of the supported benchmark languages.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from rag.prompting import ABSTAIN_PHRASE
@@ -22,11 +23,94 @@ from .semantic import (
 )
 from .verifier import ContextAwareVerifier
 
+REPAIR_VERSION = "part_b_v4_polarity_guard"
+
 _VALID_FLAG_ACTIONS = {
     "flag_scope",
     "flag_support",
     "flag_language",
 }
+
+# Conditions, negations, and exclusions that make a simple metadata-based Yes/No
+# repair unsafe (e.g., "returned without the box?", "warranty not cover water damage?").
+_LATIN_CONDITION_RE = re.compile(
+    r"\b(?:"
+    # English negation & conditions
+    r"not|no|never|cannot|can't|cant|don't|dont|doesn't|doesnt|isn't|isnt|aren't|arent|"
+    r"won't|wont|wouldn't|wouldnt|without|after|before|within|unless|except|if|only|when|"
+    r"once|even|still|already|neither|nor|non|"
+    # English packaging / damage / coverage qualifiers
+    r"box|packaging|package|opened|open|used|broken|damaged|damage|water|liquid|cracked|"
+    r"receipt|invoice|bill|seal|tag|tags|accessories|missing|cover|covers|covered|"
+    r"include|includes|included|free|partial|exchange|refund|defect|defective|"
+    r"accident|accidental|physical|scratch|scratched|"
+    # Tanglish negation & conditions
+    r"illamal|illama|illadha|illatha|illa|illai|illaiya|illaya|"
+    r"mudiyadha|mudiyatha|koodadha|pannaatha|pannatha|varaatha|"
+    r"apram|apparam|appuram|piragu|munbu|munnadi|ulla|kulla|aana|aanal|mattum|"
+    r"petti|thanni|tanni|odanja|udainja|"
+    # Hinglish negation & conditions
+    r"bina|baad|pehle|agar|nahi|nahin|mat|toota|khula|paani|dabba"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_INDIC_CONDITION_TERMS = (
+    # Tamil
+    "இல்லாமல்", "இல்லாம", "இல்லை", "இல்லையா", "முடியாதா", "கூடாதா", "செய்யாதா", "வராதா",
+    "பிறகு", "அப்புறம்", "அப்பறம்", "முன்பு", "உள்ளே", "ஆனால்", "என்றால்", "மட்டும்",
+    "பாக்ஸ்", "பெட்டி", "தண்ணீர்", "நீர்", "சேதம்", "உடைந்த", "பயன்படுத்திய", "திறந்த",
+    "ரசீது", "பில்", "கவர்",
+    # Hindi
+    "बिना", "बाद", "पहले", "अगर", "नहीं", "टूटा", "खुला", "पानी", "डब्बा",
+    # Telugu
+    "లేకుండా", "తర్వాత", "ముందు", "కాదా", "లేదా", "కాదు", "లేదు",
+    # Kannada
+    "ಇಲ್ಲದೆ", "ನಂತರ", "ಮುಂಚೆ", "ಅಲ್ಲವಾ", "ಇಲ್ಲವಾ", "ಬೇಡ",
+)
+
+
+def _strip_entity_mentions(question: str, entities: list[dict[str, Any]]) -> str:
+    """Remove matched product names/aliases so model digits (e.g. X200, 100ml) don't trigger number guards."""
+    remainder = question
+    candidates: list[str] = []
+    for entity in entities:
+        label = entity.get("label")
+        if isinstance(label, str) and label.strip():
+            candidates.append(label.strip())
+        for alias in entity.get("aliases") or []:
+            if isinstance(alias, str) and alias.strip():
+                candidates.append(alias.strip())
+    for term in sorted(set(candidates), key=len, reverse=True):
+        remainder = re.sub(re.escape(term), " ", remainder, flags=re.IGNORECASE)
+    return remainder
+
+
+def _polarity_repair_safe(
+    question: str,
+    entities: list[dict[str, Any]],
+    attributes: list[str],
+) -> tuple[bool, str | None]:
+    """Allow extractive Yes/No repair only for plain returnability questions.
+
+    Why: product metadata only records numeric return_days (e.g. 9 days) and
+    cannot verify conditions like "without the box", "after 30 days", or
+    "water damage". Abstaining prevents flipping a correct "No" into "Yes."
+    """
+    if attributes != ["return"]:
+        return False, "polarity_condition_abstain"
+    if not isinstance(question, str) or not question.strip():
+        return False, "polarity_condition_abstain"
+
+    remainder = _strip_entity_mentions(question, entities)
+    if re.search(r"\d", remainder):
+        return False, "polarity_condition_abstain"
+    if _LATIN_CONDITION_RE.search(remainder):
+        return False, "polarity_condition_abstain"
+    for term in _INDIC_CONDITION_TERMS:
+        if term in remainder:
+            return False, "polarity_condition_abstain"
+    return True, None
 
 
 class ExtractiveRepair:
@@ -253,18 +337,41 @@ class ExtractiveRepair:
             question if isinstance(question, str) else "",
             language_hint if isinstance(language_hint, str) else None,
         )
-        semantic_answer, semantic_details = self._try_semantic_repair(
-            question if isinstance(question, str) else "",
-            answer_text,
-            citations,
-            context_doc_ids,
-            verifier_out,
-            intent,
-            language,
+        is_polarity_question = bool(intent.get("polarity_question"))
+        is_non_quantity_conditional_return = (
+            not bool(intent.get("quantity_question"))
+            and attributes == ["return"]
+            and not _polarity_repair_safe(
+                question if isinstance(question, str) else "",
+                entities,
+                attributes,
+            )[0]
         )
-        self.last_repair_details = semantic_details
-        if semantic_answer is not None:
-            return semantic_answer, True, "semantic_evidence_repair"
+        polarity_safe, polarity_block_reason = (
+            _polarity_repair_safe(
+                question if isinstance(question, str) else "",
+                entities,
+                attributes,
+            )
+            if (is_polarity_question or is_non_quantity_conditional_return)
+            else (True, None)
+        )
+
+        # Do not invoke semantic repair on conditional/negated yes-no questions;
+        # deterministic scope/condition guards must safely abstain instead.
+        if not ((is_polarity_question or is_non_quantity_conditional_return) and not polarity_safe):
+            semantic_answer, semantic_details = self._try_semantic_repair(
+                question if isinstance(question, str) else "",
+                answer_text,
+                citations,
+                context_doc_ids,
+                verifier_out,
+                intent,
+                language,
+            )
+            self.last_repair_details = semantic_details
+            if semantic_answer is not None:
+                return semantic_answer, True, "semantic_evidence_repair"
 
         if any(bool(entity.get("variant_conflict")) for entity in entities):
             return ABSTAIN_PHRASE, True, "scope_guard:absent_variant"
@@ -309,7 +416,9 @@ class ExtractiveRepair:
                 return ABSTAIN_PHRASE, True, failure or "source_fact_unavailable"
             all_facts.append((entity, facts))
 
-        if bool(intent.get("polarity_question")) and len(attributes) == 1:
+        if (is_polarity_question or is_non_quantity_conditional_return) and len(attributes) == 1:
+            if not polarity_safe:
+                return ABSTAIN_PHRASE, True, polarity_block_reason or "polarity_condition_abstain"
             polarities = [
                 self.verifier._expected_polarity(
                     question if isinstance(question, str) else "",

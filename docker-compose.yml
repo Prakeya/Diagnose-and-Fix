@@ -33,9 +33,10 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql://diagnose_fix:diagnose_fix_dev@db:5432/diagnose_fix}
       ARTIFACTS_DIR: ${ARTIFACTS_DIR:-/app/artifacts}
       DATA_DIR: ${DATA_DIR:-/app/data}
+      DEFAULT_EVALUATION_ID: ${DEFAULT_EVALUATION_ID:-eval_heldout_full_90}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       PYTHONPATH: /app/src:/app/backend
-      LIVE_SEMANTIC_MODE: ${LIVE_SEMANTIC_MODE:-deterministic}
+      LIVE_SEMANTIC_MODE: ${LIVE_SEMANTIC_MODE:-hybrid}
       LIVE_PIPELINE_PRELOAD: ${LIVE_PIPELINE_PRELOAD:-0}
       LIVE_PERSIST: ${LIVE_PERSIST:-1}
     ports:

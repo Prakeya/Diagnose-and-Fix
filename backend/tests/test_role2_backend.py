@@ -341,3 +341,40 @@ def test_baseline_diagnoses_and_live_benchmark_endpoints(monkeypatch, tmp_path: 
     assert live_body["completed_ok"] == 480
     assert live_body["arms"]["D"]["accuracy"] == pytest.approx(0.9416666666666667)
     assert live_body["arms"]["D"]["legacy_accuracy"] == pytest.approx(0.975)
+
+
+def test_default_evaluation_prefers_frozen_first_run_over_newer_tuned_artifact(
+    monkeypatch, tmp_path: Path
+) -> None:
+    """Audit Fix #4: default screens must show eval_heldout_full_90 (94.4%), not tuned 100%."""
+    artifacts_root = _seed_artifact(tmp_path, eval_id="eval_heldout_full_90")
+
+    tuned_payload = {
+        **SAMPLE_EVALUATION,
+        "created_at": "2026-12-30T12:00:00+00:00",
+        "summaries": {
+            **SAMPLE_EVALUATION["summaries"],
+            "D": {**SAMPLE_EVALUATION["summaries"]["D"], "correct": 90, "accuracy": 1.0},
+        },
+    }
+    _seed_artifact(tmp_path, eval_id="eval_role3_v4_heldout_90", payload=tuned_payload)
+
+    monkeypatch.setenv("ARTIFACTS_DIR", str(artifacts_root))
+    client = TestClient(create_app())
+
+    # Default (no evaluation_id / run_id=latest) returns the frozen first run, not 100%.
+    compare_default = client.get("/api/compare").json()
+    assert compare_default["evaluation_id"] == "eval_heldout_full_90"
+    assert compare_default["summaries"]["D"]["correct"] == 85
+
+    summary_default = client.get("/api/runs/latest/summary?arm=D").json()
+    assert summary_default["evaluation_id"] == "eval_heldout_full_90"
+    assert summary_default["correct"] == 85
+
+    report_default = client.get("/api/report/latest").json()
+    assert report_default["evaluation_id"] == "eval_heldout_full_90"
+
+    # Explicit selection of the newer regression artifact still works.
+    compare_tuned = client.get("/api/compare?evaluation_id=eval_role3_v4_heldout_90").json()
+    assert compare_tuned["evaluation_id"] == "eval_role3_v4_heldout_90"
+    assert compare_tuned["summaries"]["D"]["correct"] == 90

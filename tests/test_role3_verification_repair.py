@@ -833,7 +833,7 @@ def test_specific_value_scope_check_catches_wrong_attribute_family():
     assert out["action"] == "flag_scope"
 
 
-def test_polarity_repair_respects_specific_value_in_question():
+def test_polarity_repair_abstains_on_numeric_threshold_condition():
     verifier = build_verifier("context_aware", DOCS)
     repair = ExtractiveRepair(verifier)
     question = "Can OakNest Study Desk be returned within 15 days?"
@@ -848,8 +848,94 @@ def test_polarity_repair_respects_specific_value_in_question():
     repaired, changed, reason = repair.repair(
         question, answer, ["DOC-F01"], ["DOC-F01"], out
     )
-    assert (changed, reason) == (True, "polarity_repair")
-    assert repaired == "No."
+    assert (changed, reason) == (True, "polarity_condition_abstain")
+    assert repaired == ABSTAIN_PHRASE
+
+
+@pytest.mark.parametrize(
+    ("question", "answer", "citation"),
+    [
+        # Auditor probes (English condition & negation)
+        (
+            "Can VoltEdge X200 Smartphone be returned without the box?",
+            "No, the box and accessories must be intact.",
+            "DOC-E01",
+        ),
+        (
+            "Does the warranty of VoltEdge X200 Smartphone not cover water damage?",
+            "No, water damage is covered.",
+            "DOC-E01",
+        ),
+        (
+            "Can VoltEdge X200 Smartphone be returned after 30 days?",
+            "No, returns are only within 9 days.",
+            "DOC-E01",
+        ),
+        (
+            "Can OakNest Study Desk be returned if the seal is broken?",
+            "No, damaged items cannot be returned.",
+            "DOC-F01",
+        ),
+        (
+            "Can VoltEdge X200 Smartphone not be returned?",
+            "No, it is eligible.",
+            "DOC-E01",
+        ),
+        # Tamil conditional & negated yes/no probes
+        (
+            "VoltEdge X200 Smartphone-ஐ பாக்ஸ் இல்லாமல் திருப்பித் தர முடியுமா?",
+            "இல்லை, பாக்ஸ் அவசியம்.",
+            "DOC-E01",
+        ),
+        (
+            "VoltEdge X200 Smartphone-ஐ 30 நாட்களுக்கு பிறகு திருப்பித் தர முடியுமா?",
+            "இல்லை.",
+            "DOC-E01",
+        ),
+        # Tanglish conditional & negated yes/no probes
+        (
+            "VoltEdge X200 Smartphone box illama return panna mudiyuma?",
+            "Illa, box vendum.",
+            "DOC-E01",
+        ),
+        (
+            "VoltEdge X200 Smartphone 30 naal apram return panna mudiyuma?",
+            "Illa.",
+            "DOC-E01",
+        ),
+    ],
+)
+def test_conditional_or_negated_polarity_never_flips_to_yes(question, answer, citation):
+    verifier = build_verifier("context_aware", DOCS)
+    repair = ExtractiveRepair(verifier)
+    out = verifier.verify(
+        question=question,
+        answer=answer,
+        citations=[citation],
+        context_doc_ids=[citation],
+    )
+    if out["flagged"]:
+        repaired, changed, reason = repair.repair(
+            question, answer, [citation], [citation], out
+        )
+        assert changed is True
+        assert reason in {"polarity_condition_abstain", "review_abstained"}
+        assert repaired == ABSTAIN_PHRASE
+        assert detect_polarity(repaired) != "yes"
+
+    # Even if a verifier directly flags it as flag_support with polarity intent,
+    # repair must abstain with polarity_condition_abstain and never flip to Yes.
+    forced_flag = {
+        **out,
+        "action": "flag_support",
+        "flagged": True,
+        "intent": {**out.get("intent", {}), "polarity_question": True},
+    }
+    repaired_forced, changed_forced, reason_forced = repair.repair(
+        question, answer, [citation], [citation], forced_flag
+    )
+    assert (changed_forced, reason_forced) == (True, "polarity_condition_abstain")
+    assert repaired_forced == ABSTAIN_PHRASE
 
 
 def test_repair_rejects_malformed_verifier_outputs_safely():

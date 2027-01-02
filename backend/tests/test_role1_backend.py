@@ -276,7 +276,7 @@ def test_single_worker_runs_one_generation_at_a_time(client, fake) -> None:
 def test_status_endpoint(client) -> None:
     body = client.get("/api/query/status").json()
     assert body["pipeline_loaded"] is True
-    assert body["semantic_mode"] == "deterministic"
+    assert body["semantic_mode"] == "hybrid"
     assert len(body["config_hash"]) == 64
 
 

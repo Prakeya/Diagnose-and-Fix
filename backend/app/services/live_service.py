@@ -13,8 +13,10 @@ Everything that calls ``run_pipeline`` goes through :class:`LiveService`:
   the database is down the service keeps working from memory.
 
 The pipeline itself (``src/live_pipeline.py``) is loaded lazily inside the worker
-thread with the frozen baseline ``ExperimentConfig``; no retrieval or generation
-setting is changed here.
+thread with the frozen baseline ``ExperimentConfig`` (retrieval/model parameters
+unchanged). Note that ``run_pipeline`` resolves the question language and passes
+it to ``build_messages``, which appends a target-language directive that was not
+present in the original frozen baseline prompts.
 """
 
 from __future__ import annotations
@@ -223,8 +225,18 @@ def _strip_machine_paths(value: Any) -> Any:
 
 
 def compute_config_hash(semantic_mode: str) -> str:
-    """Hash of the frozen experiment config plus semantic mode (machine paths excluded)."""
+    """Hash of the frozen experiment config, semantic mode, and verifier/repair code versions.
+
+    Why include code versions? Answers persist in Postgres across restarts; tying the
+    cache key to verifier/repair versions guarantees patched code never serves stale
+    cached answers from an older build.
+    """
     config: Any = None
+    code_versions: dict[str, str | None] = {
+        "verifier_version": None,
+        "repair_version": None,
+        "semantic_version": None,
+    }
     try:
         _ensure_src_on_path()
         from rag.config import ExperimentConfig
@@ -232,7 +244,25 @@ def compute_config_hash(semantic_mode: str) -> str:
         config = _strip_machine_paths(ExperimentConfig().to_dict())
     except Exception:  # pragma: no cover - only when src/ is missing
         config = None
-    raw = json.dumps({"config": config, "semantic_mode": semantic_mode}, sort_keys=True)
+    try:
+        _ensure_src_on_path()
+        from diagnose_fix.repair import REPAIR_VERSION
+        from diagnose_fix.semantic import SEMANTIC_VERSION
+        from diagnose_fix.verifier import HYBRID_VERIFIER_VERSION, VERIFIER_VERSION
+
+        code_versions = {
+            "verifier_version": (
+                HYBRID_VERIFIER_VERSION if semantic_mode == "hybrid" else VERIFIER_VERSION
+            ),
+            "repair_version": REPAIR_VERSION,
+            "semantic_version": SEMANTIC_VERSION if semantic_mode == "hybrid" else None,
+        }
+    except Exception:  # pragma: no cover - fallback when diagnose_fix isn't importable
+        pass
+    raw = json.dumps(
+        {"config": config, "semantic_mode": semantic_mode, "code_versions": code_versions},
+        sort_keys=True,
+    )
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -614,7 +644,7 @@ class LiveService:
         database_url: str | None = None,
     ):
         self.semantic_mode = (
-            semantic_mode or os.environ.get("LIVE_SEMANTIC_MODE", "deterministic")
+            semantic_mode or os.environ.get("LIVE_SEMANTIC_MODE", "hybrid")
         ).lower()
         if persist is None:
             persist = os.environ.get("LIVE_PERSIST", "1") not in {"0", "false", "no"}
